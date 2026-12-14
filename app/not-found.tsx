@@ -2,9 +2,11 @@ import type { Metadata } from "next"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 
+// 見つからないページには Next が自動で noindex を入れる。layout の robots（index, follow）を引き継ぐと
+// 食い違う 2 本になるので、null で外して自動の noindex 1 本だけにする。
 export const metadata: Metadata = {
   title: "ページが見つかりません",
-  robots: { index: false, follow: true },
+  robots: null,
 }
 
 export default function NotFound() {

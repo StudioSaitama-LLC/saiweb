@@ -21,8 +21,8 @@ const FAQ = [
     a: "中小企業や小規模チームの事業づくりを、AI・ICT・クリエイティブで支える会社です。事業構想や戦略立案、AI活用設計・AIエージェント設計などのシステムと開発、ブランド戦略設計やクリエイティブ制作、コミュニティ運営まで、4 つの領域を跨いでサポートします。",
   },
   {
-    q: "「スタジオサイタマ」「Studio Saitama」「すたじおさいたま」は同じ会社ですか？",
-    a: `はい。いずれも${COMPANY.legalName}（英文社名 ${COMPANY.legalNameEn}）のことです。公式サイトはこのサイト（${COMPANY.domain}）です。`,
+    q: "社名の表記と読み方を教えてください。",
+    a: `正式な社名は${COMPANY.legalName}で、読み方は「${COMPANY.nameReading}」、英文社名は${COMPANY.legalNameEn}です。ふだんは「${COMPANY.name}」「${COMPANY.nameEn}」と表記しています。公式サイトはこのサイト（${COMPANY.domain}）です。`,
   },
   {
     q: "どこを拠点にしていますか？",

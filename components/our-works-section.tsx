@@ -1,3 +1,5 @@
+import LoadImagesWhenNear from "./load-images-when-near"
+
 export default function OurWorksSection() {
   const projects = [
     {
@@ -26,7 +28,7 @@ export default function OurWorksSection() {
       </div>
 
       {/* Projects Container with Snap Scroll */}
-      <div className="h-screen snap-y snap-mandatory overflow-y-scroll">
+      <div id="projects-scroller" className="h-screen snap-y snap-mandatory overflow-y-scroll">
         {projects.map((project, index) => (
           <div
             key={index}
@@ -37,6 +39,7 @@ export default function OurWorksSection() {
               <img
                 src={project.image}
                 alt={`${project.title}（${project.client}）`}
+                // 最初の表示を遅らせないよう遅延読み込みにする。節に近づいたら LoadImagesWhenNear が 2 枚とも読み始める。
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover"
@@ -68,6 +71,7 @@ export default function OurWorksSection() {
           </div>
         ))}
       </div>
+      <LoadImagesWhenNear targetId="projects-scroller" />
     </div>
   )
 }

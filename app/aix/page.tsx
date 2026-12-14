@@ -29,8 +29,8 @@ const serviceNode = {
   serviceType: "AIによる業務刷新",
   description: DESCRIPTION,
   url: `${SITE_URL}${PATH}`,
+  // 対応地域（areaServed）は公表していないので書かない。埼玉との結び付きは、provider の拠点（さいたま事務所）と本文で示す。
   provider: { "@id": ORG_ID },
-  areaServed: { "@type": "AdministrativeArea", name: "埼玉県" },
 }
 
 const bodyClass = "mt-6 max-w-4xl space-y-4 text-base md:text-lg text-neutral-800 leading-relaxed japanese-text font-medium"

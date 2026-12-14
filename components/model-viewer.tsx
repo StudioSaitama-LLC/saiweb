@@ -56,7 +56,7 @@ const ModelViewerComponent = () => {
 // クライアントサイドのみでレンダリング
 const ModelViewer = dynamic(() => Promise.resolve(ModelViewerComponent), {
   ssr: false,
-  loading: () => <div className="w-full h-full bg-gray-200 animate-pulse" />
+  loading: () => <div className="w-full h-full" aria-hidden="true" />
 });
 
 export default ModelViewer; 

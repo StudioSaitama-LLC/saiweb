@@ -57,14 +57,19 @@ export function organizationNode() {
     description: SITE_DESCRIPTION,
     email: COMPANY.email,
     foundingDate: COMPANY.foundingDate,
-    address: {
-      "@type": "PostalAddress",
+    // さいたま事務所は「拠点」なので address（会社の所在地＝本店と読まれやすい）には入れず、location の Place で示す。
+    // 本店を載せるかは持ち主が決める。載せると決まったら address に区まで（番地なし）を書く。
+    location: {
+      "@type": "Place",
       name: COMPANY.office.label,
-      postalCode: COMPANY.office.postalCode,
-      addressRegion: COMPANY.office.region,
-      addressLocality: COMPANY.office.locality,
-      streetAddress: COMPANY.office.street,
-      addressCountry: "JP",
+      address: {
+        "@type": "PostalAddress",
+        postalCode: COMPANY.office.postalCode,
+        addressRegion: COMPANY.office.region,
+        addressLocality: COMPANY.office.locality,
+        streetAddress: COMPANY.office.street,
+        addressCountry: "JP",
+      },
     },
     // 法人番号。ISO 6523 の発行機関コード 0188 は国税庁の法人番号（国税庁 法人番号公表サイトの説明による）。
     identifier: { "@type": "PropertyValue", propertyID: "法人番号", value: COMPANY.corporateNumber },

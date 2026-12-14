@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <>
       <JsonLd nodes={[organizationNode(), websiteNode(), webPageNode({ path: "/", name: HOME_TITLE, description: SITE_DESCRIPTION })]} />
-      <Navbar />
+      <Navbar onHome />
       <main className="min-h-screen overflow-x-hidden">
         <HeroSection />
         <MessageSection />
@@ -26,7 +26,7 @@ export default function Home() {
         <AIXSection />
         <MembersSection />
         <ContactSection />
-        <Footer />
+        <Footer onHome />
       </main>
     </>
   );
