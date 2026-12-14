@@ -4,7 +4,7 @@ import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
 import SubpageHeader from "@/components/subpage-header"
-import { COMPANY, NTA_URL, OFFICE_ADDRESS_LINE, OFFICIAL_PROFILES, SERVICES } from "@/lib/site"
+import { COMPANY, OFFICE_ADDRESS_LINE, OFFICIAL_PROFILES, SERVICES } from "@/lib/site"
 import { breadcrumbNode, faqNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
 
 const PATH = "/company/"
@@ -22,7 +22,7 @@ const FAQ = [
   },
   {
     q: "社名の表記と読み方を教えてください。",
-    a: `正式な社名は${COMPANY.legalName}で、読み方は「${COMPANY.nameReading}」、英文社名は${COMPANY.legalNameEn}です。ふだんは「${COMPANY.name}」「${COMPANY.nameEn}」と表記しています。公式サイトはこのサイト（${COMPANY.domain}）です。`,
+    a: `正式な社名は${COMPANY.legalName}で、読み方は「${COMPANY.nameReading}」、英文社名は${COMPANY.legalNameEn}です。ふだんは「${COMPANY.name}」「${COMPANY.nameEn}」と表記しています。公式サイトは${COMPANY.domain}です。`,
   },
   {
     q: "どこを拠点にしていますか？",
@@ -55,18 +55,8 @@ export default function CompanyPage() {
         </>
       ),
     },
-    {
-      label: "法人番号",
-      value: (
-        <>
-          {COMPANY.corporateNumber}（
-          <a href={NTA_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
-            国税庁 法人番号公表サイト
-          </a>
-          ）
-        </>
-      ),
-    },
+    // 国税庁の公表サイトへのリンクは付けない（開くと本店の番地まで見えるため。本店を載せるかは持ち主が決める）。
+    { label: "法人番号", value: COMPANY.corporateNumber },
     {
       label: "事業内容",
       value: (

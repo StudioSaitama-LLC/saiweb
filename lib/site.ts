@@ -41,5 +41,3 @@ export const OFFICIAL_PROFILES = [
   { label: "PR TIMES（プレスリリース）", url: "https://prtimes.jp/main/html/searchrlp/company_id/56466" },
   { label: "GitHub", url: "https://github.com/StudioSaitama-LLC" },
 ] as const
-
-export const NTA_URL = `https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=${COMPANY.corporateNumber}`

@@ -36,7 +36,7 @@ export default function Navbar({ onHome = false }: { onHome?: boolean }) {
       <div
         className={`nav-pill rounded-full px-8 py-4 flex items-center justify-between min-w-fit transition-all duration-300 ${scrolled ? "bg-opacity-85 shadow-lg" : ""}`}
       >
-        <a href={`${home}#top`} className="text-blue-500 font-semibold text-lg tracking-wide whitespace-nowrap">STUDIO SAITAMA</a>
+        <a href={`${home}#top`} onClick={closeMenu} className="text-blue-500 font-semibold text-lg tracking-wide whitespace-nowrap">STUDIO SAITAMA</a>
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center space-x-4 ml-8">
@@ -50,7 +50,7 @@ export default function Navbar({ onHome = false }: { onHome?: boolean }) {
           type="button"
           aria-label={isMenuOpen ? "メニューを閉じる" : "メニューを開く"}
           aria-expanded={isMenuOpen}
-          aria-controls={isMenuOpen ? "site-menu" : undefined}
+          aria-controls="site-menu"
           className="md:hidden ml-6 text-blue-500 hover:text-blue-600 transition-colors"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
         >
@@ -59,29 +59,41 @@ export default function Navbar({ onHome = false }: { onHome?: boolean }) {
       </div>
 
       {/* Mobile Navigation Menu */}
-      {isMenuOpen && (
-        <div id="site-menu" className="md:hidden mt-2 nav-pill rounded-2xl p-6 min-w-[200px]">
-          <div className="flex flex-col space-y-4">
-            {navItems.map((item, index) => (
-              <div key={index} className="flex items-center space-x-3">
-                <NavIcon icon={item.icon} href={item.href} label={item.ariaLabel ?? item.label} onClick={closeMenu} />
+      {/* 閉じる時も要素は消さずに隠す（hidden）。押したリンクがその場でページから外れないので、どのブラウザでも移動が確実に起きる。 */}
+      <div id="site-menu" hidden={!isMenuOpen} className="md:hidden mt-2 nav-pill rounded-2xl p-6 min-w-[200px]">
+        <div className="flex flex-col space-y-4">
+          {/* アイコンと文字を 1 つのリンクにする（文字を押しても移動し、メニューが閉じる）。 */}
+          {navItems.map((item, index) => {
+            const Icon = item.icon
+            const external = item.href.startsWith("http")
+            return (
+              <a
+                key={index}
+                href={item.href}
+                onClick={closeMenu}
+                {...(item.ariaLabel ? { "aria-label": item.ariaLabel } : {})}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="group flex items-center space-x-3"
+              >
+                <span className="p-3 bg-blue-50 bg-opacity-70 rounded-full text-blue-500 group-hover:bg-blue-100 group-hover:text-blue-600 transition-all backdrop-blur-sm">
+                  <Icon size={20} aria-hidden="true" />
+                </span>
                 <span className="text-sm text-gray-600 japanese-text">{item.label}</span>
-              </div>
-            ))}
-          </div>
+              </a>
+            )
+          })}
         </div>
-      )}
+      </div>
     </div>
   )
 }
 
-function NavIcon({ icon: Icon, href, label, onClick }: { icon: any; href?: string; label: string; onClick?: () => void }) {
+function NavIcon({ icon: Icon, href, label }: { icon: any; href?: string; label: string }) {
   const external = href?.startsWith("http")
   return (
     <a
       href={href}
       aria-label={label}
-      onClick={onClick}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className="p-3 bg-blue-50 bg-opacity-70 rounded-full text-blue-500 hover:bg-blue-100 hover:text-blue-600 transition-all cursor-pointer backdrop-blur-sm"
     >

@@ -53,7 +53,7 @@ export default function HeroSection() {
             {/* 見た目は英字の大きな社名のまま。読み上げと検索には、カタカナの社名を同じ見出しの中で渡す（画面には出さない）。 */}
             <h1>
               <span aria-hidden="true" className="font-extrabold text-[#3B82F6] text-left leading-[0.9] tracking-[-0.02em] font-inter block" style={{fontSize: 'clamp(80px,18vw,236px)'}}>STUDIO</span>{" "}
-              <span aria-hidden="true" className="font-extrabold text-[#3B82F6] text-left leading-[0.9] tracking-[-0.02em] font-inter block" style={{fontSize: 'clamp(80px,18vw,236px)'}}>SAITAMA</span>
+              <span aria-hidden="true" className="font-extrabold text-[#3B82F6] text-left leading-[0.9] tracking-[-0.02em] font-inter block" style={{fontSize: 'clamp(80px,18vw,236px)'}}>SAITAMA</span>{" "}
               <span className="sr-only">スタジオサイタマ（Studio Saitama）</span>
             </h1>
             <p className="mt-8 max-w-4xl text-lg sm:text-xl md:text-2xl text-blue-600 leading-relaxed japanese-text">
