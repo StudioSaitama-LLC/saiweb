@@ -1,0 +1,45 @@
+// サイトに載せる会社の事実の正本。題名・説明・構造化データ・会社概要のページはここから読む。
+// 公開済みの事実だけを書く（本店の番地・電話番号・金額・取引先の名前は載せない）。
+// 出典: 国税庁 法人番号公表サイト（商号・法人番号）、自社の PR TIMES 企業ページ（設立 2019年5月）、
+// このサイトのフッターとメンバー紹介（さいたま事務所・代表社員）。
+
+export const SITE_URL = "https://studiosaitama.com"
+
+export const COMPANY = {
+  name: "スタジオサイタマ",
+  legalName: "スタジオサイタマ合同会社",
+  nameReading: "すたじおさいたま",
+  nameEn: "Studio Saitama",
+  legalNameEn: "Studio Saitama LLC",
+  domain: "studiosaitama.com",
+  corporateNumber: "9011003009936",
+  foundingDate: "2019-05",
+  foundingLabel: "2019年5月",
+  representative: { title: "代表社員", name: "加藤千晃", nameEn: "Chiaki Kato" },
+  office: {
+    label: "さいたま事務所",
+    postalCode: "331-0811",
+    region: "埼玉県",
+    locality: "さいたま市北区",
+    street: "吉野町2丁目3-4",
+  },
+  email: "info@studiosaitama.com",
+} as const
+
+export const OFFICE_ADDRESS_LINE = `〒${COMPANY.office.postalCode} ${COMPANY.office.region}${COMPANY.office.locality}${COMPANY.office.street}`
+
+// 事業内容。トップの SPECIALITY と会社概要の両方がこの一覧を使う。
+export const SERVICES = [
+  { label: "Business Design", labelJa: "事業づくり", items: ["事業構想", "戦略立案", "組織デザイン", "PoC"] },
+  { label: "System & Development", labelJa: "システムと開発", items: ["システム導入", "AI活用設計", "AIエージェント設計", "DX"] },
+  { label: "Brand & Communication", labelJa: "ブランドとコミュニケーション", items: ["ブランド戦略設計", "理念開発", "リサーチ", "クリエイティブ制作"] },
+  { label: "Community & Growth", labelJa: "コミュニティと成長", items: ["コミュニティ運営", "イベント設計", "ナレッジ設計"] },
+] as const
+
+// 会社が自分で持つ公開の窓口だけを入れる（WAZAO-IPPON の Instagram は会社の窓口ではないので入れない）。
+export const OFFICIAL_PROFILES = [
+  { label: "PR TIMES（プレスリリース）", url: "https://prtimes.jp/main/html/searchrlp/company_id/56466" },
+  { label: "GitHub", url: "https://github.com/StudioSaitama-LLC" },
+] as const
+
+export const NTA_URL = `https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=${COMPANY.corporateNumber}`

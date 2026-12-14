@@ -24,7 +24,7 @@ export default function ContactSection() {
       <div className="max-w-7xl mx-auto px-6">
         {/* Contact Title */}
         <div className="mb-16">
-          <div className="hilowave-text text-left text-[clamp(40px,16vw,256px)]">CONTACT</div>
+          <h2 className="hilowave-text text-left text-[clamp(40px,16vw,256px)]">CONTACT</h2>
         </div>
         {/* Contact Form */}
         <div className="max-w-4xl mx-auto">

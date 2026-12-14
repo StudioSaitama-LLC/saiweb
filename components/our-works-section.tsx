@@ -21,7 +21,7 @@ export default function OurWorksSection() {
       {/* PROJECTS Title */}
       <div className="hero-gradient py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="font-extrabold text-left text-[#3B82F6] leading-[0.8] tracking-[-0.02em] font-inter text-[clamp(40px,16vw,256px)]">PROJECTS</div>
+          <h2 className="font-extrabold text-left text-[#3B82F6] leading-[0.8] tracking-[-0.02em] font-inter text-[clamp(40px,16vw,256px)]">PROJECTS</h2>
         </div>
       </div>
 
@@ -36,7 +36,9 @@ export default function OurWorksSection() {
             <div className="absolute inset-0">
               <img
                 src={project.image}
-                alt={project.title}
+                alt={`${project.title}（${project.client}）`}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-black bg-opacity-50" />

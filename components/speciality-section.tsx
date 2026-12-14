@@ -1,25 +1,11 @@
+"use client"
+
 import { useState } from "react"
+import { SERVICES } from "@/lib/site"
 
 export function SpecialitySection() {
-  // 各カテゴリの単語リスト
-  const abilityCategories = [
-    {
-      label: "Business Design",
-      items: ["事業構想", "戦略立案", "組織デザイン", "PoC"],
-    },
-    {
-      label: "System & Development",
-      items: ["システム導入", "AI活用設計", "AIエージェント設計", "DX"],
-    },
-    {
-      label: "Brand & Communication",
-      items: ["ブランド戦略設計", "理念開発", "リサーチ", "クリエイティブ制作"],
-    },
-    {
-      label: "Community & Growth",
-      items: ["コミュニティ運営", "イベント設計", "ナレッジ設計"],
-    },
-  ];
+  // 各カテゴリの単語リスト（会社概要のページと同じ一覧を使う）
+  const abilityCategories = SERVICES;
 
   // 選択状態を管理（Setで管理）
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -39,7 +25,7 @@ export function SpecialitySection() {
 
   return (
     <section className="w-full max-w-7xl mx-auto px-6 mt-32 mb-32">
-      <div className="font-extrabold text-left text-[#3B82F6] leading-[0.8] tracking-[-0.02em] font-inter text-[clamp(40px,16vw,256px)]">SPECIALITY</div>
+      <h2 className="font-extrabold text-left text-[#3B82F6] leading-[0.8] tracking-[-0.02em] font-inter text-[clamp(40px,16vw,256px)]">SPECIALITY</h2>
       <div className="text-[20px] sm:text-[24px] md:text-[36px] text-blue-500 mt-8 font-bold japanese-text">現場でブリコラージュし、領域を跨いでサイ適を描く</div>
 
       {/* 3枚のカード（バリュー） */}

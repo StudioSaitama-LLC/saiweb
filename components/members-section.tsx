@@ -68,11 +68,11 @@ export default function MembersSection() {
   ]
 
   return (
-    <div className="hero-gradient py-24 snap-start">
+    <div id="member" className="hero-gradient py-24 snap-start">
       <div className="max-w-7xl mx-auto px-6">
         {/* Members Title */}
         <div className="mb-16">
-          <div className="hilowave-text text-center lg:text-left text-[clamp(40px,16vw,256px)]">MEMBER</div>
+          <h2 className="hilowave-text text-center lg:text-left text-[clamp(40px,16vw,256px)]">MEMBER</h2>
         </div>
 
         {/* Members Grid */}
@@ -89,6 +89,10 @@ export default function MembersSection() {
                     <img
                       src={member.image}
                       alt={member.name}
+                      width={128}
+                      height={128}
+                      loading="lazy"
+                      decoding="async"
                       className="object-cover w-full h-full"
                     />
                   ) : (

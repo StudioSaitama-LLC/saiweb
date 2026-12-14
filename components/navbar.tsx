@@ -21,10 +21,11 @@ export default function Navbar() {
     }
   }, [scrolled])
 
+  // 下のページからも使うので、トップの場所は「/#…」で書く
   const navItems = [
-    { icon: Home, label: "ホーム", href: "#top" },
-    { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/wazaoippon/" },
-    { icon: Mail, label: "お問い合わせ", href: "#contact" },
+    { icon: Home, label: "ホーム", href: "/#top" },
+    { icon: Instagram, label: "Instagram", ariaLabel: "WAZAO-IPPON の Instagram", href: "https://www.instagram.com/wazaoippon/" },
+    { icon: Mail, label: "お問い合わせ", href: "/#contact" },
   ]
 
   return (
@@ -32,17 +33,20 @@ export default function Navbar() {
       <div
         className={`nav-pill rounded-full px-8 py-4 flex items-center justify-between min-w-fit transition-all duration-300 ${scrolled ? "bg-opacity-85 shadow-lg" : ""}`}
       >
-        <div className="text-blue-500 font-semibold text-lg tracking-wide whitespace-nowrap">STUDIO SAITAMA</div>
+        <a href="/#top" className="text-blue-500 font-semibold text-lg tracking-wide whitespace-nowrap">STUDIO SAITAMA</a>
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center space-x-4 ml-8">
           {navItems.map((item, index) => (
-            <NavIcon key={index} icon={item.icon} href={item.href} />
+            <NavIcon key={index} icon={item.icon} href={item.href} label={item.ariaLabel ?? item.label} />
           ))}
         </div>
 
         {/* Mobile Menu Button */}
         <button
+          type="button"
+          aria-label={isMenuOpen ? "メニューを閉じる" : "メニューを開く"}
+          aria-expanded={isMenuOpen}
           className="md:hidden ml-6 text-blue-500 hover:text-blue-600 transition-colors"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
         >
@@ -56,7 +60,7 @@ export default function Navbar() {
           <div className="flex flex-col space-y-4">
             {navItems.map((item, index) => (
               <div key={index} className="flex items-center space-x-3">
-                <NavIcon icon={item.icon} href={item.href} />
+                <NavIcon icon={item.icon} href={item.href} label={item.ariaLabel ?? item.label} />
                 <span className="text-sm text-gray-600 japanese-text">{item.label}</span>
               </div>
             ))}
@@ -67,10 +71,16 @@ export default function Navbar() {
   )
 }
 
-function NavIcon({ icon: Icon, href }: { icon: any; href?: string }) {
+function NavIcon({ icon: Icon, href, label }: { icon: any; href?: string; label: string }) {
+  const external = href?.startsWith("http")
   return (
-    <a href={href} className="p-3 bg-blue-50 bg-opacity-70 rounded-full text-blue-500 hover:bg-blue-100 hover:text-blue-600 transition-all cursor-pointer backdrop-blur-sm">
-      <Icon size={20} />
+    <a
+      href={href}
+      aria-label={label}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="p-3 bg-blue-50 bg-opacity-70 rounded-full text-blue-500 hover:bg-blue-100 hover:text-blue-600 transition-all cursor-pointer backdrop-blur-sm"
+    >
+      <Icon size={20} aria-hidden="true" />
     </a>
   )
 }

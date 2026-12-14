@@ -15,12 +15,12 @@ export default function HeroSection() {
             {/* Left Content */}
             <div className="space-y-8 w-full pt-0 sm:pt-4 mt-24 lg:mt-0">
               <div className="space-y-4">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
+                <p className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
                   <span className="text-blue-500">Discover the HORN you</span><br />
                   <span className="text-blue-600">own,</span><br />
                   <span className="text-blue-500">sharpen it,</span><br />
                   <span className="text-blue-600">sharpen, sharpen it.</span>
-                </h1>
+                </p>
               </div>
               <div className="space-y-4">
                 <div className="text-lg sm:text-xl md:text-3xl text-gray-800 font-medium">
@@ -47,10 +47,15 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* STUDIO SAITAMA左揃え・大きく・さらに下に配置 */}
+          {/* STUDIO SAITAMA左揃え・大きく・さらに下に配置。社名をページの見出し（h1）にする */}
           <div className="mt-56 mb-8 flex flex-col items-start justify-center px-0">
-            <span className="font-extrabold text-[#3B82F6] text-left leading-[0.9] tracking-[-0.02em] font-inter block" style={{fontSize: 'clamp(80px,18vw,236px)'}}>STUDIO</span>
-            <span className="font-extrabold text-[#3B82F6] text-left leading-[0.9] tracking-[-0.02em] font-inter block" style={{fontSize: 'clamp(80px,18vw,236px)'}}>SAITAMA</span>
+            <h1>
+              <span className="font-extrabold text-[#3B82F6] text-left leading-[0.9] tracking-[-0.02em] font-inter block" style={{fontSize: 'clamp(80px,18vw,236px)'}}>STUDIO</span>{" "}
+              <span className="font-extrabold text-[#3B82F6] text-left leading-[0.9] tracking-[-0.02em] font-inter block" style={{fontSize: 'clamp(80px,18vw,236px)'}}>SAITAMA</span>
+            </h1>
+            <p className="mt-8 max-w-4xl text-lg sm:text-xl md:text-2xl text-blue-600 leading-relaxed japanese-text">
+              スタジオサイタマは、埼玉を拠点に、AI×クリエイティブで<br className="hidden md:inline" />スモールチームの突破口をつくる会社です。
+            </p>
           </div>
         </div>
       </div>
