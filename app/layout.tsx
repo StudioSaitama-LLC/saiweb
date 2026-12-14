@@ -28,6 +28,8 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: COMPANY.name,
+  // 電話番号は載せていない。iPhone の Safari が法人番号（13 桁）などを電話番号と見なしてリンクにしないようにする。
+  formatDetection: { telephone: false },
   robots: {
     index: true,
     follow: true,
