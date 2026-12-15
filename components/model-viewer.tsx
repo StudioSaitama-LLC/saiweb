@@ -4,33 +4,27 @@ import * as React from "react"
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from "react";
 
-declare global {
-  namespace JSX {
-    interface IntrinsicElements {
-      'model-viewer': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement> & {
-        src: string;
-        alt: string;
-        'auto-rotate'?: boolean;
-        'camera-controls'?: boolean;
-        'shadow-intensity'?: string;
-        'camera-orbit'?: string;
-        'min-camera-orbit'?: string;
-        'max-camera-orbit'?: string;
-        'rotation-per-second'?: string;
-        'disable-pan'?: boolean;
-        'disable-zoom'?: boolean;
-        'disable-tap'?: boolean;
-        'disable-rotate'?: boolean;
-        reveal?: string;
-        loading?: string;
-      }, HTMLElement>;
-    }
-  }
+// 3D 表示の部品（model-viewer）は、この部品を表示するページでだけ読む（ほかのページの読み込みを軽くする）。
+const MODEL_VIEWER_SRC = "https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js";
+
+function ensureModelViewerScript() {
+  if (customElements.get("model-viewer")) return;
+  if (document.querySelector(`script[src="${MODEL_VIEWER_SRC}"]`)) return;
+  const script = document.createElement("script");
+  script.type = "module";
+  script.src = MODEL_VIEWER_SRC;
+  document.head.appendChild(script);
 }
+
+// model-viewer の型は app/types.d.ts で宣言する。
 
 const ModelViewerComponent = () => {
   const [mobile, setMobile] = useState(false);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    ensureModelViewerScript();
+  }, []);
 
   useEffect(() => {
     const checkMobile = () => setMobile(typeof window !== "undefined" && window.innerWidth < 1024);
@@ -62,7 +56,7 @@ const ModelViewerComponent = () => {
 // クライアントサイドのみでレンダリング
 const ModelViewer = dynamic(() => Promise.resolve(ModelViewerComponent), {
   ssr: false,
-  loading: () => <div className="w-full h-full bg-gray-200 animate-pulse" />
+  loading: () => <div className="w-full h-full" aria-hidden="true" />
 });
 
 export default ModelViewer; 

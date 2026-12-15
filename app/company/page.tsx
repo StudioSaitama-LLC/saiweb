@@ -1,0 +1,184 @@
+import type React from "react"
+import type { Metadata } from "next"
+import Navbar from "@/components/navbar"
+import Footer from "@/components/footer"
+import JsonLd from "@/components/json-ld"
+import SubpageHeader from "@/components/subpage-header"
+import { COMPANY, HEAD_OFFICE_LINE, OFFICE_ADDRESS_LINE, OFFICIAL_PROFILES, SERVICES } from "@/lib/site"
+import { breadcrumbNode, faqNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
+
+const PATH = "/company/"
+const NAME = "会社概要"
+const TITLE = `${NAME}｜${COMPANY.legalName}（${COMPANY.legalNameEn}）`
+const DESCRIPTION = `${COMPANY.legalName}（${COMPANY.legalNameEn}／${COMPANY.nameReading}）の会社概要。${COMPANY.headOffice.label}と${COMPANY.office.label}の所在地、設立、代表社員、法人番号、事業内容と、よくある質問をまとめています。`
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
+
+// 答えはこのサイトに載せている事実だけで書く（サービスの値段・取引先・実績の数字は書かない）。
+const FAQ = [
+  {
+    q: "スタジオサイタマはどんな会社ですか？",
+    a: "中小企業や小規模チームの事業づくりを、AI・ICT・クリエイティブで支える会社です。事業構想や戦略立案、AI活用設計・AIエージェント設計などのシステムと開発、ブランド戦略設計やクリエイティブ制作、コミュニティ運営まで、4 つの領域を跨いでサポートします。",
+  },
+  {
+    q: "社名の表記と読み方を教えてください。",
+    a: `正式な社名は${COMPANY.legalName}で、読み方は「${COMPANY.nameReading}」、英文社名は${COMPANY.legalNameEn}です。ふだんは「${COMPANY.name}」「${COMPANY.nameEn}」と表記しています。公式サイトは${COMPANY.domain}です。`,
+  },
+  {
+    q: "どこを拠点にしていますか？",
+    a: `${COMPANY.office.label}（${OFFICE_ADDRESS_LINE}）を拠点に活動しています。登記上の${COMPANY.headOffice.label}は${HEAD_OFFICE_LINE}です。`,
+  },
+  {
+    q: "AIの活用について相談できますか？",
+    a: "はい。スタジオサイタマはAIによる業務刷新（AIX）に力を注いでいます。AI活用設計やAIエージェント設計のご相談は、お問い合わせフォームまたはメールでご連絡ください。",
+  },
+  {
+    q: "問い合わせの方法を教えてください。",
+    a: `このサイトのお問い合わせフォーム、またはメール（${COMPANY.email}）でご連絡ください。`,
+  },
+] as const
+
+const linkClass = "text-blue-700 underline underline-offset-4 hover:text-blue-800"
+
+export default function CompanyPage() {
+  const rows: { label: string; value: React.ReactNode }[] = [
+    { label: "商号", value: COMPANY.legalName },
+    { label: "英文社名", value: COMPANY.legalNameEn },
+    { label: "表記・よみ", value: `${COMPANY.name}（${COMPANY.nameReading}）／${COMPANY.nameEn}` },
+    { label: COMPANY.representative.title, value: `${COMPANY.representative.name}（${COMPANY.representative.nameEn}）` },
+    { label: "設立", value: COMPANY.foundingLabel },
+    { label: COMPANY.headOffice.label, value: HEAD_OFFICE_LINE },
+    {
+      label: "拠点",
+      value: (
+        <>
+          {COMPANY.office.label}（{OFFICE_ADDRESS_LINE}）
+        </>
+      ),
+    },
+    // 国税庁の公表サイトへのリンクは付けない（開くと本店の番地まで見えるため。サイトに載せる本店は区まで）。
+    { label: "法人番号", value: COMPANY.corporateNumber },
+    {
+      label: "事業内容",
+      value: (
+        <ul className="space-y-2">
+          {SERVICES.map((service) => (
+            <li key={service.label}>
+              <span className="font-bold">{service.labelJa}</span>：{service.items.join("・")}
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    {
+      label: "連絡先",
+      value: (
+        <>
+          <a href={`mailto:${COMPANY.email}`} className={linkClass}>
+            {COMPANY.email}
+          </a>
+          <br />
+          <a href="/#contact" className={linkClass}>
+            お問い合わせフォーム
+          </a>
+        </>
+      ),
+    },
+    {
+      label: "メンバー",
+      value: (
+        <a href="/#member" className={linkClass}>
+          トップページの MEMBER
+        </a>
+      ),
+    },
+    {
+      label: "公式の窓口",
+      value: (
+        <ul className="space-y-2">
+          {OFFICIAL_PROFILES.map((profile) => (
+            <li key={profile.url}>
+              <a href={profile.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                {profile.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+  ]
+
+  return (
+    <>
+      <JsonLd
+        nodes={[
+          organizationNode(),
+          websiteNode(),
+          webPageNode({ path: PATH, name: TITLE, description: DESCRIPTION, type: "AboutPage" }),
+          breadcrumbNode({ path: PATH, name: NAME }),
+          faqNode({ path: PATH, items: FAQ }),
+        ]}
+      />
+      <Navbar />
+      <main className="hero-gradient min-h-screen overflow-x-hidden">
+        <SubpageHeader eyebrow="COMPANY" title={`${NAME}｜${COMPANY.legalName}`} current={NAME} />
+
+        <section className="max-w-7xl mx-auto px-6 mt-16">
+          <h2 className="text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text">スタジオサイタマについて</h2>
+          <div className="mt-6 max-w-4xl space-y-4 text-base md:text-lg text-neutral-800 leading-relaxed japanese-text font-medium">
+            <p>
+              スタジオサイタマ（Studio Saitama）は、埼玉を拠点に、AI・ICT・クリエイティブを駆使してスモールチームの突破口をつくる、クリエイティブ＆テクノロジーカンパニーです。
+            </p>
+            <p>
+              主流ではなく傍流に立ち、中小企業や小規模チームの素早い意思決定としなやかな挑戦力を、AIとの協働で広げていきます。
+            </p>
+          </div>
+        </section>
+
+        <section className="max-w-7xl mx-auto px-6 mt-16">
+          <h2 className="text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text">会社情報</h2>
+          <dl className="mt-6 nav-pill rounded-3xl px-6 md:px-10 py-4">
+            {rows.map((row) => (
+              <div key={row.label} className="grid grid-cols-1 md:grid-cols-[12rem_1fr] gap-1 md:gap-8 py-5 border-b border-blue-100 last:border-b-0">
+                <dt className="text-blue-700 font-bold japanese-text">{row.label}</dt>
+                <dd className="text-neutral-800 leading-relaxed">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="max-w-7xl mx-auto px-6 mt-16 pb-24">
+          <h2 className="text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text">よくある質問</h2>
+          <div className="mt-6 space-y-6">
+            {FAQ.map((item) => (
+              <div key={item.q} className="nav-pill rounded-3xl p-6 md:p-8">
+                <h3 className="text-lg md:text-xl text-blue-700 font-bold japanese-text">{item.q}</h3>
+                <p className="mt-3 text-neutral-800 leading-relaxed">{item.a}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-12 max-w-4xl text-sm text-neutral-600 leading-relaxed">
+            <h2 className="text-base text-blue-700 font-bold japanese-text">このサイトのアクセス解析について</h2>
+            <p className="mt-2">
+              このサイトでは、利用状況を知ってサイトを良くするために、Google アナリティクスを使っています。Google アナリティクスは Cookie を使い、個人を特定しない形で、見られたページなどの情報を集めます。集めた情報は{" "}
+              <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                Google のポリシー
+              </a>
+              に基づいて扱われます。計測を止めたい場合は、Google の{" "}
+              <a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                オプトアウト用アドオン
+              </a>
+              を使えます。
+            </p>
+          </div>
+          <div className="mt-12 flex justify-center">
+            <a href="/#contact" className="bg-blue-600 hover:bg-blue-700 text-white text-lg font-bold px-10 py-4 rounded-full shadow-lg transition-all duration-300 japanese-text">
+              お問い合わせ
+            </a>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  )
+}

@@ -2,32 +2,35 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import { Zen_Kaku_Gothic_New } from "next/font/google"
+import Script from "next/script"
 import "./globals.css"
+import { COMPANY, GA_MEASUREMENT_ID, SITE_URL } from "@/lib/site"
+import { HOME_TITLE, OG_IMAGE, SITE_DESCRIPTION } from "@/lib/seo"
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
 })
 
+// 和文フォントは分割ファイルが多い（先読みすると 240 本・約 3MB）。先読みせず、使う文字の分だけ読ませる。
 const zenKakuGothicNew = Zen_Kaku_Gothic_New({
   weight: ["400", "500", "700"],
   subsets: ["latin"],
   variable: "--font-zen-kaku-gothic-new",
+  preload: false,
 })
 
-const siteUrl = "https://studiosaitama.com"
-const siteName = "Studio Saitama"
-const siteTitle = "Studio Saitama — AI×クリエイティブで、スモールチームの突破口をつくる"
-const siteDescription =
-  "スタジオサイタマは、AI/ICT/クリエイティブを駆使してスモールチームの突破口を創るクリエイティブ＆テクノロジーカンパニー。ブランド戦略設計、AI活用設計、システム開発、コミュニティ運営まで、領域を跨いでサポートします。"
-
+// 全ページ共通の既定。題名・説明・canonical・構造化データは各ページで渡す。
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: siteTitle,
-  description: siteDescription,
-  alternates: {
-    canonical: siteUrl,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: HOME_TITLE,
+    template: `%s｜${COMPANY.name}（${COMPANY.nameEn}）`,
   },
+  description: SITE_DESCRIPTION,
+  applicationName: COMPANY.name,
+  // 電話番号は載せていない。iPhone の Safari が法人番号（13 桁）などを電話番号と見なしてリンクにしないようにする。
+  formatDetection: { telephone: false },
   robots: {
     index: true,
     follow: true,
@@ -35,62 +38,15 @@ export const metadata: Metadata = {
     "max-snippet": -1,
   },
   openGraph: {
-    title: siteTitle,
-    description: siteDescription,
-    url: siteUrl,
-    siteName,
+    siteName: COMPANY.name,
     type: "website",
     locale: "ja_JP",
-    images: [
-      {
-        url: `${siteUrl}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: siteName,
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
-    images: [`${siteUrl}/og-image.png`],
+    images: [OG_IMAGE.url],
   },
-}
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": `${siteUrl}/#organization`,
-  name: "スタジオサイタマ合同会社",
-  alternateName: "Studio Saitama LLC",
-  url: siteUrl,
-  logo: {
-    "@type": "ImageObject",
-    url: `${siteUrl}/og-image.png`,
-  },
-  description: siteDescription,
-  email: "info@studiosaitama.com",
-  foundingDate: "2024",
-  knowsAbout: [
-    "AI活用設計",
-    "AIエージェント設計",
-    "ブランド戦略設計",
-    "システム開発",
-    "DX推進",
-    "コミュニティ運営",
-  ],
-  sameAs: [],
-}
-
-const webSiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": `${siteUrl}/#website`,
-  name: siteName,
-  url: siteUrl,
-  publisher: { "@id": `${siteUrl}/#organization` },
-  inLanguage: "ja",
 }
 
 export default function RootLayout({
@@ -100,23 +56,27 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ja">
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify([organizationSchema, webSiteSchema]),
-          }}
-        />
-        <script
-          type="module"
-          src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"
-          async
-        />
-      </head>
       <body
         className={`${inter.variable} ${zenKakuGothicNew.variable} font-sans`}
       >
         {children}
+        {/* Google アナリティクス。ページが動き出したらすぐ設定を積み、タグ本体は async で 1 回だけ足す。
+            外部の Script を直接置くと先読み（preload）が付いて最初の表示と取り合うので、ここで足している。
+            読み込みの終わりまで待つと、すぐ離れた人や遅い回線の人が数から漏れる。 */}
+        <Script id="ga4" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');
+(function(){
+  if (document.getElementById('ga4-lib')) return;
+  var s = document.createElement('script');
+  s.id = 'ga4-lib';
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}';
+  document.head.appendChild(s);
+})();`}
+        </Script>
       </body>
     </html>
   )
