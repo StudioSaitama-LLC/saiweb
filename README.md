@@ -35,9 +35,11 @@ Node.js 20 と pnpm 9 を使います。
 
 ```sh
 pnpm install
-pnpm dev        # 開発用のサーバー
-pnpm build      # out/ に静的な HTML を書き出す
+pnpm dev
+pnpm build
 ```
+
+`pnpm dev` は開発用のサーバーを起こし、`pnpm build` は `out/` に静的な HTML を書き出します。
 
 `next.config.mjs` は組み立ての時に型と ESLint のエラーを止めません。型は別に調べます。
 
