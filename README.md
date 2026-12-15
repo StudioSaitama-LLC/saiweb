@@ -1,30 +1,54 @@
-# Next js corporate site
+# スタジオサイタマ 公式サイト（studiosaitama.com）
 
-*Automatically synced with your [v0.dev](https://v0.dev) deployments*
+スタジオサイタマ合同会社（Studio Saitama LLC）の公式サイト <https://studiosaitama.com/> のソースです。
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/bujiros-projects/v0-next-js-corporate-site)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.dev-black?style=for-the-badge)](https://v0.dev/chat/projects/ZfXOSzTkuOy)
+スタジオサイタマ（Studio Saitama／すたじおさいたま）は、埼玉県さいたま市のさいたま事務所を拠点に活動するクリエイティブ＆テクノロジーカンパニーです。AI活用設計・AIエージェント設計、事業構想、ブランド戦略設計、コミュニティ運営まで、領域を跨いでスモールチームをサポートします。
 
-## Overview
+*Studio Saitama LLC is a creative and technology company working from its office in Saitama City, Japan. This repository holds the source of its official website.*
 
-This repository will stay in sync with your deployed chats on [v0.dev](https://v0.dev).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.dev](https://v0.dev).
+| ページ | URL |
+|---|---|
+| トップ | <https://studiosaitama.com/> |
+| 会社概要・よくある質問 | <https://studiosaitama.com/company/> |
+| AI協業（AIX） | <https://studiosaitama.com/aix/> |
 
-## Deployment
+会社の基本の情報（商号・所在地・設立・代表社員・事業内容）は会社概要のページに、お問い合わせの窓口はトップの CONTACT にあります。
 
-Your project is live at:
+## 作り
 
-**[https://vercel.com/bujiros-projects/v0-next-js-corporate-site](https://vercel.com/bujiros-projects/v0-next-js-corporate-site)**
+- Next.js 15（App Router）・React 19・TypeScript・Tailwind CSS
+- `next.config.mjs` の `output: "export"` で静的な HTML に書き出し、GitHub Pages で配信します（独自ドメインは `public/CNAME`）
 
-## Build your app
+| 場所 | 中身 |
+|---|---|
+| `app/` | ページ（トップ・`company/`・`aix/`・404）、共通のレイアウト、アイコン |
+| `components/` | 各節の部品（ナビ・フッター・3D の表示など） |
+| `lib/site.ts` | サイトに載せる会社の事実の正本。題名・説明・構造化データ・会社概要はここから読みます |
+| `lib/seo.ts` | 題名・説明と構造化データ（JSON-LD）の組み立て |
+| `public/` | 画像・3D モデル・`robots.txt`・`sitemap.xml` |
+| `scripts/` | 画像の最適化、OG 画像の生成、検索順位の見張り（説明は `docs/seo-rank-watch.md`） |
+| `data/seo/` | 検索順位の見張りの公開の設定と、空のひな形（実測の数字はこのリポに入れません） |
 
-Continue building your app on:
+## 手元で動かす
 
-**[https://v0.dev/chat/projects/ZfXOSzTkuOy](https://v0.dev/chat/projects/ZfXOSzTkuOy)**
+Node.js 20 と pnpm 9 を使います。
 
-## How It Works
+```sh
+pnpm install
+pnpm dev
+pnpm build
+```
 
-1. Create and modify your project using [v0.dev](https://v0.dev)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+`pnpm dev` は開発用のサーバーを起こし、`pnpm build` は `out/` に静的な HTML を書き出します。
+
+`next.config.mjs` は組み立ての時に型と ESLint のエラーを止めません。型は別に調べます。
+
+```sh
+pnpm exec tsc --noEmit
+```
+
+## 公開
+
+`main` に入った変更は、`.github/workflows/deploy.yml` が組み立てて GitHub Pages に出します。変更はブランチを切って、プルリクエストで入れます。
+
+会社の事実を直すときは `lib/site.ts` を直します。公開されている事実だけを書き、本店の番地・電話番号・金額・取引先の名前は載せません。
