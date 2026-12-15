@@ -4,13 +4,13 @@ import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
 import SubpageHeader from "@/components/subpage-header"
-import { COMPANY, OFFICE_ADDRESS_LINE, OFFICIAL_PROFILES, SERVICES } from "@/lib/site"
+import { COMPANY, HEAD_OFFICE_LINE, OFFICE_ADDRESS_LINE, OFFICIAL_PROFILES, SERVICES } from "@/lib/site"
 import { breadcrumbNode, faqNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
 
 const PATH = "/company/"
 const NAME = "会社概要"
 const TITLE = `${NAME}｜${COMPANY.legalName}（${COMPANY.legalNameEn}）`
-const DESCRIPTION = `${COMPANY.legalName}（${COMPANY.legalNameEn}／${COMPANY.nameReading}）の会社概要。${COMPANY.office.label}の拠点情報、設立、代表社員、法人番号、事業内容と、よくある質問をまとめています。`
+const DESCRIPTION = `${COMPANY.legalName}（${COMPANY.legalNameEn}／${COMPANY.nameReading}）の会社概要。${COMPANY.headOffice.label}と${COMPANY.office.label}の所在地、設立、代表社員、法人番号、事業内容と、よくある質問をまとめています。`
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
 
@@ -26,7 +26,7 @@ const FAQ = [
   },
   {
     q: "どこを拠点にしていますか？",
-    a: `${COMPANY.office.label}（${OFFICE_ADDRESS_LINE}）を拠点に活動しています。`,
+    a: `${COMPANY.office.label}（${OFFICE_ADDRESS_LINE}）を拠点に活動しています。登記上の${COMPANY.headOffice.label}は${HEAD_OFFICE_LINE}です。`,
   },
   {
     q: "AIの活用について相談できますか？",
@@ -47,6 +47,7 @@ export default function CompanyPage() {
     { label: "表記・よみ", value: `${COMPANY.name}（${COMPANY.nameReading}）／${COMPANY.nameEn}` },
     { label: COMPANY.representative.title, value: `${COMPANY.representative.name}（${COMPANY.representative.nameEn}）` },
     { label: "設立", value: COMPANY.foundingLabel },
+    { label: COMPANY.headOffice.label, value: HEAD_OFFICE_LINE },
     {
       label: "拠点",
       value: (
@@ -55,7 +56,7 @@ export default function CompanyPage() {
         </>
       ),
     },
-    // 国税庁の公表サイトへのリンクは付けない（開くと本店の番地まで見えるため。本店を載せるかは持ち主が決める）。
+    // 国税庁の公表サイトへのリンクは付けない（開くと本店の番地まで見えるため。サイトに載せる本店は区まで）。
     { label: "法人番号", value: COMPANY.corporateNumber },
     {
       label: "事業内容",

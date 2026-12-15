@@ -57,8 +57,14 @@ export function organizationNode() {
     description: SITE_DESCRIPTION,
     email: COMPANY.email,
     foundingDate: COMPANY.foundingDate,
-    // さいたま事務所は「拠点」なので address（会社の所在地＝本店と読まれやすい）には入れず、location の Place で示す。
-    // 本店を載せるかは持ち主が決める。載せると決まったら address に区まで（番地なし）を書く。
+    // address は会社の所在地＝登記上の本店。区まで書く（番地は書かない）。
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: COMPANY.headOffice.region,
+      addressLocality: COMPANY.headOffice.locality,
+      addressCountry: "JP",
+    },
+    // さいたま事務所は「拠点」なので address（本店と読まれる）には入れず、location の Place で示す。
     location: {
       "@type": "Place",
       name: COMPANY.office.label,

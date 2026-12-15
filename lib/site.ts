@@ -1,6 +1,6 @@
 // サイトに載せる会社の事実の正本。題名・説明・構造化データ・会社概要のページはここから読む。
 // 公開済みの事実だけを書く（本店の番地・電話番号・金額・取引先の名前は載せない）。
-// 出典: 国税庁 法人番号公表サイト（商号・法人番号）、自社の PR TIMES 企業ページ（設立 2019年5月）、
+// 出典: 国税庁 法人番号公表サイト（商号・法人番号・本店の所在地）、自社の PR TIMES 企業ページ（設立 2019年5月）、
 // このサイトのフッターとメンバー紹介（さいたま事務所・代表社員）。
 
 export const SITE_URL = "https://studiosaitama.com"
@@ -16,6 +16,12 @@ export const COMPANY = {
   foundingDate: "2019-05",
   foundingLabel: "2019年5月",
   representative: { title: "代表社員", name: "加藤千晃", nameEn: "Chiaki Kato" },
+  // 登記上の本店。載せるのは区まで（番地は書かない）。
+  headOffice: {
+    label: "本店",
+    region: "東京都",
+    locality: "目黒区",
+  },
   office: {
     label: "さいたま事務所",
     postalCode: "331-0811",
@@ -25,6 +31,8 @@ export const COMPANY = {
   },
   email: "info@studiosaitama.com",
 } as const
+
+export const HEAD_OFFICE_LINE = `${COMPANY.headOffice.region}${COMPANY.headOffice.locality}`
 
 export const OFFICE_ADDRESS_LINE = `〒${COMPANY.office.postalCode} ${COMPANY.office.region}${COMPANY.office.locality}${COMPANY.office.street}`
 
