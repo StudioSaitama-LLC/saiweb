@@ -28,5 +28,5 @@ Studio Saitama corporate site generated from v0.dev and exported as a static Nex
 
 ## Notes
 
-- README says this repo syncs with v0.dev deployments.
+- The site deploys to GitHub Pages from `main` via `.github/workflows/deploy.yml` (pnpm 9, Node 20). The repository was initialized from v0.dev in 2025-06; v0 has made no commit since. Changes go through a branch and a pull request. See `README.md` for the current layout.
 - Build config ignores TypeScript and ESLint build errors; verify manually when changing behavior.
