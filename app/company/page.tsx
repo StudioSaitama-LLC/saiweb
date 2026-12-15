@@ -157,6 +157,20 @@ export default function CompanyPage() {
               </div>
             ))}
           </div>
+          <div className="mt-12 max-w-4xl text-sm text-neutral-600 leading-relaxed">
+            <h2 className="text-base text-blue-700 font-bold japanese-text">このサイトのアクセス解析について</h2>
+            <p className="mt-2">
+              このサイトでは、利用状況を知ってサイトを良くするために、Google アナリティクスを使っています。Google アナリティクスは Cookie を使い、個人を特定しない形で、見られたページなどの情報を集めます。集めた情報は{" "}
+              <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                Google のポリシー
+              </a>
+              に基づいて扱われます。計測を止めたい場合は、Google の{" "}
+              <a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                オプトアウト用アドオン
+              </a>
+              を使えます。
+            </p>
+          </div>
           <div className="mt-12 flex justify-center">
             <a href="/#contact" className="bg-blue-600 hover:bg-blue-700 text-white text-lg font-bold px-10 py-4 rounded-full shadow-lg transition-all duration-300 japanese-text">
               お問い合わせ

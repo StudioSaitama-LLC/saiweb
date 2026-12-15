@@ -2,8 +2,9 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import { Zen_Kaku_Gothic_New } from "next/font/google"
+import Script from "next/script"
 import "./globals.css"
-import { COMPANY, SITE_URL } from "@/lib/site"
+import { COMPANY, GA_MEASUREMENT_ID, SITE_URL } from "@/lib/site"
 import { HOME_TITLE, OG_IMAGE, SITE_DESCRIPTION } from "@/lib/seo"
 
 const inter = Inter({
@@ -59,6 +60,23 @@ export default function RootLayout({
         className={`${inter.variable} ${zenKakuGothicNew.variable} font-sans`}
       >
         {children}
+        {/* Google アナリティクス。ページが動き出したらすぐ設定を積み、タグ本体は async で 1 回だけ足す。
+            外部の Script を直接置くと先読み（preload）が付いて最初の表示と取り合うので、ここで足している。
+            読み込みの終わりまで待つと、すぐ離れた人や遅い回線の人が数から漏れる。 */}
+        <Script id="ga4" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');
+(function(){
+  if (document.getElementById('ga4-lib')) return;
+  var s = document.createElement('script');
+  s.id = 'ga4-lib';
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}';
+  document.head.appendChild(s);
+})();`}
+        </Script>
       </body>
     </html>
   )

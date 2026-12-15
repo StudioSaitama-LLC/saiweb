@@ -5,6 +5,10 @@
 
 export const SITE_URL = "https://studiosaitama.com"
 
+// Google アナリティクス（GA4）の測定 ID。2021〜2024 年のこのサイトに入っていたタグと同じ ID。
+// サイトを作り直した時にタグが外れ、計測が止まっていたので入れ直す。測定 ID はページの HTML に出る公開の値。
+export const GA_MEASUREMENT_ID = "G-67QTW5W6G7"
+
 export const COMPANY = {
   name: "スタジオサイタマ",
   legalName: "スタジオサイタマ合同会社",
