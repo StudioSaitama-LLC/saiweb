@@ -92,7 +92,7 @@ const MANAKA_UPDATE: DiagramSpec = {
 
 const INFAS: DiagramSpec = {
   id: "infas",
-  title: "商談の記録を、次の提案に生かす流れ",
+  title: "商談の記録を次の提案に生かす、スタジオサイタマの業務用の仕組み",
   wide: {
     w: 900, h: 310,
     zones: [{ x: 712, y: 60, w: 187, h: 232, label: "営業の仕事" }],
@@ -234,13 +234,13 @@ const REALITY: DiagramSpec = {
 
 const AIX_BASIC: DiagramSpec = {
   id: "aix-basic",
-  title: "AIを仕事に組み込む、基本の形",
+  title: "AIを仕事に組み込む形の一例",
   wide: {
     w: 900, h: 190,
     nodes: [
       { id: "ask", x: 1, y: 20, w: 192, h: 92, icon: User, label: "人が頼む・話す", sub: ["現場の言葉や記録が", "始まりになる"], tone: "person" },
       { id: "ai", x: 236, y: 20, w: 192, h: 92, icon: Sparkles, label: "AIがつくる", sub: ["文字に起こす、まとめる", "原稿や案をつくる"], tone: "ai" },
-      { id: "check", x: 471, y: 20, w: 192, h: 92, icon: UserCheck, label: "確かめる", sub: ["人の目と、自動の検査で", "中身を確かめる"], tone: "person" },
+      { id: "check", x: 471, y: 20, w: 192, h: 92, icon: UserCheck, label: "確かめる", sub: ["内容に応じて、人の目や", "自動の検査で確かめる"], tone: "person" },
       { id: "use", x: 707, y: 20, w: 192, h: 92, icon: Briefcase, label: "仕事で使う", sub: ["公開する、提案する", "記録として残す"], tone: "goal" },
     ],
     edges: [
@@ -255,7 +255,7 @@ const AIX_BASIC: DiagramSpec = {
     nodes: [
       { id: "ask", x: 1, y: 1, w: 290, h: 72, icon: User, label: "人が頼む・話す", sub: ["現場の言葉や記録が始まりになる"], tone: "person" },
       { id: "ai", x: 1, y: 105, w: 290, h: 90, icon: Sparkles, label: "AIがつくる", sub: ["文字に起こす、まとめる、", "原稿や案をつくる"], tone: "ai" },
-      { id: "check", x: 1, y: 227, w: 290, h: 72, icon: UserCheck, label: "確かめる", sub: ["人の目と、自動の検査で確かめる"], tone: "person" },
+      { id: "check", x: 1, y: 227, w: 290, h: 72, icon: UserCheck, label: "確かめる", sub: ["人の目や、自動の検査で確かめる"], tone: "person" },
       { id: "use", x: 1, y: 331, w: 290, h: 72, icon: Briefcase, label: "仕事で使う", sub: ["公開する、提案する、記録として残す"], tone: "goal" },
     ],
     edges: [
@@ -347,11 +347,11 @@ function ManakaWords() {
   return (
     <figure className="mt-10 max-w-4xl">
       <figcaption className="japanese-text text-[17px] md:text-[18px] text-slate-800">中心にあった言葉の移り変わり</figcaption>
-      <ol role="list" className="relative mt-6 grid grid-cols-5 before:absolute before:left-[10%] before:right-[10%] before:top-[31px] before:h-[1.5px] before:bg-blue-300 before:content-[''] md:before:top-[51px]">
+      <ol role="list" className="relative mt-6 grid grid-cols-5 before:absolute before:left-[10%] before:right-[10%] before:top-[31px] max-[359px]:before:top-[26px] before:h-[1.5px] before:bg-blue-300 before:content-[''] md:before:top-[51px]">
         {words.map(([word, year, month]) => (
           <li key={word} className="relative flex flex-col items-center text-center">
-            <span className={`flex h-[62px] w-[62px] items-center justify-center rounded-full border-[1.5px] border-blue-600 japanese-text text-[14px] leading-tight md:h-[102px] md:w-[102px] md:text-[20px] ${word === "間" ? "bg-blue-600 text-white" : "bg-white text-slate-800"}`}>
-              <span>{word === "写真と音の言葉" ? <span className="block text-[12px] md:text-[18px]">写真と<br />音の言葉</span> : word}</span>
+            <span className={`flex h-[62px] w-[62px] max-[359px]:h-[52px] max-[359px]:w-[52px] items-center justify-center rounded-full border-[1.5px] border-blue-600 japanese-text text-[14px] leading-tight md:h-[102px] md:w-[102px] md:text-[20px] ${word === "間" ? "bg-blue-600 text-white" : "bg-white text-slate-800"}`}>
+              <span>{word === "写真と音の言葉" ? <span className="block text-[12px] max-[359px]:text-[11px] md:text-[18px]">写真と<br />音の言葉</span> : word}</span>
             </span>
             <span className="mt-3 font-japanese text-[12px] leading-[1.5] text-slate-600 md:text-[14px]">{year}<br className="md:hidden" />{month}</span>
           </li>
@@ -370,13 +370,13 @@ export default function ProjectDiagram({ name }: { name: DiagramKey }) {
     case "manaka-update":
       return <Diagram spec={MANAKA_UPDATE} alt="担当者がSlackで頼むと、AIがデータの更新案を出し、人が確かめてから番組・記事・道具のデータに入れ、サイトのページを組み立てて公開する。" />
     case "infas-sales":
-      return <Diagram spec={INFAS} alt="商談や会議の音声をAIが文字に起こして要点と次にやることをまとめ、メールや案件の情報と合わせて取引先ごとの経緯にし、提案資料の準備、連絡、進み具合の確認に使い、次の商談につなげる。" />
+      return <Diagram spec={INFAS} alt="スタジオサイタマが自分たちの業務用につくった仕組み。商談や会議の音声をAIが文字に起こして要点と次にやることをまとめ、メールや案件の情報と合わせて取引先ごとの経緯にし、提案資料の準備、連絡、進み具合の確認に使い、次の商談につなげる。" />
     case "benten-flow":
       return <Diagram spec={BENTEN} alt="Bentenは、会議・音声デバイス・チャットの記録をデータにし、人の主観や暗黙知を拾って知識としてため、AIが現場の仕事に生かせるようにする。スタジオサイタマは業務委託を受けて、企画と設計、開発、使い始めの案内、改善を支援する。" />
     case "reality-flow":
       return <Diagram spec={REALITY} alt="それまでのサイトのレクチャーの記録87本は、見た目とURLを変えずに新しいサイトへ引き継いだ。新しい記事は、運営メンバーが原稿と画像を渡すとAIがページをつくり、人が確かめてから公開する。" />
     case "aix-basic":
-      return <Diagram spec={AIX_BASIC} alt="人が頼む、または話す。AIがつくる。人の目と自動の検査で確かめる。仕事で使う。残した記録が、次の仕事の手がかりになる。" />
+      return <Diagram spec={AIX_BASIC} alt="人が頼む、または話す。AIがつくる。内容に応じて、人の目や自動の検査で確かめる。仕事で使う。残した記録が、次の仕事の手がかりになる。" />
     case "manaka-voice":
       return <ManakaVoice />
     case "manaka-words":

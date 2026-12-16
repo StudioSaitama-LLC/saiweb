@@ -98,7 +98,7 @@ export default function AixPage() {
                   </h3>
                   <p className={`mt-4 font-japanese font-normal leading-[1.75] text-slate-800 ${index === 0 ? "max-w-[40em] text-[16px] md:text-[17px]" : "text-[15px]"}`}>{text}</p>
                   <div className={`${index === 0 ? "mt-8" : "mt-6"}`}>
-                    <StepStrip steps={steps} large={index === 0} />
+                    <StepStrip name={project.name} steps={steps} large={index === 0} />
                   </div>
                   <p aria-hidden="true" className="mt-auto pt-6 japanese-text text-[15px] text-blue-600 underline underline-offset-4">くわしく見る</p>
                 </article>

@@ -4,9 +4,9 @@ const ICONS = { mic: Mic, database: Database, library: LibraryBig, sparkles: Spa
 export type StepIcon = keyof typeof ICONS
 
 // 取り組みの流れを、4 つの印で見せる小さな図。AI がする所は淡い青の面、行き先は青い面にする。
-export default function StepStrip({ steps, large = false }: { steps: { icon: StepIcon; label: string }[]; large?: boolean }) {
+export default function StepStrip({ name, steps, large = false }: { name: string; steps: { icon: StepIcon; label: string }[]; large?: boolean }) {
   return (
-    <ol role="list" aria-label="流れ" className={`grid grid-cols-4 ${large ? "max-w-3xl" : ""}`}>
+    <ol role="list" aria-label={`${name}の流れ`} className={`grid grid-cols-4 ${large ? "max-w-3xl" : ""}`}>
       {steps.map((step, i) => {
         const Icon = ICONS[step.icon]
         const last = i === steps.length - 1

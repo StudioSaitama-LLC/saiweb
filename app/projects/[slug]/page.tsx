@@ -152,7 +152,7 @@ export default async function ProjectPage({ params }: Params) {
         ]}
       />
       <Navbar current="projects" />
-      <main className="min-h-screen overflow-x-hidden">
+      <main className="min-h-screen overflow-x-clip">
         <div className="hero-gradient pb-16">
           <header className="max-w-7xl mx-auto px-6 pt-36 md:pt-44">
             <nav aria-label="現在地" className="text-sm text-blue-700 japanese-text">
