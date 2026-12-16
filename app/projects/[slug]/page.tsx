@@ -209,6 +209,25 @@ export default async function ProjectPage({ params }: Params) {
               {section.paragraphs.map((text) => (
                 <p key={text} className="mt-6 max-w-4xl font-japanese font-medium text-[16px] md:text-[18px] leading-[2.1] text-blue-900">{text}</p>
               ))}
+              {section.flow ? (
+                <figure className="mt-10 max-w-4xl">
+                  <figcaption className="japanese-text text-[15px] text-blue-700">{section.flow.caption}</figcaption>
+                  <ol className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+                    {section.flow.steps.map((step, i) => (
+                      <li key={step.head} className="nav-pill rounded-2xl px-6 py-5">
+                        <p className="flex items-baseline gap-3 text-blue-600">
+                          <span aria-hidden="true" className="text-[24px] font-extrabold leading-none text-blue-400">{i + 1}</span>
+                          <span className="japanese-text text-[17px]">{step.head}</span>
+                        </p>
+                        <p className="mt-2 font-japanese font-medium text-[15px] leading-[1.8] text-blue-900">{step.text}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </figure>
+              ) : null}
+              {section.after?.map((text) => (
+                <p key={text} className="mt-8 max-w-4xl font-japanese font-medium text-[16px] md:text-[18px] leading-[2.1] text-blue-900">{text}</p>
+              ))}
               {section.points?.length ? (
                 <dl className="mt-8 max-w-4xl border-t border-blue-500/25">
                   {section.points.map((point) => (
