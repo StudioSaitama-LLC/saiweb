@@ -17,6 +17,8 @@ const DESCRIPTION = `${COMPANY.name}（${COMPANY.nameEn}）の取り組み・実
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PROJECTS_PATH })
 
+const AREAS = SERVICES.map((s) => ({ label: s.label, labelJa: s.labelJa, items: s.items }))
+
 const GUIDE = [
   "「2020年〜」のように終わりの年が無いものは、いまも続いている取り組みです。取引先と進める仕事と、自分たちから始めた取り組みをあわせて載せています。",
   "取り組みの中で開いた催しや出展、発売などは、その取り組みのページに「これまでの活動」としてまとめています。",
@@ -63,19 +65,20 @@ export default function ProjectsPage() {
           </div>
         </div>
 
-        <section aria-labelledby="featured-heading" className="max-w-7xl mx-auto px-6 mt-20">
-          <h2 id="featured-heading" className="japanese-text text-[26px] md:text-[34px] text-blue-600">主な取り組み</h2>
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {FEATURED_PROJECTS.map((project, index) => (
-              <ProjectCard key={project.slug} project={project} eager={index < 3} />
-            ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="all-heading" className="max-w-7xl mx-auto px-6 mt-28">
-          <h2 id="all-heading" className="japanese-text text-[26px] md:text-[34px] text-blue-600">すべての取り組み（{PROJECTS.length}件）</h2>
-          <p className="mt-3 mb-8 font-japanese font-medium text-[15px] leading-[1.9] text-blue-800">新しい順に並べています。表示は、カード・表・年ごとから選べます。</p>
-          <ProjectList items={items} areas={SERVICES.map((s) => ({ label: s.label, labelJa: s.labelJa, items: s.items }))} />
+        <ProjectList
+          items={items}
+          areas={AREAS}
+          featured={
+            <section aria-labelledby="featured-heading" className="max-w-7xl mx-auto px-6 mt-20">
+              <h2 id="featured-heading" className="japanese-text text-[26px] md:text-[34px] text-blue-600">主な取り組み</h2>
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {FEATURED_PROJECTS.map((project, index) => (
+                  <ProjectCard key={project.slug} project={project} eager={index < 3} />
+                ))}
+              </div>
+            </section>
+          }
+        >
           <p className="mt-10 font-japanese font-medium text-[14px] leading-[1.9] text-blue-800">
             公開できる取り組みから、順に載せています。守秘義務のため、名前を出していない取り組みがあります。
           </p>
@@ -84,7 +87,7 @@ export default function ProjectsPage() {
               <li key={line}>{line}</li>
             ))}
           </ul>
-        </section>
+        </ProjectList>
 
         <ContactCta />
         <Footer />

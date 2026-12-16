@@ -46,6 +46,8 @@ export type Project = {
   urlLabel?: string
   official?: boolean // url が、この取り組みそのものの公式サイト（自社の事業）
   org?: string // 相手の組織の名前（構造化データで「関係する組織」として書く）
+  orgUrl?: string // 相手の組織のサイト（url が、相手の組織ではなく、つくった物のサイトのときだけ書く）
+  links?: { label: string; url: string }[] // 概要の表の「関連リンク」に、url のほかに足すもの
   detail?: {
     title: string
     what: string // 題名（title タグ）に入れる短い説明
@@ -176,7 +178,7 @@ export const PROJECTS: Project[] = [
           "no": "01",
           "head": "どんな取り組みか",
           "paragraphs": [
-            "Bentenは、会議や日々の記録から、人の主観や暗黙知を拾い、現場で使える形にする会社です。スタジオサイタマは、そのプロダクトづくりを支援しています。"
+            "Bentenは、会議や音声デバイス、チャットなどの記録から、人の主観や暗黙知を拾い、現場で使える形にする会社です。記録をデータにして、ためた知識をAIが使えるようにするところまでを手がけています。スタジオサイタマは、そのプロダクトづくりを支援しています。"
           ]
         },
         {
@@ -698,6 +700,7 @@ export const PROJECTS: Project[] = [
     "url": "https://zipangu-tourism.com/",
     "urlLabel": "ZIPANGU Tourismのサイト",
     "org": "内外出版社",
+    "orgUrl": "https://naigai-p.co.jp/",
     "detail": {
       "title": "雑誌の記事と営業の記録を生かして、旅のメディアと営業の仕組みをつくる",
       "what": "旅のウェブメディア立ち上げと営業管理の仕組みづくり",
@@ -1090,6 +1093,12 @@ export const PROJECTS: Project[] = [
     "own": true,
     "url": "https://wazao-ippon.com/",
     "urlLabel": "WAZAO-IPPONのサイト",
+    "links": [
+      {
+        "label": "WAZAO-IPPONのInstagram",
+        "url": "https://www.instagram.com/wazaoippon/"
+      }
+    ],
     "official": true,
     "detail": {
       "title": "「なんなら釣れなくてもいい。」和竿のブランドを、自分たちで育てる",
@@ -1596,6 +1605,47 @@ export const PROJECTS_COPY = {
   "topLead": "岩槻の運送会社、大宮駅前の再開発、竹の釣り竿のブランドから、AIを使った仕組みづくり、イベントや場の企画・運営まで。頼まれて現場に入ることもあれば、面白がって自分たちから始めることもあります。資料で終わらせず、現場に関わり続けている取り組みの一部です。",
   "listLead": "業種や領域で分けてみると、ばらばらに見えるかもしれません。駅前の再開発、運送会社の社長室、竹の釣り竿のブランドまで、どれも教科書どおりの正解を持ち込まず、その場所の事情から一緒に考えてきました。誰かの現場の内側に入って進める仕事も、自分たちから始めた取り組みも、スタジオサイタマでは地続きです。主な取り組みには、関わり方を添えています。",
   "listExamples": "大宮駅東口の再開発「大宮門街」の開業準備、さいたま市岩槻区の運送会社「東栄運輸」のDXとAIによるサイト更新、竹の釣り竿「和竿」の自社ブランド「WAZAO-IPPON」"
+}
+
+// AI協業のページ（/aix/）に載せる、AIを使った取り組み。先頭の 1 件を大きく出す。
+// 文は、それぞれの個別のページに書いてあることの言い換えに留める。載せていない取り組み（slug が無いもの）は出ない。
+const AI_CASE_LIST = [
+  {
+    slug: "benten",
+    head: "会話の記録を仕事に生かす、アプリとデータの基盤づくりを支える",
+    text: "Bentenは、会議や音声デバイス、チャットなどの記録から、人の主観や暗黙知を拾い、現場で使える形にする会社です。記録をデータにして、ためた知識をAIが使えるようにするところまでを手がけています。スタジオサイタマは2026年から業務委託を受けて、会話を記録するアプリやデータの基盤の企画・設計・開発・改善を支援しています。",
+  },
+  {
+    slug: "toei-unyu",
+    head: "社内の担当者が、自分でサイトを更新できるようにする",
+    text: "岩槻の運送会社「東栄運輸」では、2026年11月から、担当者がAIを使って自分でサイトを直し、公開まで進められます。LINEで頼む道もあります。AIが直すと確認用のページが届き、見て「公開して」と返すと、サイトに反映されます。",
+  },
+  {
+    slug: "manaka-ma",
+    head: "番組や記事が増えても、更新を続けられるようにする",
+    text: "ウェブメディア「間｜MA」では、管理画面を作らず、担当者がチャット（Slack）で頼むとAIが更新の案をつくる形にしました。公開するのは、人が確かめてからです。",
+  },
+  {
+    slug: "reality-science",
+    head: "6年分の記録を引き継ぎ、新しい記事を足しやすくする",
+    text: "「現実科学ラボ」のレクチャーの記録を、見た目を変えずに新しいサイトへ移しました。原稿と画像をAIに渡すと記事のページができ、人が確かめてから公開します。",
+  },
+  {
+    slug: "infas",
+    head: "商談や会議の記録を、次の営業に生かす",
+    text: "ファッションメディアの営業支援で、商談や会議の記録に音声デバイスを取り入れました。スタジオサイタマが自分たちの仕事用につくったAIの仕組みで、要点と次にやることをまとめ、提案の準備や連絡に生かしました。",
+  },
+]
+export const AI_CASES = AI_CASE_LIST.flatMap((c) => {
+  const project = projectBySlug(c.slug)
+  return project?.detail ? [{ ...c, project }] : []
+})
+
+// 一覧を、事業内容の 1 語（lib/site.ts の SERVICES の items）で絞り込んだ状態で開くリンク。該当が無い語は undefined。
+// 絞り込みは # の後ろに書く（? にすると、同じ中身の URL が検索エンジンから別のページに見える）。
+export function projectTagLink(tag: string) {
+  const count = PROJECTS.filter((p) => p.tags.includes(tag)).length
+  return count > 0 ? { href: `/projects/#tag=${encodeURIComponent(tag)}`, count } : undefined
 }
 
 export function projectBySlug(slug: string) {

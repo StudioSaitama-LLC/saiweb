@@ -157,13 +157,15 @@ export function projectId(p: Project) {
 // 相手の組織は mentions に書く。sameAs（＝同じ物）に相手のサイトを入れると、取り組みと相手の会社が同じ物だと読まれる。
 // sameAs に入れるのは、その取り組み自身の公式サイトだけ（自社の事業）。
 export function projectNode(p: Project) {
+  // url が相手の組織ではなく、つくった物のサイトのとき（orgUrl があるとき）は、組織とサイトを分けて書く。
   const link = !p.url
     ? {}
     : p.official
       ? { sameAs: [p.url] }
-      : p.org
-        ? { mentions: { "@type": "Organization", name: p.org, url: p.url } }
-        : { subjectOf: { "@type": "WebPage", url: p.url } }
+      : {
+          ...(p.org ? { mentions: { "@type": "Organization", name: p.org, url: p.orgUrl ?? p.url } } : {}),
+          ...(!p.org || p.orgUrl ? { subjectOf: { "@type": "WebPage", url: p.url } } : {}),
+        }
   return {
     "@type": "CreativeWork",
     "@id": projectId(p),

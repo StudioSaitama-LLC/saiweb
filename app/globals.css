@@ -31,6 +31,12 @@ body {
   box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15), 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
+/* 固定のメニューの地。下へ送ると後ろに青いカードや文字が来るので、ほぼ白にして文字を読めるようにする。 */
+.nav-pill-solid {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
 .model-viewer-container {
   width: 400px;
   height: 400px;
@@ -352,5 +358,19 @@ body {
   .pj-list[data-view="years"] .pj-areas {
     grid-column: 3;
     grid-row: 1 / span 2;
+  }
+}
+
+/* 端末で「動きを減らす」を選んでいる人には、流れ続ける帯を止めて、1 周ぶんを折り返して見せる。 */
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll {
+    animation: none !important;
+    width: 100% !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 2rem;
+  }
+  .animate-scroll > [aria-hidden="true"] {
+    display: none;
   }
 }

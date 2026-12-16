@@ -20,7 +20,7 @@ export default function ProjectsSection() {
       </div>
       <div className="mt-14 flex justify-center">
         <a href="/projects/" className="bg-blue-600 hover:bg-blue-700 text-white text-lg md:text-xl font-bold px-10 py-4 rounded-full shadow-lg transition-all duration-300 japanese-text">
-          すべての取り組みを見る（{PROJECTS.length}件）
+          すべての取り組みを見る<span className="whitespace-nowrap">（{PROJECTS.length}件）</span>
         </a>
       </div>
     </section>

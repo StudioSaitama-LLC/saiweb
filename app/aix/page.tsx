@@ -4,6 +4,7 @@ import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
 import SubpageHeader from "@/components/subpage-header"
 import { COMPANY, SITE_URL } from "@/lib/site"
+import { AI_CASES, projectHref } from "@/lib/projects"
 import { ORG_ID, breadcrumbNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
 
 const PATH = "/aix/"
@@ -48,7 +49,7 @@ export default function AixPage() {
           serviceNode,
         ]}
       />
-      <Navbar />
+      <Navbar current="aix" />
       <main className="hero-gradient min-h-screen overflow-x-hidden">
         <SubpageHeader eyebrow="AIX" title={`${NAME}｜埼玉から、スモールチームのAI活用を`} current={NAME} />
 
@@ -71,6 +72,38 @@ export default function AixPage() {
               このAIX を、スモールチームと一緒に進めるのがスタジオサイタマの「AI協業」です。AIとの協働が、組織の手を広げると考えています。
             </p>
           </div>
+        </section>
+
+        {/* 実例。先頭の 1 件は横いっぱいに大きく出す。カード全体が個別のページへのリンクになる（リンクの文字は見出しだけ）。 */}
+        <section aria-labelledby="cases-heading" className="max-w-7xl mx-auto px-6 mt-20">
+          <h2 id="cases-heading" className={h2Class}>AIを使った取り組み</h2>
+          <p className="mt-6 max-w-4xl text-base md:text-lg text-neutral-800 leading-relaxed japanese-text font-medium">
+            会話の記録、サイトの更新、記事づくり、営業。AIを実際の仕事に組み込んできた例です。
+          </p>
+          <ul className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {AI_CASES.map(({ slug, head, text, project }, index) => (
+              <li key={slug} className={index === 0 ? "md:col-span-2" : ""}>
+                <article className={`nav-pill relative flex h-full flex-col rounded-3xl transition-shadow hover:shadow-xl ${index === 0 ? "p-7 md:p-10" : "p-7"}`}>
+                  <p className="japanese-text text-sm text-blue-700">
+                    <span>{project.name}</span>
+                    <span className="ml-4">{project.period}</span>
+                  </p>
+                  <h3 className={`mt-3 japanese-text text-blue-600 leading-[1.5] [text-wrap:balance] [word-break:auto-phrase] ${index === 0 ? "text-[22px] md:text-[30px]" : "text-[20px] md:text-[22px]"}`}>
+                    <a href={projectHref(project)} className="after:absolute after:inset-0 hover:underline underline-offset-4">
+                      {head}
+                    </a>
+                  </h3>
+                  <p className={`mt-4 font-japanese font-medium leading-[1.9] text-blue-900 ${index === 0 ? "max-w-4xl text-[16px] md:text-[17px]" : "text-[15px]"}`}>{text}</p>
+                  <p aria-hidden="true" className="mt-auto pt-5 japanese-text text-[15px] text-blue-600 underline underline-offset-4">くわしく見る</p>
+                </article>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8">
+            <a href="/projects/" className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">
+              取り組み・実績の一覧へ
+            </a>
+          </p>
         </section>
 
         <section className="max-w-7xl mx-auto px-6 mt-20">

@@ -97,14 +97,21 @@ export default async function ProjectPage({ params }: Params) {
       ),
     },
   ]
-  if (project.url) {
+  const links = [...(project.url && project.urlLabel ? [{ label: project.urlLabel, url: project.url }] : []), ...(project.links ?? [])]
+  if (links.length > 0) {
     rows.push({
       label: "関連リンク",
       value: (
-        <a href={project.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
-          {project.urlLabel}
-          <span aria-hidden="true"> ↗</span>
-        </a>
+        <ul className="space-y-1">
+          {links.map((link) => (
+            <li key={link.url}>
+              <a href={link.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                {link.label}
+                <span aria-hidden="true"> ↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       ),
     })
   }
@@ -336,7 +343,8 @@ export default async function ProjectPage({ params }: Params) {
           </p>
         </section>
 
-        <ContactCta note={`「${project.name}」のような取り組みのご相談は、お問い合わせの際に名前を添えてください。`} />
+        {/* 名前にかぎ括弧がある取り組み（まなか「間｜MA」）は、括弧を重ねない */}
+        <ContactCta note={`${project.name.includes("「") ? project.name : `「${project.name}」`}のような取り組みのご相談は、お問い合わせの際に名前を添えてください。`} />
         <Footer />
       </main>
     </>

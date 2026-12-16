@@ -1,28 +1,7 @@
-"use client"
-
-import { useState } from "react"
 import { SERVICES } from "@/lib/site"
+import { projectTagLink } from "@/lib/projects"
 
 export function SpecialitySection() {
-  // 各カテゴリの単語リスト（会社概要のページと同じ一覧を使う）
-  const abilityCategories = SERVICES;
-
-  // 選択状態を管理（Setで管理）
-  const [selected, setSelected] = useState<Set<string>>(new Set());
-
-  // クリック時のトグル関数
-  const handleToggle = (word: string) => {
-    setSelected(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(word)) {
-        newSet.delete(word);
-      } else {
-        newSet.add(word);
-      }
-      return newSet;
-    });
-  };
-
   return (
     <section className="w-full max-w-7xl mx-auto px-6 mt-32 mb-32">
       <h2 className="font-extrabold text-left text-[#3B82F6] leading-[0.8] tracking-[-0.02em] font-inter text-[clamp(40px,16vw,256px)]">SPECIALITY</h2>
@@ -60,36 +39,39 @@ export function SpecialitySection() {
           <div className="border-t-2 border-white/40 my-3 w-12" />
           <p className="whitespace-pre-line text-base leading-relaxed text-white">
             AIを中心に、構造の再設計を推し進める。
-            式や仕組みを根本から組み替え、柔軟で多様な課題解決に挑む。
+            やり方や仕組みを根本から組み替え、柔軟で多様な課題解決に挑む。
           </p>
         </div>
       </div>
 
-      {/* ABILITY（カテゴリごとのボックス） */}
+      {/* ABILITY（カテゴリごとのボックス。会社概要のページと同じ一覧）。押すと、その語で絞り込んだ取り組みの一覧が開く。該当する取り組みがまだ無い語は、押せない札にする。 */}
       <div className="mt-12 space-y-8">
-        {abilityCategories.map((cat) => (
+        {SERVICES.map((cat) => (
           <div key={cat.label}>
-            <div className="text-xl font-bold text-blue-700 mb-2">{cat.label}</div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {cat.items.map((word) => (
-                <button
-                  key={word}
-                  type="button"
-                  onClick={() => handleToggle(word)}
-                  className={`rounded-xl border-2 text-base font-bold py-4 text-center transition-colors duration-200
-                    ${selected.has(word)
-                      ? 'bg-[#2563eb] text-white border-[#2563eb]'
-                      : 'bg-white text-blue-700 border-blue-400'
-                    }
-                  `}
-                >
-                  {word}
-                </button>
-              ))}
-            </div>
+            <h3 className="text-xl font-bold text-blue-700 mb-2">{cat.label}</h3>
+            <ul className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {cat.items.map((word) => {
+                const link = projectTagLink(word)
+                return (
+                  <li key={word}>
+                    {link ? (
+                      <a
+                        href={link.href}
+                        className="flex h-full flex-col items-center justify-center rounded-xl border-2 border-blue-400 bg-white px-2 py-3 text-center text-base font-bold text-blue-700 transition-colors duration-200 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+                      >
+                        {word}
+                        <span className="mt-1 text-[13px] font-medium underline underline-offset-4">取り組み {link.count}件</span>
+                      </a>
+                    ) : (
+                      <span className="flex h-full items-center justify-center rounded-xl bg-blue-100 px-2 py-3 text-center text-base font-bold text-blue-700">{word}</span>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
           </div>
         ))}
       </div>
     </section>
   )
-} 
+}

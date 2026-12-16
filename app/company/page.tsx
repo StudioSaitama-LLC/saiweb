@@ -119,7 +119,7 @@ export default function CompanyPage() {
           faqNode({ path: PATH, items: FAQ }),
         ]}
       />
-      <Navbar />
+      <Navbar current="company" />
       <main className="hero-gradient min-h-screen overflow-x-hidden">
         <SubpageHeader eyebrow="COMPANY" title={`${NAME}｜${COMPANY.legalName}`} current={NAME} />
 
@@ -157,7 +157,17 @@ export default function CompanyPage() {
               </div>
             ))}
           </div>
-          <div className="mt-12 max-w-4xl text-sm text-neutral-600 leading-relaxed">
+          <div id="contact-privacy" className="mt-12 max-w-4xl text-sm text-neutral-600 leading-relaxed scroll-mt-28">
+            <h2 className="text-base text-blue-700 font-bold japanese-text">お問い合わせでいただいた情報について</h2>
+            <p className="mt-2">
+              お問い合わせフォームに入力されたお名前、会社名・団体名、メールアドレス、件名、お問い合わせ内容は、お返事と、ご相談への対応のために使います。フォームの送信には、外部のサービス Formspree を使っています。送信された内容は、
+              <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                Formspree のプライバシーポリシー（英語）
+              </a>
+              に基づいて扱われ、スタジオサイタマに届きます。
+            </p>
+          </div>
+          <div className="mt-8 max-w-4xl text-sm text-neutral-600 leading-relaxed">
             <h2 className="text-base text-blue-700 font-bold japanese-text">このサイトのアクセス解析について</h2>
             <p className="mt-2">
               このサイトでは、利用状況を知ってサイトを良くするために、Google アナリティクスを使っています。Google アナリティクスは Cookie を使い、個人を特定しない形で、見られたページなどの情報を集めます。集めた情報は{" "}

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 
 // 一覧の 1 行ぶん。ページ（サーバー側）で lib/projects.ts から作って渡す。
 export type ProjectListItem = {
@@ -25,14 +25,49 @@ const VIEWS = [
 ] as const
 type View = (typeof VIEWS)[number]["key"]
 
-// すべての取り組みの一覧。中身は最初から 1 つの HTML に全部入っていて、カード・表・年ごとは見せ方（CSS）だけを切り替える。
-// 見せ方ごとに URL や HTML を分けない（同じ中身のページが増えるのを避ける）。領域の絞り込みも、同じページの中で行を隠すだけ。
-export default function ProjectList({ items, areas }: { items: ProjectListItem[]; areas: ProjectListArea[] }) {
-  const [view, setView] = useState<View>("cards")
-  const [area, setArea] = useState<string | null>(null)
+// 絞り込み。area は 4 つの領域、tag は事業内容の 1 語（トップの SPECIALITY のリンクから来る）。
+type Filter = { kind: "area" | "tag"; value: string } | null
 
-  const matches = (item: ProjectListItem) => area === null || item.areas.some((a) => a.label === area)
-  const count = (label: string) => items.filter((item) => item.areas.some((a) => a.label === label)).length
+// すべての取り組みの一覧。中身は最初から 1 つの HTML に全部入っていて、カード・表・年ごとは見せ方（CSS）だけを切り替える。
+// 見せ方ごとに URL や HTML を分けない（同じ中身のページが増えるのを避ける）。絞り込みも、同じページの中で行を隠すだけ。
+// 絞り込みは # の後ろに残す（例 /projects/#tag=DX）。個別のページから戻ったときや、人に送ったときに、同じ絞り込みで開く。
+// featured（主な取り組み）は、絞り込んでいる間は隠す。押した結果が、ボタンのすぐ下に出るようにするため。
+export default function ProjectList({ items, areas, featured, children }: { items: ProjectListItem[]; areas: ProjectListArea[]; featured: ReactNode; children?: ReactNode }) {
+  const [view, setView] = useState<View>("cards")
+  const [filter, setFilter] = useState<Filter>(null)
+
+  useEffect(() => {
+    const read = () => {
+      const params = new URLSearchParams(window.location.hash.slice(1))
+      const tag = params.get("tag")
+      const area = params.get("area")
+      if (tag && areas.some((a) => a.items.includes(tag))) setFilter({ kind: "tag", value: tag })
+      else if (area && areas.some((a) => a.label === area)) setFilter({ kind: "area", value: area })
+      else return setFilter(null)
+      return true
+    }
+    // 絞り込みのリンクから来たときは、結果の見出しまで送る（スマホでは、頭の文とボタンで 1 画面半ほど下になる）。
+    // 「戻る」と読み直しでは、ブラウザが元の位置に戻すので送らない。
+    const [entry] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[]
+    if (read() && entry?.type === "navigate") {
+      requestAnimationFrame(() => document.getElementById("all-heading")?.scrollIntoView({ block: "start" }))
+    }
+    window.addEventListener("hashchange", read)
+    return () => window.removeEventListener("hashchange", read)
+  }, [areas])
+
+  const select = (next: Filter) => {
+    setFilter(next)
+    const { pathname, search } = window.location
+    window.history.replaceState(null, "", `${pathname}${search}${next ? `#${next.kind}=${encodeURIComponent(next.value)}` : ""}`)
+  }
+
+  const inArea = (item: ProjectListItem, label: string) => item.areas.some((a) => a.label === label)
+  const matches = (item: ProjectListItem) =>
+    filter === null || (filter.kind === "area" ? inArea(item, filter.value) : item.areas.some((a) => a.tags.includes(filter.value)))
+  const visibleCount = items.filter(matches).length
+  const area = filter?.kind === "area" ? filter.value : null
+  const heading = filter === null ? "すべての取り組み" : `「${areas.find((a) => a.label === area)?.labelJa ?? filter.value}」の取り組み`
 
   // 年ごとの見せ方で、その年の最初の行にだけ年を大きく出す（絞り込みで隠れた行は数えない）。
   let lastYear: number | null = null
@@ -44,88 +79,108 @@ export default function ProjectList({ items, areas }: { items: ProjectListItem[]
   })
 
   const filterButton = (active: boolean) =>
-    `text-left rounded-2xl border-2 px-4 py-3 transition-colors ${active ? "bg-blue-600 border-blue-600 text-white" : "bg-white/80 border-blue-400 text-blue-700 hover:bg-blue-50"}`
+    `flex flex-col justify-start text-left rounded-2xl border-2 px-4 py-3 transition-colors ${active ? "bg-blue-600 border-blue-600 text-white" : "bg-white/80 border-blue-400 text-blue-700 hover:bg-blue-50"}`
 
   return (
-    <div>
-      <div className="flex flex-wrap items-center justify-end gap-3">
-        <span id="project-view-label" className="japanese-text text-sm text-blue-700">表示</span>
-        <div role="group" aria-labelledby="project-view-label" className="inline-flex rounded-full border-2 border-blue-600 bg-white/80 p-1">
-          {VIEWS.map((v) => (
-            <button
-              key={v.key}
-              type="button"
-              aria-pressed={view === v.key}
-              onClick={() => setView(v.key)}
-              className={`japanese-text text-sm min-h-[40px] px-5 rounded-full transition-colors ${view === v.key ? "bg-blue-600 text-white" : "text-blue-600 hover:bg-blue-50"}`}
-            >
-              {v.label}
+    <>
+      <section aria-labelledby="filter-heading" className="max-w-7xl mx-auto px-6 mt-12">
+        <h2 id="filter-heading" className="japanese-text text-[20px] md:text-[24px] text-blue-600">仕事の内容から探す</h2>
+        <div role="group" aria-labelledby="filter-heading" className="mt-5 grid grid-cols-2 lg:grid-cols-5 gap-3">
+          <button type="button" aria-pressed={filter === null} onClick={() => select(null)} className={`${filterButton(filter === null)} col-span-2 lg:col-span-1`}>
+            <span className="japanese-text block text-base">すべて</span>
+            <span className="japanese-text block text-sm mt-1">{items.length}件</span>
+          </button>
+          {areas.map((a) => (
+            <button key={a.label} type="button" aria-pressed={area === a.label} onClick={() => select(area === a.label ? null : { kind: "area", value: a.label })} className={filterButton(area === a.label)}>
+              <span className="flex flex-wrap items-baseline justify-between gap-x-2 font-bold text-[15px] sm:text-base leading-[1.4]">
+                <span>{a.label}</span>
+                <span className="japanese-text text-sm">{items.filter((item) => inArea(item, a.label)).length}件</span>
+              </span>
+              <span className="font-japanese font-medium block text-[12px] leading-[1.6] mt-1">
+                {a.labelJa}：{a.items.join("・")}
+              </span>
             </button>
           ))}
         </div>
-      </div>
+        <p role="status" className="sr-only">{filter === null ? "" : `${heading}、${visibleCount}件を表示しています`}</p>
+      </section>
 
-      <div role="group" aria-label="領域で絞り込む" className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        <button type="button" aria-pressed={area === null} onClick={() => setArea(null)} className={filterButton(area === null)}>
-          <span className="japanese-text block text-base">すべて</span>
-          <span className="japanese-text block text-sm mt-1">{items.length}件</span>
-        </button>
-        {areas.map((a) => (
-          <button key={a.label} type="button" aria-pressed={area === a.label} onClick={() => setArea(area === a.label ? null : a.label)} className={filterButton(area === a.label)}>
-            <span className="flex items-baseline justify-between gap-2 font-bold text-base">
-              <span>{a.label}</span>
-              <span>{count(a.label)}</span>
-            </span>
-            <span className="font-japanese font-medium block text-[12px] leading-[1.6] mt-1">
-              {a.labelJa}：{a.items.join("・")}
-            </span>
-          </button>
-        ))}
-      </div>
+      <div hidden={filter !== null}>{featured}</div>
 
-      <div className="pj-head japanese-text" data-view={view} aria-hidden="true">
-        <span>年</span>
-        <span>取り組み</span>
-        <span>内容</span>
-        <span>領域</span>
-      </div>
+      <section aria-labelledby="all-heading" className={`max-w-7xl mx-auto px-6 ${filter === null ? "mt-28" : "mt-14"}`}>
+        <h2 id="all-heading" className="scroll-mt-28 japanese-text text-[26px] md:text-[34px] leading-[1.4] text-blue-600">
+          {heading}<span className="whitespace-nowrap">（{visibleCount}件）</span>
+        </h2>
+        <p className="mt-3 mb-8 font-japanese font-medium text-[15px] leading-[1.9] text-blue-800">
+          新しい順に並べています。表示は、カード・表・年ごとから選べます。
+          {filter !== null ? (
+            <button type="button" onClick={() => select(null)} className="ml-2 min-h-[24px] font-bold text-blue-700 underline underline-offset-4 hover:text-blue-800">
+              すべての取り組みに戻す
+            </button>
+          ) : null}
+        </p>
+        <div className="flex flex-wrap items-center justify-end gap-3">
+          <span id="project-view-label" className="japanese-text text-sm text-blue-700">表示</span>
+          <div role="group" aria-labelledby="project-view-label" className="inline-flex rounded-full border-2 border-blue-600 bg-white/80 p-1">
+            {VIEWS.map((v) => (
+              <button
+                key={v.key}
+                type="button"
+                aria-pressed={view === v.key}
+                onClick={() => setView(v.key)}
+                className={`japanese-text text-sm min-h-[40px] px-5 rounded-full transition-colors ${view === v.key ? "bg-blue-600 text-white" : "text-blue-600 hover:bg-blue-50"}`}
+              >
+                {v.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
-      <ol className="pj-list mt-8" data-view={view}>
-        {rows.map(({ item, visible, yearFirst }) => (
-          <li key={item.slug} id={item.slug} hidden={!visible} data-year-first={yearFirst} className="scroll-mt-28">
-            <div className="pj-year" aria-hidden="true">{item.start}</div>
-            <article className="pj-card">
-              <p className="pj-period">{item.period}</p>
-              <div className="pj-title">
-                <h3>{item.href ? <a href={item.href}>{item.name}</a> : item.name}</h3>
-                {item.family ? <p className="pj-family">{item.family}</p> : null}
-              </div>
-              <div className="pj-body">
-                <p>{item.summary}</p>
-                {item.href || item.url ? (
-                  <p className="pj-links">
-                    {item.href ? <a href={item.href}>くわしく見る</a> : null}
-                    {item.url ? (
-                      <a href={item.url} target="_blank" rel="noopener noreferrer">
-                        {item.urlLabel}
-                        <span aria-hidden="true"> ↗</span>
-                      </a>
-                    ) : null}
-                  </p>
-                ) : null}
-              </div>
-              <dl className="pj-areas">
-                {item.areas.map((a) => (
-                  <div key={a.label}>
-                    <dt>{a.label}</dt>
-                    <dd>{a.tags.join("・")}</dd>
-                  </div>
-                ))}
-              </dl>
-            </article>
-          </li>
-        ))}
-      </ol>
-    </div>
+        <div className="pj-head japanese-text" data-view={view} aria-hidden="true">
+          <span>年</span>
+          <span>取り組み</span>
+          <span>内容</span>
+          <span>領域</span>
+        </div>
+
+        <ol className="pj-list mt-8" data-view={view}>
+          {rows.map(({ item, visible, yearFirst }) => (
+            <li key={item.slug} id={item.slug} hidden={!visible} data-year-first={yearFirst} className="scroll-mt-28">
+              <div className="pj-year" aria-hidden="true">{item.start}</div>
+              <article className="pj-card">
+                <p className="pj-period">{item.period}</p>
+                <div className="pj-title">
+                  <h3>{item.href ? <a href={item.href}>{item.name}</a> : item.name}</h3>
+                  {item.family ? <p className="pj-family">{item.family}</p> : null}
+                </div>
+                <div className="pj-body">
+                  <p>{item.summary}</p>
+                  {item.href || item.url ? (
+                    <p className="pj-links">
+                      {item.href ? <a href={item.href}>くわしく見る</a> : null}
+                      {item.url ? (
+                        <a href={item.url} target="_blank" rel="noopener noreferrer">
+                          {item.urlLabel}
+                          <span aria-hidden="true"> ↗</span>
+                        </a>
+                      ) : null}
+                    </p>
+                  ) : null}
+                </div>
+                <dl className="pj-areas">
+                  {item.areas.map((a) => (
+                    <div key={a.label}>
+                      <dt>{a.label}</dt>
+                      <dd>{a.tags.join("・")}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            </li>
+          ))}
+        </ol>
+        {children}
+      </section>
+    </>
   )
 }
