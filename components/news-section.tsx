@@ -29,7 +29,7 @@ export default function NewsSection() {
                 <span className="text-[12px] font-extrabold tracking-[0.08em] text-blue-600">{item.kind}</span>
                 <span className="japanese-text text-[17px] md:text-[19px] leading-[1.7] text-blue-600">
                   <span className="group-hover:underline underline-offset-4">{item.title}</span>
-                  {item.sub ? <span className="block mt-1 font-japanese font-medium text-[14px] leading-[1.8] text-blue-900">{item.sub}</span> : null}
+                  {item.sub ? <span className="block mt-1 font-japanese font-normal text-[14px] leading-[1.8] text-slate-800">{item.sub}</span> : null}
                   {internal ? null : <span className="sr-only">（PR TIMES・別のタブで開きます）</span>}
                 </span>
               </a>

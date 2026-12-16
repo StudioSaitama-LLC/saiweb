@@ -125,7 +125,7 @@ export default function CompanyPage() {
 
         <section className="max-w-7xl mx-auto px-6 mt-16">
           <h2 className="text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text">スタジオサイタマについて</h2>
-          <div className="mt-6 max-w-4xl space-y-4 text-base md:text-lg text-neutral-800 leading-relaxed japanese-text font-medium">
+          <div className="mt-6 max-w-[40em] space-y-[1.6em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
             <p>
               スタジオサイタマ（Studio Saitama）は、埼玉を拠点に、AI・ICT・クリエイティブを駆使してスモールチームの突破口をつくる、クリエイティブ＆テクノロジーカンパニーです。
             </p>
@@ -141,7 +141,7 @@ export default function CompanyPage() {
             {rows.map((row) => (
               <div key={row.label} className="grid grid-cols-1 md:grid-cols-[12rem_1fr] gap-1 md:gap-8 py-5 border-b border-blue-100 last:border-b-0">
                 <dt className="text-blue-700 font-bold japanese-text">{row.label}</dt>
-                <dd className="text-neutral-800 leading-relaxed">{row.value}</dd>
+                <dd className="max-w-[44em] font-japanese font-normal text-[16px] leading-[1.75] text-slate-800">{row.value}</dd>
               </div>
             ))}
           </dl>
@@ -151,13 +151,13 @@ export default function CompanyPage() {
           <h2 className="text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text">よくある質問</h2>
           <div className="mt-6 space-y-6">
             {FAQ.map((item) => (
-              <div key={item.q} className="nav-pill rounded-3xl p-6 md:p-8">
-                <h3 className="text-lg md:text-xl text-blue-700 font-bold japanese-text">{item.q}</h3>
-                <p className="mt-3 text-neutral-800 leading-relaxed">{item.a}</p>
+              <div key={item.q} className="nav-pill rounded-3xl p-6 md:p-8 lg:grid lg:grid-cols-[22rem_1fr] lg:gap-12">
+                <h3 className="text-lg leading-[1.6] text-blue-700 font-bold japanese-text">{item.q}</h3>
+                <p className="mt-3 max-w-[40em] lg:mt-0 font-japanese font-normal text-[16px] leading-[1.8] text-slate-800">{item.a}</p>
               </div>
             ))}
           </div>
-          <div id="contact-privacy" className="mt-12 max-w-4xl text-sm text-neutral-600 leading-relaxed scroll-mt-28">
+          <div id="contact-privacy" className="mt-12 max-w-[44em] font-japanese text-sm text-slate-600 leading-[1.75] scroll-mt-28">
             <h2 className="text-base text-blue-700 font-bold japanese-text">お問い合わせでいただいた情報について</h2>
             <p className="mt-2">
               お問い合わせフォームに入力されたお名前、会社名・団体名、メールアドレス、件名、お問い合わせ内容は、お返事と、ご相談への対応のために使います。フォームの送信には、外部のサービス Formspree を使っています。送信された内容は、
@@ -167,7 +167,7 @@ export default function CompanyPage() {
               に基づいて扱われ、スタジオサイタマに届きます。
             </p>
           </div>
-          <div className="mt-8 max-w-4xl text-sm text-neutral-600 leading-relaxed">
+          <div className="mt-8 max-w-[44em] font-japanese text-sm text-slate-600 leading-[1.75]">
             <h2 className="text-base text-blue-700 font-bold japanese-text">このサイトのアクセス解析について</h2>
             <p className="mt-2">
               このサイトでは、利用状況を知ってサイトを良くするために、Google アナリティクスを使っています。Google アナリティクスは Cookie を使い、個人を特定しない形で、見られたページなどの情報を集めます。集めた情報は{" "}

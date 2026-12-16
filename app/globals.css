@@ -19,6 +19,12 @@ body {
   font-weight: 700;
 }
 
+/* 段落の最後の行に 1〜2 文字だけ残るのを減らす（対応していないブラウザでは、ふつうに折り返す）。 */
+p,
+dd {
+  text-wrap: pretty;
+}
+
 .hero-gradient {
   background: linear-gradient(135deg, #f0f5ff 0%, #e0eaff 50%, #ffffff 100%);
 }
@@ -207,10 +213,10 @@ body {
 }
 .pj-body {
   font-family: var(--font-zen-kaku-gothic-new), sans-serif;
-  font-weight: 500;
+  font-weight: 400;
   font-size: 15px;
-  line-height: 1.9;
-  color: #1e3a8a;
+  line-height: 1.75;
+  color: #1e293b;
 }
 .pj-links {
   margin-top: 10px;
@@ -236,8 +242,8 @@ body {
 .pj-areas dd {
   margin: 0;
   font-family: var(--font-zen-kaku-gothic-new), sans-serif;
-  font-weight: 500;
-  color: #1e40af;
+  font-weight: 400;
+  color: #334155;
 }
 @media (min-width: 768px) {
   .pj-list[data-view="cards"] {

@@ -1,6 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+import ProjectDiagram from "@/components/project-diagrams"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
@@ -176,7 +177,7 @@ export default async function ProjectPage({ params }: Params) {
               <span className="ml-4">{project.name}</span>
             </p>
             <h1 className="mt-4 max-w-5xl text-[28px] sm:text-[34px] md:text-[48px] leading-[1.45] text-blue-500 font-bold japanese-text [font-feature-settings:'palt'] [text-wrap:balance] [word-break:auto-phrase]">{detail.title}</h1>
-            <p className="mt-8 max-w-4xl font-japanese font-medium text-[17px] md:text-[20px] leading-[2] text-blue-900">{detail.lede}</p>
+            <p className="mt-8 max-w-[40em] font-japanese font-normal text-[17px] md:text-[19px] leading-[1.8] text-slate-800">{detail.lede}</p>
           </header>
         </div>
 
@@ -201,39 +202,42 @@ export default async function ProjectPage({ params }: Params) {
 
         {detail.sections?.length ? (
           detail.sections.map((section, index) => (
-            <section key={section.no} aria-labelledby={`section-${section.no}`} className={`max-w-7xl mx-auto px-6 ${index === 0 ? "mt-20" : "mt-16"}`}>
-              <h2 id={`section-${section.no}`} className="text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text">
-                <span aria-hidden="true" className="mr-4 text-blue-400">{section.no}</span>
+            <section key={section.no} aria-labelledby={`section-${section.no}`} className={`max-w-7xl mx-auto px-6 ${index === 0 ? "mt-20" : "mt-16 md:mt-20"}`}>
+              <div className="border-t border-blue-500/25 pt-8 xl:grid xl:grid-cols-[18rem_1fr] xl:gap-12">
+              <h2 id={`section-${section.no}`} className="text-[21px] md:text-[26px] leading-[1.5] text-blue-600 font-bold japanese-text [word-break:auto-phrase] xl:sticky xl:top-32 xl:self-start">
+                <span aria-hidden="true" className="mr-3 text-blue-400 xl:mb-2 xl:block xl:text-[18px]">{section.no}</span>
                 {section.head}
               </h2>
+              <div className="mt-6 max-w-4xl xl:mt-0 [&>*:first-child]:mt-0">
               {section.paragraphs.map((text) => (
-                <p key={text} className="mt-6 max-w-4xl font-japanese font-medium text-[16px] md:text-[18px] leading-[2.1] text-blue-900">{text}</p>
+                <p key={text} className="mt-[1.6em] max-w-[40em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800 [line-break:strict]">{text}</p>
               ))}
+              {section.diagrams?.map((name) => <ProjectDiagram key={name} name={name} />)}
               {section.flow ? (
-                <figure className="mt-10 max-w-4xl">
-                  <figcaption className="japanese-text text-[15px] text-blue-700">{section.flow.caption}</figcaption>
-                  <ol role="list" className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+                <figure className="mt-12 max-w-4xl">
+                  <figcaption className="japanese-text text-[17px] md:text-[18px] text-slate-800">{section.flow.caption}</figcaption>
+                  <ol role="list" className="mt-4 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
                     {section.flow.steps.map((step, i) => (
-                      <li key={step.head} className="nav-pill rounded-2xl px-6 py-5">
+                      <li key={step.head} className="border-t border-blue-500/25 py-5">
                         <p className="flex items-baseline gap-3 text-blue-600">
-                          <span aria-hidden="true" className="text-[24px] font-extrabold leading-none text-blue-400">{i + 1}</span>
+                          <span aria-hidden="true" className="text-[18px] font-extrabold leading-none text-blue-400">{i + 1}</span>
                           <span className="japanese-text text-[17px]">{step.head}</span>
                         </p>
-                        <p className="mt-2 font-japanese font-medium text-[15px] leading-[1.8] text-blue-900">{step.text}</p>
+                        <p className="mt-2 font-japanese font-normal text-[15px] leading-[1.8] text-slate-800">{step.text}</p>
                       </li>
                     ))}
                   </ol>
                 </figure>
               ) : null}
               {section.after?.map((text) => (
-                <p key={text} className="mt-8 max-w-4xl font-japanese font-medium text-[16px] md:text-[18px] leading-[2.1] text-blue-900">{text}</p>
+                <p key={text} className="mt-8 max-w-[40em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">{text}</p>
               ))}
               {section.points?.length ? (
                 <dl className="mt-8 max-w-4xl border-t border-blue-500/25">
                   {section.points.map((point) => (
                     <div key={point.head} className="grid grid-cols-1 md:grid-cols-[15rem_1fr] gap-1 md:gap-8 py-5 border-b border-blue-500/25">
                       <dt className="japanese-text text-[16px] md:text-[17px] leading-[1.7] text-blue-600">{point.head}</dt>
-                      <dd className="font-japanese font-medium text-[15px] md:text-[16px] leading-[1.9] text-blue-900">{point.text}</dd>
+                      <dd className="font-japanese font-normal text-[15px] md:text-[16px] leading-[1.75] text-slate-800">{point.text}</dd>
                     </div>
                   ))}
                 </dl>
@@ -244,12 +248,12 @@ export default async function ProjectPage({ params }: Params) {
                   <dl className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-6">
                     {section.stats.items.map((item) => (
                       <div key={item.label} className="flex flex-col-reverse">
-                        <dt className="font-japanese font-medium text-[14px] text-blue-900">{item.label}</dt>
+                        <dt className="font-japanese font-normal text-[14px] text-slate-800">{item.label}</dt>
                         <dd className="text-[36px] md:text-[44px] font-extrabold leading-tight text-blue-600">{item.value}</dd>
                       </div>
                     ))}
                   </dl>
-                  <p className="mt-4 font-japanese font-medium text-[13px] leading-[1.8] text-blue-800">{section.stats.note}</p>
+                  <p className="mt-4 font-japanese font-normal text-[13px] leading-[1.8] text-slate-600">{section.stats.note}</p>
                 </figure>
               ) : null}
               {section.structure ? (
@@ -260,12 +264,12 @@ export default async function ProjectPage({ params }: Params) {
                       <li key={row.label}>
                         <div className="nav-pill rounded-2xl px-6 py-4">
                           <p className="japanese-text text-[14px] text-blue-700">{row.label}</p>
-                          <p className="mt-1 font-japanese font-medium text-[16px] leading-[1.8] text-blue-900">{row.text}</p>
+                          <p className="mt-1 font-japanese font-normal text-[16px] leading-[1.8] text-slate-800">{row.text}</p>
                         </div>
                         {i === section.structure?.sideFrom ? (
                           <div className="mt-3 ml-6 md:ml-12 rounded-2xl border-2 border-blue-500 bg-white px-6 py-4">
                             <p className="japanese-text text-[14px] text-blue-600">{section.structure.side.label}</p>
-                            <p className="mt-1 font-japanese font-medium text-[16px] leading-[1.8] text-blue-900">{section.structure.side.text}</p>
+                            <p className="mt-1 font-japanese font-normal text-[16px] leading-[1.8] text-slate-800">{section.structure.side.text}</p>
                           </div>
                         ) : null}
                       </li>
@@ -273,18 +277,20 @@ export default async function ProjectPage({ params }: Params) {
                   </ol>
                 </figure>
               ) : null}
-              {section.note ? <p className="mt-6 max-w-4xl font-japanese font-medium text-[13px] leading-[1.9] text-blue-800">{section.note}</p> : null}
+              {section.note ? <p className="mt-6 max-w-4xl font-japanese font-normal text-[13px] leading-[1.75] text-slate-600">{section.note}</p> : null}
               {index === 0 ? (
                 <div className="mt-8">
                   <TagList tags={project.tags} />
                 </div>
               ) : null}
+              </div>
+              </div>
             </section>
           ))
         ) : (
           <section aria-labelledby="about-heading" className="max-w-7xl mx-auto px-6 mt-20">
             <h2 id="about-heading" className="text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text">どんな取り組みか</h2>
-            <p className="mt-6 max-w-4xl font-japanese font-medium text-[16px] md:text-[18px] leading-[2.1] text-blue-900">{detail.body}</p>
+            <p className="mt-6 max-w-[40em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">{detail.body}</p>
             <div className="mt-8">
               <TagList tags={project.tags} />
             </div>
@@ -297,7 +303,7 @@ export default async function ProjectPage({ params }: Params) {
             {rows.map((row) => (
               <div key={row.label} className="grid grid-cols-1 md:grid-cols-[14rem_1fr] gap-1 md:gap-8 py-5 border-b border-blue-100 last:border-b-0">
                 <dt className="text-blue-700 font-bold japanese-text">{row.label}</dt>
-                <dd className="font-japanese font-medium text-blue-900 leading-relaxed">{row.value}</dd>
+                <dd className="font-japanese font-normal text-slate-800 leading-relaxed">{row.value}</dd>
               </div>
             ))}
           </dl>
@@ -316,11 +322,11 @@ export default async function ProjectPage({ params }: Params) {
                     <h3 className="japanese-text text-[17px] md:text-[18px] leading-[1.7] text-blue-600">
                       <ActivityName activity={activity} />
                     </h3>
-                    <p className="mt-1 font-japanese font-medium text-[15px] leading-[1.9] text-blue-900">
+                    <p className="mt-1 font-japanese font-normal text-[15px] leading-[1.75] text-slate-800">
                       {activity.description}
                     </p>
                     {activity.place ? (
-                      <p className="mt-1 font-japanese font-medium text-[14px] leading-[1.8] text-blue-700">場所：{activity.place}</p>
+                      <p className="mt-1 font-japanese font-normal text-[14px] leading-[1.8] text-blue-700">場所：{activity.place}</p>
                     ) : null}
                   </div>
                 </li>
@@ -332,7 +338,7 @@ export default async function ProjectPage({ params }: Params) {
         {detail.notes ? (
           <div className="max-w-7xl mx-auto px-6 mt-12">
             {detail.notes.map((note) => (
-              <p key={note} className="max-w-4xl font-japanese font-medium text-[13px] leading-[1.9] text-blue-800">{note}</p>
+              <p key={note} className="max-w-4xl font-japanese font-normal text-[13px] leading-[1.75] text-slate-600">{note}</p>
             ))}
           </div>
         ) : null}

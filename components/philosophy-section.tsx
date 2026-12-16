@@ -41,7 +41,7 @@ export default function PhilosophySection() {
         <span className="sr-only">スタジオサイタマの考え方（PHILOSOPHY）</span>
       </h2>
       <p className="mt-10 text-[24px] sm:text-[28px] md:text-[36px] text-blue-500 japanese-text">最大公約数の外に、サイタマがある。</p>
-      <p className="mt-8 max-w-4xl font-japanese font-medium text-[16px] md:text-[18px] leading-[2.1] text-blue-900">
+      <p className="mt-8 max-w-[40em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
         世の中にある解決策は、どうしても最大公約数になる。東京で正解とされるやり方が、ほかの街でも正解とは限らない。社名に「サイタマ」と入れているのは、主流のやり方ではない、その場所ならではのやり方があるはずだと思っているからだ。
       </p>
       <ol className="mt-14 border-t border-blue-500/25">
@@ -52,7 +52,7 @@ export default function PhilosophySection() {
               <span className="mt-3 block text-[12px] font-extrabold tracking-[0.08em] text-blue-600">{item.en}</span>
             </div>
             <h3 className="japanese-text text-[21px] md:text-[24px] leading-[1.6] text-blue-600 md:col-start-2">{item.title}</h3>
-            <p className="font-japanese font-medium text-[16px] leading-[2] text-blue-900 md:col-start-2 lg:col-start-3">{item.text}</p>
+            <p className="font-japanese font-normal text-[16px] leading-[1.8] text-slate-800 md:col-start-2 lg:col-start-3">{item.text}</p>
           </li>
         ))}
       </ol>
@@ -61,7 +61,7 @@ export default function PhilosophySection() {
         <br className="hidden md:inline" />
         どっちかじゃなくて、どっちも大事だと思っている。
       </p>
-      <p className="mt-6 font-japanese font-medium text-sm text-blue-700">代表 加藤千晃の、日々の言葉から</p>
+      <p className="mt-6 font-japanese font-normal text-sm text-blue-700">代表 加藤千晃の、日々の言葉から</p>
     </section>
   )
 }

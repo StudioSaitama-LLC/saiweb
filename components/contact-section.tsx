@@ -50,7 +50,7 @@ export default function ContactSection() {
                 <textarea id="content" name="content" required placeholder="お問い合わせ内容を入力してください" className={`${inputClass} min-h-[160px]`} />
               </div>
 
-              <p className="font-japanese font-medium text-sm leading-[1.9] text-gray-700">
+              <p className="font-japanese font-normal text-sm leading-[1.75] text-gray-700">
                 いただいた情報は、お返事と、ご相談への対応のために使います。くわしくは
                 <a href="/company/#contact-privacy" className={linkClass}>
                   お問い合わせでいただいた情報について
@@ -62,7 +62,7 @@ export default function ContactSection() {
                 送信
               </button>
             </form>
-            <p className="mt-6 text-center font-japanese font-medium text-sm leading-[1.9] text-gray-700">
+            <p className="mt-6 text-center font-japanese font-normal text-sm leading-[1.75] text-gray-700">
               メールでもご連絡いただけます：
               <a href={`mailto:${COMPANY.email}`} className={linkClass}>
                 {COMPANY.email}

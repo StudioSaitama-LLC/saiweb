@@ -45,8 +45,8 @@ export default function ProjectCard({ project, eager = false }: { project: Proje
             {detail.title}
           </a>
         </h3>
-        <p className="font-japanese font-medium text-[15px] leading-[1.9] text-blue-900">{detail.body}</p>
-        <p className="border-t border-blue-500/20 pt-4 font-japanese font-medium text-sm leading-[1.8] text-blue-900">
+        <p className="font-japanese font-normal text-[15px] leading-[1.75] text-slate-800">{detail.body}</p>
+        <p className="border-t border-blue-500/20 pt-4 font-japanese font-normal text-sm leading-[1.8] text-slate-800">
           <span className="japanese-text text-blue-600 mr-3">関わり方</span>
           {detail.role}
         </p>

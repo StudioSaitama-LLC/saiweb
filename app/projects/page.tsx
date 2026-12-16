@@ -59,7 +59,7 @@ export default function ProjectsPage() {
           <SubpageHeader eyebrow="PROJECTS" title={`${COMPANY.name}の取り組み・実績`} current={NAME} />
           <div className="max-w-7xl mx-auto px-6">
             <p className="mt-6 text-[18px] md:text-[22px] text-blue-600 japanese-text">2019年からの取り組み</p>
-            <p className="mt-6 max-w-4xl font-japanese font-medium text-[16px] md:text-[18px] leading-[2.1] text-blue-900">
+            <p className="mt-6 max-w-[40em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
               {PROJECTS_COPY.listLead}
             </p>
           </div>
@@ -79,10 +79,10 @@ export default function ProjectsPage() {
             </section>
           }
         >
-          <p className="mt-10 font-japanese font-medium text-[14px] leading-[1.9] text-blue-800">
+          <p className="mt-10 font-japanese font-normal text-[14px] leading-[1.75] text-slate-600">
             公開できる取り組みから、順に載せています。守秘義務のため、名前を出していない取り組みがあります。
           </p>
-          <ul className="mt-6 max-w-4xl space-y-2 list-disc pl-5 font-japanese font-medium text-[14px] leading-[1.9] text-blue-800">
+          <ul className="mt-6 max-w-4xl space-y-2 list-disc pl-5 font-japanese font-normal text-[14px] leading-[1.75] text-slate-600">
             {GUIDE.map((line) => (
               <li key={line}>{line}</li>
             ))}

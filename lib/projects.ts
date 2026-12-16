@@ -5,6 +5,9 @@
 // 個別のページを持つのは detail のある取り組み。detail.lede は「スタジオサイタマは、〜」と主語のある 1 文にする（検索と AI がこの文を引く）。
 // 金額・契約の条件・取引先の個人名は書かない。
 
+import type { DiagramKey } from "@/components/project-diagrams"
+import type { StepIcon } from "@/components/step-strip"
+
 export type Activity = {
   date: string // 並べ替え用（例 "2026-11"・"2022–2026"）
   label: string // 画面に出す年月（例 "2026年11月"）
@@ -23,6 +26,7 @@ export type ProjectSection = {
   paragraphs: string[]
   flow?: { caption: string; steps: { head: string; text: string }[] } // 仕事の流れ（番号つきの札で、paragraphs の下に並べる）
   after?: string[] // flow の下に続ける文
+  diagrams?: DiagramKey[] // 仕組みの図（components/project-diagrams.tsx。paragraphs の下に並べる）
   points?: { head: string; text: string }[] // したことの一覧（短い見出しと、1〜2 文）
   note?: string
   // 相手のプロジェクト全体の公表値。自社の実績と読まれないよう、label と note を必ず添える。
@@ -112,13 +116,14 @@ export const PROJECTS: Project[] = [
         {
           "no": "02",
           "head": "どう関わったか",
+          "diagrams": ["reality-flow"],
           "paragraphs": [
             "目標にしたのは、「つくり直したと気づかれない」ことです。新しいデザインを持ち込まず、文字の組み方や余白まで元のサイトに合わせました。研究所の構想と設立趣意書の文章は大学によるもので、スタジオサイタマは、それを載せるページを受け持ちました。"
           ],
           "points": [
             {
               "head": "記録の移行",
-              "text": "移行時の87本の記事を、URLの形を変えずに新しいサイトへ引き継ぎました。"
+              "text": "移行時の87本の記事を、URLを変えずに新しいサイトへ引き継ぎました。"
             },
             {
               "head": "記事を足す仕組み",
@@ -179,6 +184,7 @@ export const PROJECTS: Project[] = [
         {
           "no": "01",
           "head": "どんな取り組みか",
+          "diagrams": ["benten-flow"],
           "paragraphs": [
             "Bentenは、会議や音声デバイス、チャットなどの記録から、人の主観や暗黙知を拾い、現場で使える形にする会社です。記録をデータにして、ためた知識をAIが使えるようにするところまでを手がけています。スタジオサイタマは、そのプロダクトづくりを支援しています。"
           ]
@@ -413,6 +419,7 @@ export const PROJECTS: Project[] = [
         {
           "no": "02",
           "head": "感覚が言葉になるまで",
+          "diagrams": ["manaka-words"],
           "paragraphs": [
             "はじめから「間」という言葉があったわけではありません。対話を重ねる中で、言葉は少しずつ変わってきました。"
           ],
@@ -446,6 +453,7 @@ export const PROJECTS: Project[] = [
         {
           "no": "03",
           "head": "暗黙知を紐解く進め方",
+          "diagrams": ["manaka-voice"],
           "paragraphs": [
             "言葉の中身を決めるのは、まなかです。スタジオサイタマは、問い、整理し、残る形にする役目を担っています。代表の加藤は、聞き手や話し手として番組にも出ています。"
           ],
@@ -474,7 +482,7 @@ export const PROJECTS: Project[] = [
               },
               {
                 "head": "積み重ねる",
-                "text": "文章、写真、言葉、番組、道具をデータとして持ち、後からたどれるようにします。"
+                "text": "文章、写真、言葉、番組、記事、道具をデータとして持ち、後からたどれるようにします。"
               }
             ]
           },
@@ -485,6 +493,7 @@ export const PROJECTS: Project[] = [
         {
           "no": "04",
           "head": "サイトと、AIで更新する仕組み",
+          "diagrams": ["manaka-update"],
           "paragraphs": [
             "デザインの方向は、まなかが定めました。飾らず、初期のウェブのような素の構造を見せるという考えに沿って、スタジオサイタマがサイトを組み立てました。",
             "つくり方を決める前に問いかけたのは、「誰が、何を、どのくらいの頻度で更新するのか」です。番組、記事、道具と、内容は次々に増えていきます。入力に手間をかけずに済むよう、管理画面を作らず、チャットで頼んで更新する形を提案しました。"
@@ -656,6 +665,7 @@ export const PROJECTS: Project[] = [
         {
           "no": "03",
           "head": "営業の内容を、どうつかんで進めたか",
+          "diagrams": ["infas-sales"],
           "paragraphs": [
             "外から営業のチームに加わると、商談の経緯や仕事の進め方をつかむまでに時間がかかります。そこで、代表の加藤千晃が、商談や会議の議事の記録に音声デバイスを取り入れました。",
             "その記録を仕事に生かすために、スタジオサイタマは自社の業務用の仕組みをつくり、この営業支援で活用しました。"
@@ -1148,6 +1158,7 @@ export const PROJECTS: Project[] = [
         {
           "no": "03",
           "head": "経営者が自分でサイトを直し、公開できる仕組み",
+          "diagrams": ["toei-publish"],
           "paragraphs": [
             "2026年11月、東栄運輸の副社長から、直した内容をすぐに、自分たちで公開できるようにしたいという要望がありました。MetaのAI「Muse」やChatGPTに頼めば、文章や見出しは自分で直せます。残っていたのは公開です。AIの作業場所には、サイトを組み立てて本番のサーバーへ送る道具がありませんでした。",
             "そこで、原稿を直す作業はAI、公開する作業はGitHubと、役割を分けました。GitHubは、サイトの原稿と変更の履歴を預かるサービスです。GitHubに入った直しは、「GitHub Actions」という自動の仕組みが検査し、本番のサイトに反映します。"
@@ -1754,29 +1765,34 @@ export const PROJECTS_COPY = {
 
 // AI協業のページ（/aix/）に載せる、AIを使った取り組み。先頭の 1 件を大きく出す。
 // 文は、それぞれの個別のページに書いてあることの言い換えに留める。載せていない取り組み（slug が無いもの）は出ない。
-const AI_CASE_LIST = [
+const AI_CASE_LIST: { slug: string; steps: { icon: StepIcon; label: string }[]; head: string; text: string }[] = [
   {
     slug: "benten",
+    steps: [{ icon: "mic", label: "会議・音声・チャット" }, { icon: "database", label: "データにする" }, { icon: "library", label: "知識をためる" }, { icon: "sparkles", label: "AIが使う" }],
     head: "会話の記録を仕事に生かす、アプリとデータの基盤づくりを支える",
     text: "Bentenは、会議や音声デバイス、チャットなどの記録から、人の主観や暗黙知を拾い、現場で使える形にする会社です。記録をデータにして、ためた知識をAIが使えるようにするところまでを手がけています。スタジオサイタマは2026年から業務委託を受けて、会話を記録するアプリやデータの基盤の企画・設計・開発・改善を支援しています。",
   },
   {
     slug: "toei-unyu",
+    steps: [{ icon: "user", label: "副社長が頼む" }, { icon: "sparkles", label: "AIが直す" }, { icon: "shield", label: "自動で検査" }, { icon: "globe", label: "公開" }],
     head: "経営者が、自分のAIでサイトを直して公開する",
     text: "岩槻の運送会社「東栄運輸」では、副社長がMuseやChatGPTに頼んでサイトを直し、その直しがGitHubの自動検査を通って公開されます。困ったときはLINEで、スタジオサイタマのAIエージェント「サイ坊」に聞けます。",
   },
   {
     slug: "manaka-ma",
+    steps: [{ icon: "mic", label: "話す" }, { icon: "quote", label: "言葉にする" }, { icon: "sparkles", label: "AIが更新の案" }, { icon: "globe", label: "人が確かめて公開" }],
     head: "会社だけが持つ感覚を言葉にし、更新し続けられる形で残す",
     text: "供養や香りの事業を手がける「まなか」の感覚を、対話と収録を重ねて言葉にしています。長い文章や記録を読み込むときにAIを使い、ウェブメディア「間｜MA」の更新も、担当者がSlackで頼むとAIが案をつくり、人が確かめて公開します。",
   },
   {
     slug: "reality-science",
+    steps: [{ icon: "file", label: "原稿と画像" }, { icon: "sparkles", label: "AIがページに" }, { icon: "check", label: "人が確かめる" }, { icon: "globe", label: "公開" }],
     head: "6年分の記録を引き継ぎ、新しい記事を足しやすくする",
     text: "「現実科学ラボ」のレクチャーの記録を、見た目を変えずに新しいサイトへ移しました。原稿と画像をAIに渡すと記事のページができ、人が確かめてから公開します。",
   },
   {
     slug: "infas",
+    steps: [{ icon: "mic", label: "商談を記録" }, { icon: "sparkles", label: "AIが要点を整理" }, { icon: "clock", label: "経緯をつかむ" }, { icon: "file", label: "提案に生かす" }],
     head: "商談や会議の記録を、次の営業に生かす",
     text: "ファッションメディアの営業支援で、商談や会議の記録に音声デバイスを取り入れました。スタジオサイタマが自分たちの仕事用につくったAIの仕組みで、要点と次にやることをまとめ、提案の準備や連絡に生かしました。",
   },

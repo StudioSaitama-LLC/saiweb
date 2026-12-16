@@ -96,7 +96,7 @@ export default function ProjectList({ items, areas, featured, children }: { item
                 <span>{a.label}</span>
                 <span className="japanese-text text-sm">{items.filter((item) => inArea(item, a.label)).length}件</span>
               </span>
-              <span className="font-japanese font-medium block text-[12px] leading-[1.6] mt-1">
+              <span className="font-japanese font-normal block text-[12px] leading-[1.6] mt-1">
                 {a.labelJa}：{a.items.join("・")}
               </span>
             </button>
@@ -111,7 +111,7 @@ export default function ProjectList({ items, areas, featured, children }: { item
         <h2 id="all-heading" className="scroll-mt-28 japanese-text text-[26px] md:text-[34px] leading-[1.4] text-blue-600">
           {heading}<span className="whitespace-nowrap">（{visibleCount}件）</span>
         </h2>
-        <p className="mt-3 mb-8 font-japanese font-medium text-[15px] leading-[1.9] text-blue-800">
+        <p className="mt-3 mb-8 font-japanese font-normal text-[15px] leading-[1.75] text-slate-600">
           新しい順に並べています。表示は、カード・表・年ごとから選べます。
           {filter !== null ? (
             <button type="button" onClick={() => select(null)} className="ml-2 min-h-[24px] font-bold text-blue-700 underline underline-offset-4 hover:text-blue-800">

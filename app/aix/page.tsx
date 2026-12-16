@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import Navbar from "@/components/navbar"
+import ProjectDiagram from "@/components/project-diagrams"
+import StepStrip from "@/components/step-strip"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
 import SubpageHeader from "@/components/subpage-header"
@@ -34,7 +36,7 @@ const serviceNode = {
   provider: { "@id": ORG_ID },
 }
 
-const bodyClass = "mt-6 max-w-4xl space-y-4 text-base md:text-lg text-neutral-800 leading-relaxed japanese-text font-medium"
+const bodyClass = "mt-6 max-w-[40em] space-y-[1.6em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800"
 const h2Class = "text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text"
 
 export default function AixPage() {
@@ -72,16 +74,17 @@ export default function AixPage() {
               このAIX を、スモールチームと一緒に進めるのがスタジオサイタマの「AI協業」です。AIとの協働が、組織の手を広げると考えています。
             </p>
           </div>
+          <ProjectDiagram name="aix-basic" />
         </section>
 
         {/* 実例。先頭の 1 件は横いっぱいに大きく出す。カード全体が個別のページへのリンクになる（リンクの文字は見出しだけ）。 */}
         <section aria-labelledby="cases-heading" className="max-w-7xl mx-auto px-6 mt-20">
           <h2 id="cases-heading" className={h2Class}>AIを使った取り組み</h2>
-          <p className="mt-6 max-w-4xl text-base md:text-lg text-neutral-800 leading-relaxed japanese-text font-medium">
+          <p className="mt-6 max-w-[40em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
             会話の記録、サイトの更新、記事づくり、営業。AIを実際の仕事に組み込んできた例です。
           </p>
           <ul className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {AI_CASES.map(({ slug, head, text, project }, index) => (
+            {AI_CASES.map(({ slug, steps, head, text, project }, index) => (
               <li key={slug} className={index === 0 ? "md:col-span-2" : ""}>
                 <article className={`nav-pill relative flex h-full flex-col rounded-3xl transition-shadow hover:shadow-xl ${index === 0 ? "p-7 md:p-10" : "p-7"}`}>
                   <p className="japanese-text text-sm text-blue-700">
@@ -93,8 +96,11 @@ export default function AixPage() {
                       {head}
                     </a>
                   </h3>
-                  <p className={`mt-4 font-japanese font-medium leading-[1.9] text-blue-900 ${index === 0 ? "max-w-4xl text-[16px] md:text-[17px]" : "text-[15px]"}`}>{text}</p>
-                  <p aria-hidden="true" className="mt-auto pt-5 japanese-text text-[15px] text-blue-600 underline underline-offset-4">くわしく見る</p>
+                  <p className={`mt-4 font-japanese font-normal leading-[1.75] text-slate-800 ${index === 0 ? "max-w-[40em] text-[16px] md:text-[17px]" : "text-[15px]"}`}>{text}</p>
+                  <div className={`${index === 0 ? "mt-8" : "mt-6"}`}>
+                    <StepStrip steps={steps} large={index === 0} />
+                  </div>
+                  <p aria-hidden="true" className="mt-auto pt-6 japanese-text text-[15px] text-blue-600 underline underline-offset-4">くわしく見る</p>
                 </article>
               </li>
             ))}
