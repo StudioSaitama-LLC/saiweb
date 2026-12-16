@@ -212,7 +212,7 @@ export default async function ProjectPage({ params }: Params) {
               {section.flow ? (
                 <figure className="mt-10 max-w-4xl">
                   <figcaption className="japanese-text text-[15px] text-blue-700">{section.flow.caption}</figcaption>
-                  <ol className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+                  <ol role="list" className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
                     {section.flow.steps.map((step, i) => (
                       <li key={step.head} className="nav-pill rounded-2xl px-6 py-5">
                         <p className="flex items-baseline gap-3 text-blue-600">
