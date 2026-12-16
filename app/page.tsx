@@ -23,9 +23,10 @@ export default function Home() {
       <main className="min-h-screen overflow-x-hidden">
         <HeroSection />
         <MessageSection />
+        {/* 仕事を頼もうか考えている人が先に見たいのは実績なので、考え方と得意分野より前に置く。 */}
+        <ProjectsSection />
         <PhilosophySection />
         <SpecialitySection />
-        <ProjectsSection />
         <NewsSection />
         <AIXSection />
         <MembersSection />

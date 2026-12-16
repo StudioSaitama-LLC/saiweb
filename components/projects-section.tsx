@@ -4,7 +4,7 @@ import { PROJECTS, PROJECTS_COPY, TOP_PROJECTS } from "@/lib/projects"
 // トップの PROJECTS の節。主な 3 件と、取り組みの一覧（/projects/）への入口。
 export default function ProjectsSection() {
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="w-full max-w-7xl mx-auto px-6 mt-32">
+    <section id="projects" aria-labelledby="projects-heading" className="w-full max-w-7xl mx-auto px-6 mt-20 md:mt-24">
       <h2 id="projects-heading">
         <span aria-hidden="true" className="hilowave-text block text-left text-[clamp(40px,16vw,256px)]">PROJECTS</span>
         <span className="sr-only">スタジオサイタマの取り組み・実績（PROJECTS）</span>
