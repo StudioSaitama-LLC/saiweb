@@ -9,6 +9,8 @@
 | ページ | URL |
 |---|---|
 | トップ | <https://studiosaitama.com/> |
+| 取り組み・実績の一覧 | <https://studiosaitama.com/projects/> |
+| 主な取り組みの個別のページ | `https://studiosaitama.com/projects/<名前>/` |
 | 会社概要・よくある質問 | <https://studiosaitama.com/company/> |
 | AI協業（AIX） | <https://studiosaitama.com/aix/> |
 
@@ -21,9 +23,11 @@
 
 | 場所 | 中身 |
 |---|---|
-| `app/` | ページ（トップ・`company/`・`aix/`・404）、共通のレイアウト、アイコン |
+| `app/` | ページ（トップ・`projects/`・`projects/[slug]/`・`company/`・`aix/`・404）、共通のレイアウト、アイコン |
 | `components/` | 各節の部品（ナビ・フッター・3D の表示など） |
 | `lib/site.ts` | サイトに載せる会社の事実の正本。題名・説明・構造化データ・会社概要はここから読みます |
+| `lib/projects.ts` | 取り組みのデータの正本。トップの PROJECTS、一覧、個別のページ、構造化データはここから読みます |
+| `lib/news.ts` | トップの NEWS に出すお知らせ |
 | `lib/seo.ts` | 題名・説明と構造化データ（JSON-LD）の組み立て |
 | `public/` | 画像・3D モデル・`robots.txt`・`sitemap.xml` |
 | `scripts/` | 画像の最適化、OG 画像の生成、検索順位の見張り（説明は `docs/seo-rank-watch.md`） |
@@ -51,4 +55,17 @@ pnpm exec tsc --noEmit
 
 `main` に入った変更は、`.github/workflows/deploy.yml` が組み立てて GitHub Pages に出します。変更はブランチを切って、プルリクエストで入れます。
 
-会社の事実を直すときは `lib/site.ts` を直します。公開されている事実だけを書き、本店の番地・電話番号・金額・取引先の名前は載せません。
+会社の事実を直すときは `lib/site.ts` を直します。公開されている事実だけを書き、本店の番地・電話番号・金額は載せません。
+
+## 取り組みを足す・直す
+
+取り組みは `lib/projects.ts` の 1 件を足すか直すと、トップ・一覧（カード・表・年ごと）・構造化データに出ます。
+
+- 載せるのは、公開すると決めた取り組みだけです。このリポは誰でも読めるので、決まる前の下書きも入れません。金額・契約の条件・取引先の個人名は書きません
+- `detail` を付けた取り組みは、個別のページ `/projects/<slug>/` ができます。`detail.lede` は「スタジオサイタマは、〜で〜を担当しました」のように、主語・場所・年・役割が 1 文で分かる形にします（検索結果の説明にも使います）
+- `detail.image` は写真です。写真を使わない取り組みは、代わりに `detail.panel`（名前の札）を付けます
+- `detail.sections` を付けると、個別のページの本文が「どんな取り組みか」「どう関わったか」などの節に分かれます。したことの一覧は、節の `points`（短い見出しと 1〜2 文）に書きます
+- トップと一覧の導入の文（`PROJECTS_COPY`）は、載せている取り組みに合わせて書いています。足したら、ここも見直します
+- `slug` は URL になります。一度公開したら変えません
+- 個別のページを足したら、`public/sitemap.xml` にその URL を足します（手書きです）。写真は `public/images/projects/` に webp で置きます
+- 一覧の 3 つの見せ方は、同じ HTML を CSS で並べ替えています。中身は最初から HTML にあるので、見せ方を足すときも中身をスクリプトで後から差し込む形にしません

@@ -5,6 +5,7 @@ import { COMPANY, OFFICE_ADDRESS_LINE } from "@/lib/site"
 // トップで /#contact にすると、?utm_source=… 付きで来た人が入力中の問い合わせが、ページの読み直しで消える。
 export default function Footer({ onHome = false }: { onHome?: boolean }) {
   const links = [
+    { label: "取り組み・実績", href: "/projects/" },
     { label: "会社概要", href: "/company/" },
     { label: "AI協業（AIX）", href: "/aix/" },
     { label: "お問い合わせ", href: onHome ? "#contact" : "/#contact" },

@@ -1,0 +1,28 @@
+import ProjectCard from "./project-card"
+import { PROJECTS, PROJECTS_COPY, TOP_PROJECTS } from "@/lib/projects"
+
+// トップの PROJECTS の節。主な 3 件と、取り組みの一覧（/projects/）への入口。
+export default function ProjectsSection() {
+  return (
+    <section id="projects" aria-labelledby="projects-heading" className="w-full max-w-7xl mx-auto px-6 mt-32">
+      <h2 id="projects-heading">
+        <span aria-hidden="true" className="hilowave-text block text-left text-[clamp(40px,16vw,256px)]">PROJECTS</span>
+        <span className="sr-only">スタジオサイタマの取り組み・実績（PROJECTS）</span>
+      </h2>
+      <p className="mt-8 text-[20px] sm:text-[24px] md:text-[36px] text-blue-500 font-bold japanese-text">誰かと一緒に進める仕事、自分たちから始めること。</p>
+      <p className="mt-8 max-w-4xl font-japanese font-medium text-[16px] md:text-[18px] leading-[2.1] text-blue-900">
+        {PROJECTS_COPY.topLead}
+      </p>
+      <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {TOP_PROJECTS.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
+        ))}
+      </div>
+      <div className="mt-14 flex justify-center">
+        <a href="/projects/" className="bg-blue-600 hover:bg-blue-700 text-white text-lg md:text-xl font-bold px-10 py-4 rounded-full shadow-lg transition-all duration-300 japanese-text">
+          すべての取り組みを見る（{PROJECTS.length}件）
+        </a>
+      </div>
+    </section>
+  )
+}

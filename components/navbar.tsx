@@ -3,7 +3,8 @@
 import { Home, Instagram, Mail, Menu, X } from "lucide-react"
 import { useState, useEffect } from "react"
 
-export default function Navbar({ onHome = false }: { onHome?: boolean }) {
+// current: いま開いているページ（取り組みの一覧と個別のページでは "projects"）。
+export default function Navbar({ onHome = false, current }: { onHome?: boolean; current?: "projects" }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -25,6 +26,11 @@ export default function Navbar({ onHome = false }: { onHome?: boolean }) {
   // トップで /#… にすると、?utm_source=… 付きで来た人が入力中の問い合わせが、ページの読み直しで消える。
   const home = onHome ? "" : "/"
   const closeMenu = () => setIsMenuOpen(false)
+  // 文字のリンク（取り組みの一覧と、トップのお知らせの節）。
+  const textItems = [
+    { key: "projects", label: "PROJECTS", labelJa: "取り組み・実績", href: "/projects/" },
+    { key: "news", label: "NEWS", labelJa: "お知らせ", href: `${home}#news` },
+  ]
   const navItems = [
     { icon: Home, label: "ホーム", href: `${home}#top` },
     { icon: Instagram, label: "Instagram", ariaLabel: "WAZAO-IPPON の Instagram", href: "https://www.instagram.com/wazaoippon/" },
@@ -40,6 +46,17 @@ export default function Navbar({ onHome = false }: { onHome?: boolean }) {
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center space-x-4 ml-8">
+          {textItems.map((item) => (
+            <a
+              key={item.key}
+              href={item.href}
+              aria-label={`${item.labelJa}（${item.label}）`}
+              {...(current === item.key ? { "aria-current": "page" as const } : {})}
+              className={`px-4 py-2 rounded-full text-sm font-bold tracking-[0.08em] transition-colors ${current === item.key ? "bg-blue-100 text-blue-600" : "text-blue-500 hover:bg-blue-50 hover:text-blue-600"}`}
+            >
+              {item.label}
+            </a>
+          ))}
           {navItems.map((item, index) => (
             <NavIcon key={index} icon={item.icon} href={item.href} label={item.ariaLabel ?? item.label} />
           ))}
@@ -62,6 +79,18 @@ export default function Navbar({ onHome = false }: { onHome?: boolean }) {
       {/* 閉じる時も要素は消さずに隠す（hidden）。押したリンクがその場でページから外れないので、どのブラウザでも移動が確実に起きる。 */}
       <div id="site-menu" hidden={!isMenuOpen} className="md:hidden mt-2 nav-pill rounded-2xl p-6 min-w-[200px]">
         <div className="flex flex-col space-y-4">
+          {textItems.map((item) => (
+            <a
+              key={item.key}
+              href={item.href}
+              onClick={closeMenu}
+              {...(current === item.key ? { "aria-current": "page" as const } : {})}
+              className="flex items-baseline gap-3 px-1"
+            >
+              <span className="text-sm font-bold tracking-[0.08em] text-blue-600">{item.label}</span>
+              <span className="text-sm text-gray-600 japanese-text">{item.labelJa}</span>
+            </a>
+          ))}
           {/* アイコンと文字を 1 つのリンクにする（文字を押しても移動し、メニューが閉じる）。 */}
           {navItems.map((item, index) => {
             const Icon = item.icon

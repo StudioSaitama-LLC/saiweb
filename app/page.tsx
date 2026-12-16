@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
 import Navbar from "@/components/navbar"
 import MessageSection from "@/components/message-section"
-import OurWorksSection from "@/components/our-works-section"
+import PhilosophySection from "@/components/philosophy-section"
+import ProjectsSection from "@/components/projects-section"
+import NewsSection from "@/components/news-section"
 import AIXSection from "@/components/aix-section"
 import MembersSection from "@/components/members-section"
 import ContactSection from "@/components/contact-section"
@@ -21,8 +23,10 @@ export default function Home() {
       <main className="min-h-screen overflow-x-hidden">
         <HeroSection />
         <MessageSection />
+        <PhilosophySection />
         <SpecialitySection />
-        <OurWorksSection />
+        <ProjectsSection />
+        <NewsSection />
         <AIXSection />
         <MembersSection />
         <ContactSection />
