@@ -26,16 +26,17 @@ const CARDS = [
   },
 ]
 
-// トップの「AI」の節。大きな文は、AI活用のページ（/ai/）の頭と同じ考えを短く言う。
+// トップの「AI」の節。大きな文は、埼玉のAIのページ（/ai/）の頭と同じ考えを短く言う。
 export default function AiSection() {
   return (
     <section aria-labelledby="ai-heading" className="mt-32 w-full pb-20 md:pb-24">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="mb-16">
+        <div className="mb-14">
           <h2 id="ai-heading">
-            <span aria-hidden="true" className="hilowave-text block text-left text-[clamp(40px,16vw,256px)]">AI</span>
-            <span className="sr-only">AI活用（AI）</span>
+            <span aria-hidden="true" className="hilowave-text block text-left text-[clamp(40px,16vw,256px)]">SAI</span>
+            <span className="sr-only">埼玉のAI、略してサイ（SAI）</span>
           </h2>
+          <p aria-hidden="true" className="mt-8 japanese-text text-[18px] md:text-[24px] text-blue-700">埼玉のAI、略してサイ。</p>
         </div>
         <div className="max-w-5xl space-y-[0.6em] text-blue-500 text-[20px] sm:text-[24px] md:text-[36px] leading-[1.6] text-left japanese-text [word-break:auto-phrase]" style={{ fontWeight: 900 }}>
           <p>AIを使って、新しいリテラシーで人が生きていく時代になる。</p>
@@ -45,7 +46,7 @@ export default function AiSection() {
         </div>
         <div className="mt-14 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
           <a href="#contact" className="bg-blue-600 hover:bg-blue-700 text-white text-lg font-bold px-8 py-3.5 rounded-full shadow-lg transition-all duration-300 japanese-text">
-            AI活用について相談する
+            AIについて相談する
           </a>
           <a href="/ai/" className="text-blue-600 hover:text-blue-700 text-base md:text-lg font-bold underline underline-offset-4 japanese-text">
             考え方と実例を見る
@@ -66,6 +67,11 @@ export default function AiSection() {
             </li>
           ))}
         </ul>
+        <p className="mt-8 max-w-5xl font-japanese font-normal text-[15px] md:text-[16px] leading-[1.75] text-slate-800">
+          続いているものも、やめたものも、
+          <a href="/ai/#trials" className="text-blue-600 font-bold underline underline-offset-4 japanese-text hover:text-blue-700">AIで試したことの年表</a>
+          に並べています。
+        </p>
       </div>
     </section>
   )

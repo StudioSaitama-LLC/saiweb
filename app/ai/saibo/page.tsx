@@ -6,7 +6,9 @@ import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
 import ProjectDiagram from "@/components/project-diagrams"
 import { SaiboPose, SaiboWave } from "@/components/saibo-figure"
+import StepLog from "@/components/step-log"
 import StorySection, { BODY_TEXT } from "@/components/story-section"
+import { SAIBO_STEPS } from "@/lib/saibo-steps"
 import { AI_PAGES, COMPANY, SITE_URL } from "@/lib/site"
 import { ORG_ID, breadcrumbNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
 
@@ -45,6 +47,7 @@ const HISTORY: { when: string; head: string; text: string; look?: "before" | "no
     head: "X（当時はTwitter）で鳴きはじめる",
     text: "最初のあいさつは「こんにちは！サイ坊です。埼玉のサウナを盛り上げるために生まれました！」。渋谷の屋上で開いた自社のサウナ「ツカノマノスゴイサウナ」も、サイ坊が知らせました。その後、発言は少しずつ減り、長い冬眠に入ります。",
     look: "before",
+    more: { label: "サイの絵のうつりかわりを、落書き帳で見る", href: "/rakugaki/" },
   },
   {
     when: "2025年の春",
@@ -138,12 +141,12 @@ export default function SaiboPage() {
         <StorySection id="history" no="01" head="サイがAIになるまで">
           <ol role="list">
             {HISTORY.map((item, i) => (
-              <li key={item.when} className={`grid grid-cols-1 gap-x-8 gap-y-1 border-b border-blue-500/25 py-6 md:grid-cols-[9rem_1fr] ${i === 0 ? "pt-0" : ""}`}>
+              <li key={item.when} className={`grid grid-cols-1 gap-x-8 gap-y-1 border-b border-blue-500/25 py-6 md:grid-cols-[9rem_1fr] md:items-baseline ${i === 0 ? "pt-0" : ""}`}>
                 <p className="japanese-text text-[15px] md:text-[16px] leading-[1.7] text-blue-700">{item.when}</p>
                 {/* 絵は右に寄せ、狭い画面では文が絵の下へ回り込む。 */}
                 <div className="flow-root">
                   {item.look === "before" ? (
-                    <img src="/images/saibo/saibo-handdrawn.webp" alt="手描きだったころのサイ坊。オレンジ色の角のサイの横顔" width={352} height={326} loading="lazy" decoding="async" className="float-right mb-2 ml-4 h-auto w-20 rounded-xl md:ml-8 md:w-28" />
+                    <img src="/images/saibo/saibo-x-2019.webp" alt="当時のサイ坊のアイコン。黄色い丸の中に、灰色の長い角のサイをかぶった白い顔" width={400} height={400} loading="lazy" decoding="async" className="float-right mb-2 ml-4 h-auto w-20 rounded-full md:ml-8 md:w-28" />
                   ) : item.look === "now" ? (
                     <SaiboPose pose="jump" className="float-right mb-2 ml-4 w-20 md:ml-8 md:w-28" />
                   ) : null}
@@ -163,7 +166,14 @@ export default function SaiboPage() {
           </p>
         </StorySection>
 
-        <StorySection id="doing" no="02" head="サイ坊がやっていること">
+        <StorySection id="steps" no="02" head="毎日、少しずつ変わってきた">
+          <p className={BODY_TEXT}>
+            サイ坊は、一度つくって終わりではありません。2026年6月に動きはじめてから、会話でつまずくたびに直してきました。できるようになったことを、日付の順に並べます。
+          </p>
+          <StepLog groups={SAIBO_STEPS} narrow />
+        </StorySection>
+
+        <StorySection id="doing" no="03" head="サイ坊がやっていること">
           <p className={BODY_TEXT}>サイ坊は、人の上にも下にもいません。横に並んで話に混ざる、同僚のような立ち位置です。</p>
           <ul className="border-t border-blue-500/25">
             {DOING.map((item) => (
@@ -178,14 +188,14 @@ export default function SaiboPage() {
           </ul>
         </StorySection>
 
-        <StorySection id="job" no="03" head="仕事の進め方">
+        <StorySection id="job" no="04" head="仕事の進め方">
           <p className={BODY_TEXT}>
             頼まれたら、すぐに受け取った印を付けます。頼んだ人が「届いたかな」と気にしなくていいようにするためです。時間のかかる仕事は、終わったと言う前に、その仕事をしていない別のAIが中身を確かめます。
           </p>
           <ProjectDiagram name="saibo-job" />
         </StorySection>
 
-        <StorySection id="cycle" no="04" head={<>話したことが巡る、<span className="whitespace-nowrap">サイ🦏クル</span></>}>
+        <StorySection id="cycle" no="05" head={<>話したことが巡る、<span className="whitespace-nowrap">サイ🦏クル</span></>}>
           <p className={BODY_TEXT}>
             人の関心や得意なこと、まだ言葉になっていない知恵は、ふだんの会話の中にあります。サイ坊はそれを受け取って会社の記憶にし、答えや仕事や提案にして返します。返ってきたものが、また次の会話を生む。この巡りを<span className="whitespace-nowrap">「サイ🦏クル」</span>と呼んでいます。
           </p>
@@ -195,10 +205,10 @@ export default function SaiboPage() {
           </p>
         </StorySection>
 
-        <StorySection id="values" no="05" head="サイ坊が大事にすること">
+        <StorySection id="values" no="06" head="サイ坊が大事にすること">
           <dl className="border-t border-blue-500/25 xl:border-t-0">
             {VALUES.map((value, i) => (
-              <div key={value.head} className={`grid grid-cols-1 gap-1 border-b border-blue-500/25 py-5 md:grid-cols-[17rem_1fr] md:gap-8 ${i === 0 ? "xl:pt-0" : ""}`}>
+              <div key={value.head} className={`grid grid-cols-1 gap-1 border-b border-blue-500/25 py-5 md:grid-cols-[17rem_1fr] md:items-baseline md:gap-8 ${i === 0 ? "xl:pt-0" : ""}`}>
                 <dt className="japanese-text text-[16px] md:text-[17px] leading-[1.7] text-blue-600">{value.head}</dt>
                 <dd className="font-japanese font-normal text-[15px] md:text-[16px] leading-[1.75] text-slate-800">{value.text}</dd>
               </div>
@@ -206,7 +216,7 @@ export default function SaiboPage() {
           </dl>
         </StorySection>
 
-        <StorySection id="works" no="06" head="サイ坊がいる現場">
+        <StorySection id="works" no="07" head="サイ坊がいる現場">
           <p className={BODY_TEXT}>
             さいたま市岩槻区の運送会社「東栄運輸」とのLINEのグループに入り、サイトの更新の依頼と、困りごとの相談に応じています。
           </p>
@@ -224,7 +234,7 @@ export default function SaiboPage() {
               AIエージェントについて相談する
             </a>
             <a href="/ai/" className="text-blue-600 hover:text-blue-700 text-base md:text-lg font-bold underline underline-offset-4 japanese-text">
-              AI活用の考え方と実例を見る
+              埼玉のAIの考え方と実例を見る
             </a>
           </div>
         </section>

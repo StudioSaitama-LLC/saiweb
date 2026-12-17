@@ -1,4 +1,5 @@
 import { Archive, BookOpen, Bot, Briefcase, Camera, ClipboardCheck, Clock, CodeXml, Database, FileText, FolderGit2, Globe, Hand, History, LibraryBig, Mail, MessageCircle, Mic, Newspaper, Package, Presentation, Quote, Send, ShieldCheck, Sparkles, TvMinimalPlay, User, UserCheck, Users, Wrench } from "lucide-react"
+import { SaunaMap, SaunaRooftop } from "@/components/sauna-diagrams"
 import Diagram, { ArrowHead, type DiagramSpec } from "@/components/diagram"
 
 const TOEI: DiagramSpec = {
@@ -232,7 +233,7 @@ const REALITY: DiagramSpec = {
   },
 }
 
-// AI活用: 業務はAIへ、人はその先へ。
+// 埼玉のAI: 業務はAIへ、人はその先へ。
 const AI_BEYOND: DiagramSpec = {
   id: "ai-beyond",
   title: "業務はAIへ、人はその先へ",
@@ -486,7 +487,7 @@ function ManakaWords() {
   )
 }
 
-export type DiagramKey = "toei-publish" | "manaka-words" | "manaka-voice" | "manaka-update" | "infas-sales" | "ai-beyond" | "saibo-job" | "saibo-cycle" | "voice-hub" | "benten-flow" | "reality-flow"
+export type DiagramKey = "toei-publish" | "manaka-words" | "manaka-voice" | "manaka-update" | "infas-sales" | "ai-beyond" | "saibo-job" | "saibo-cycle" | "voice-hub" | "benten-flow" | "reality-flow" | "sauna-rooftop" | "sauna-map"
 
 export default function ProjectDiagram({ name }: { name: DiagramKey }) {
   switch (name) {
@@ -508,6 +509,10 @@ export default function ProjectDiagram({ name }: { name: DiagramKey }) {
       return <Diagram spec={SAIBO_CYCLE} alt="人が話す、または頼む。サイ坊が会話に入って受け取る。会社ごとに分けた記憶になる。答えや仕事、提案にして場に返す。それがまた、次の会話を生む。" />
     case "voice-hub":
       return <Diagram spec={VOICE_HUB} alt="日々の会話の録音、会議の録音、チャット、AIとの作業の履歴を、ひとつの記録に集める。記録には、整えたまとめと、もとの文字や音声が入っている。ChatGPT、Claude、Grok、Museが、必要なときに同じ記録を読みに行く。" />
+    case "sauna-rooftop":
+      return <SaunaRooftop />
+    case "sauna-map":
+      return <SaunaMap />
     case "manaka-voice":
       return <ManakaVoice />
     case "manaka-words":

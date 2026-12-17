@@ -2,7 +2,10 @@
 // PR TIMES で配信したプレスリリースは、題名を配信した時のまま（変えない）リンクで載せる。
 // サイトの中にページを持つお知らせは ARTICLES に書く。slug は URL になる（一度公開したら変えない）。
 
+import type { GalleryPhoto, GalleryShape } from "@/components/photo-gallery"
+
 export type NewsBlock =
+  | { type: "photos"; photos: GalleryPhoto[]; columns?: 2 | 3; shape?: GalleryShape }
   | { type: "p"; text: string }
   | { type: "quote"; text: string }
   | { type: "ul"; items: string[] }
@@ -12,16 +15,19 @@ export type NewsArticle = {
   slug: string
   date: string // YYYY-MM-DD。公開日が決まるまでは空
   dateLabel?: string // date が空の間に画面へ出す札
+  event?: string // 過去のできごとを、あとから書いたページ。date はできごとの日、ここは日付に添える一言（構造化データに公開日として出さない）
   kind: string
   title: string
   sub: string
   lead: string
   sections: { head: string; blocks: NewsBlock[] }[]
-  signer: string[]
+  signer?: string[]
   notes?: string[] // 但し書き（決まった文をそのまま載せる）
-  company: [string, string][]
-  contactHead: string
-  contact: string[]
+  company?: [string, string][]
+  contactHead?: string
+  contact?: string[]
+  links?: { label: string; href: string }[] // 文の終わりに並べる、関係するページ
+  image?: { src: string; alt: string; width: number; height: number } // お知らせの一覧に小さく添える写真
 }
 
 export type NewsItem = {
@@ -31,16 +37,74 @@ export type NewsItem = {
   title: string
   sub?: string
   href: string // 外のページ（PR TIMES）か、サイトの中の /news/<slug>/
+  image?: NewsArticle["image"]
 }
 
-export const ARTICLES: NewsArticle[] = []
+export const ARTICLES: NewsArticle[] = [
+  {
+    "slug": "suigetsu-ritz-carlton-tokyo",
+    "date": "2024-11-11",
+    "event": "2025年1月6日まで展示",
+    "kind": "EXHIBITION",
+    "title": "サイの彫刻「水月〜シロサイ〜」、ザ・リッツ・カールトン東京で展示",
+    "sub": "彫刻家・瀬戸優の作品。六本木のあとは横浜の釣りフェスを経て、大宮門街へ",
+    "lead": "スタジオサイタマが所有する、彫刻家・瀬戸優の「水月〜シロサイ〜」が、2024年11月11日から2025年1月6日まで、東京・六本木のザ・リッツ・カールトン東京で展示されました。2021年に迎えたときは公開しておらず、広く見てもらえる、ふさわしい置き場所を探していた作品です。",
+    "sections": [
+      {
+        "head": "水を飲もうと、頭を下げるサイ",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "「水月」は、水に映る月のこと。切り株の台の上を水面に、ツノを三日月に見立てた作品です。"
+          },
+          {
+            "type": "p",
+            "text": "題材は、2018年に最後のオスが死んだキタシロサイ。瀬戸優が、東京藝術大学大学院の修了制作としてつくりました。"
+          }
+        ]
+      },
+      {
+        "head": "ウイスキーのラベルにも、サイ",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "ホテルのオリジナルウイスキー「Ichiro's Malt & Grain」のラベルも、瀬戸優が手がけました。金色の地に、水を飲むサイが線で描かれています。ウイスキーをつくったのは、埼玉県秩父市の蒸溜所です。"
+          }
+        ]
+      },
+      {
+        "head": "六本木から横浜、そして大宮へ",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "六本木の次に、彫刻が向かったのは横浜です。2025年1月17日から19日まで、パシフィコ横浜の「釣りフェス2025」で、和竿の自社ブランド「WAZAO-IPPON」のブースに立ちました。「なんなら、釣れなくてもいい。」と書いた札の前で、各地で集めた釣り道具に囲まれていました。"
+          },
+          {
+            "type": "p",
+            "text": "そして2025年4月、大宮門街5階の「OMIYA ART WALL」のシンボルになりました。6月からは、作家が設計した砂と岩の台の上で、鏡の水面に顔を映しています。"
+          }
+        ]
+      }
+    ],
+    "links": [
+      {"label": "OMIYA ART WALL", "href": "/projects/omiya-art-wall/"},
+      {"label": "WAZAO-IPPON", "href": "/projects/wazao-ippon/"}
+    ]
+  }
+]
 
 export function articleBySlug(slug: string) {
   return ARTICLES.find((a) => a.slug === slug)
 }
 
-export const NEWS: NewsItem[] = [
-  ...ARTICLES.map((a) => ({ date: a.date, dateLabel: a.dateLabel, kind: a.kind, title: a.title, sub: a.sub, href: `/news/${a.slug}/` })),
+const ITEMS: NewsItem[] = [
+  ...ARTICLES.map((a) => ({ date: a.date, dateLabel: a.dateLabel, kind: a.kind, title: a.title, sub: a.sub, href: `/news/${a.slug}/`, image: a.image })),
+  {
+    date: "2025-06-25",
+    kind: "PRESS RELEASE",
+    title: "彫刻家 瀬戸 優 × OMIYA ART WALL ｜特別展示を開催",
+    href: "https://prtimes.jp/main/html/rd/p/000000015.000056466.html",
+  },
   {
     date: "2025-04-14",
     kind: "PRESS RELEASE",
@@ -60,5 +124,8 @@ export const NEWS: NewsItem[] = [
     href: "https://prtimes.jp/main/html/rd/p/000000011.000056466.html",
   },
 ]
+
+// 新しい順。日付が決まっていないものは、いちばん上。
+export const NEWS = [...ITEMS].sort((a, b) => (b.date || "9999").localeCompare(a.date || "9999"))
 
 export const NEWS_ARCHIVE = { label: "プレスリリースの一覧（PR TIMES）", href: "https://prtimes.jp/main/html/searchrlp/company_id/56466" }

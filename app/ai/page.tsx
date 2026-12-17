@@ -1,4 +1,7 @@
 import type { Metadata } from "next"
+import AiTrials from "@/components/ai-trials"
+import StepLog from "@/components/step-log"
+import { AI_NOTES } from "@/lib/ai-notes"
 import AiTabs from "@/components/ai-tabs"
 import Navbar from "@/components/navbar"
 import ProjectDiagram from "@/components/project-diagrams"
@@ -12,15 +15,16 @@ import { AI_CASES, projectHref } from "@/lib/projects"
 import { ORG_ID, breadcrumbNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
 
 const PATH = "/ai/"
-const NAME = "AI活用"
-const TITLE = `${NAME}｜埼玉を拠点に、スモールチームの業務をAIに任せる｜${COMPANY.name}`
-const DESCRIPTION = `決まった業務はAIに任せてなくし、空いた時間で、その会社にしかないものに向き合う。埼玉県さいたま市の${COMPANY.office.label}を拠点に活動するスタジオサイタマが、中小企業や小規模チームのAI活用設計・AIエージェント設計・システム導入を支援します。`
+const NAME = "埼玉のAI、略してサイ"
+const SHORT_NAME = "埼玉のAI"
+const TITLE = `${NAME}｜スモールチームの業務をAIに任せる｜${COMPANY.name}`
+const DESCRIPTION = `決まった業務はAIに任せてなくし、空いた時間で、その会社にしかないものに向き合う。埼玉県さいたま市の${COMPANY.office.label}を拠点に活動するスタジオサイタマが、中小企業や小規模チームのAI導入設計・AIエージェント設計・システム導入を支援します。`
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
 
 // できることは、トップの SPECIALITY に載せている項目だけ。説明はその言い換えに留める。
 const ABILITIES = [
-  { name: "AI活用設計", text: "AIに任せてなくせる業務を見立て、使い方を設計します。" },
+  { name: "AI導入設計", text: "AIに任せてなくせる業務を見立て、使い方を設計します。" },
   { name: "AIエージェント設計", text: "頼まれた仕事を、自分で手順を踏んで進めるAIの役割と仕組みを設計します。" },
   { name: "システム導入", text: "必要なツールやシステムを選び、現場で使える形に整えます。" },
   { name: "DX", text: "デジタルとAIを前提に、要らない業務をなくし、流れを組み替えます。" },
@@ -31,7 +35,7 @@ const serviceNode = {
   "@type": "Service",
   "@id": `${SITE_URL}${PATH}#service`,
   name: NAME,
-  serviceType: "AI活用の支援",
+  serviceType: "AI導入の支援",
   description: DESCRIPTION,
   url: `${SITE_URL}${PATH}`,
   // 対応地域（areaServed）は公表していないので書かない。埼玉との結び付きは、provider の拠点（さいたま事務所）と本文で示す。
@@ -49,16 +53,19 @@ export default function AiPage() {
           organizationNode(),
           websiteNode(),
           webPageNode({ path: PATH, name: TITLE, description: DESCRIPTION }),
-          breadcrumbNode({ path: PATH, name: NAME }),
+          breadcrumbNode({ path: PATH, name: SHORT_NAME }),
           serviceNode,
         ]}
       />
       <Navbar current="ai" aiPage={PATH} />
       <main className="hero-gradient min-h-screen overflow-x-clip">
-        <SubpageHeader eyebrow="AI" title={`${NAME}｜埼玉から、スモールチームと一緒に`} current={NAME} tabs={<AiTabs current={PATH} />} />
+        <SubpageHeader eyebrow="SAI" title={`${NAME}｜スモールチームと一緒に`} current={SHORT_NAME} tabs={<AiTabs current={PATH} />} />
 
-        <section aria-label="大切にしている考え" className="max-w-7xl mx-auto px-6 mt-12">
-          <div className="max-w-5xl space-y-[0.6em] text-blue-500 text-[20px] sm:text-[24px] md:text-[32px] leading-[1.6] japanese-text [word-break:auto-phrase]" style={{ fontWeight: 900 }}>
+        <section aria-label="大切にしている考え" className="max-w-7xl mx-auto px-6 mt-8">
+          <p className={BODY_TEXT}>
+            スタジオサイタマがAIでしていることを、まとめて「サイ」と呼んでいます。考え方も、実際の仕事も、頼まれていないのにつくった実験も、ここに置いています。
+          </p>
+          <div className="mt-12 max-w-5xl space-y-[0.6em] text-blue-500 text-[20px] sm:text-[24px] md:text-[32px] leading-[1.6] japanese-text [word-break:auto-phrase]" style={{ fontWeight: 900 }}>
             <p>AIを使って、新しいリテラシーで人が生きていく時代になる。</p>
             <p>だから、これまでの「仕事」は、とにかく潰しましょう。</p>
           </div>
@@ -153,6 +160,24 @@ export default function AiPage() {
           </p>
         </section>
 
+        {/* 仕事の実例の次に、頼まれずに試したことを年の順に並べる。やめたものも消さずに置く。本文はそれぞれのページにある。 */}
+        <section aria-labelledby="trials" className="max-w-7xl mx-auto px-6 mt-20">
+          <h2 id="trials" className={`${h2Class} scroll-mt-28`}>AIで試したこと</h2>
+          <p className="mt-6 max-w-[40em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
+            頼まれていないのに、試してきたことの年表です。続いているものも、やめたものも、消さずに並べています。
+          </p>
+          <p className="mt-4 flex flex-wrap gap-x-6 gap-y-1 font-japanese text-[14px] text-slate-700">
+            <span className="flex items-center gap-2"><span aria-hidden="true" className="h-3.5 w-3.5 rounded-full border-[3px] border-blue-600 bg-blue-600" />続いている</span>
+            <span className="flex items-center gap-2"><span aria-hidden="true" className="h-3.5 w-3.5 rounded-full border-[3px] border-blue-600 bg-white" />やめた、止まっている</span>
+          </p>
+          <AiTrials />
+          <h3 id="small" className="mt-16 scroll-mt-28 japanese-text text-[20px] md:text-[24px] leading-[1.6] text-blue-600">小さな実験の記録</h3>
+          <p className="mb-10 mt-4 max-w-[40em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
+            上の年表のほかに試した、小さな実験を月ごとに並べました。うまくいったものも、その日にやめたものもあります。
+          </p>
+          <StepLog groups={AI_NOTES} />
+        </section>
+
         <section className="max-w-7xl mx-auto px-6 mt-20">
           <h2 className={h2Class}>できること</h2>
           <ul className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -184,7 +209,7 @@ export default function AiPage() {
           </div>
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6">
             <a href="/#contact" className="bg-blue-600 hover:bg-blue-700 text-white text-xl font-bold px-10 py-4 rounded-full shadow-lg transition-all duration-300 japanese-text">
-              AI活用について相談する
+              AIについて相談する
             </a>
             <a href="/company/" className="text-blue-600 hover:text-blue-700 text-base md:text-lg font-bold underline underline-offset-4 japanese-text">
               会社概要を見る

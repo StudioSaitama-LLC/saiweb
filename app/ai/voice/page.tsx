@@ -134,7 +134,7 @@ export default function VoicePage() {
         <StorySection id="history" no="05" head="ここまでの道のり">
           <ol role="list">
             {HISTORY.map((item, i) => (
-              <li key={item.when} className={`grid grid-cols-1 gap-x-8 gap-y-1 border-b border-blue-500/25 py-6 md:grid-cols-[9rem_1fr] ${i === 0 ? "pt-0" : ""}`}>
+              <li key={item.when} className={`grid grid-cols-1 gap-x-8 gap-y-1 border-b border-blue-500/25 py-6 md:grid-cols-[9rem_1fr] md:items-baseline ${i === 0 ? "pt-0" : ""}`}>
                 <p className="japanese-text text-[15px] md:text-[16px] leading-[1.7] text-blue-700">{item.when}</p>
                 <div>
                   <h3 className="japanese-text text-[17px] md:text-[18px] leading-[1.6] text-slate-800">{item.head}</h3>
@@ -149,7 +149,7 @@ export default function VoicePage() {
         <StorySection id="values" no="06" head="大事にしていること">
           <dl className="border-t border-blue-500/25 xl:border-t-0">
             {VALUES.map((value, i) => (
-              <div key={value.head} className={`grid grid-cols-1 gap-1 border-b border-blue-500/25 py-5 md:grid-cols-[17rem_1fr] md:gap-8 ${i === 0 ? "xl:pt-0" : ""}`}>
+              <div key={value.head} className={`grid grid-cols-1 gap-1 border-b border-blue-500/25 py-5 md:grid-cols-[17rem_1fr] md:items-baseline md:gap-8 ${i === 0 ? "xl:pt-0" : ""}`}>
                 <dt className="japanese-text text-[16px] md:text-[17px] leading-[1.7] text-blue-600 [word-break:auto-phrase]">{value.head}</dt>
                 <dd className="font-japanese font-normal text-[15px] md:text-[16px] leading-[1.75] text-slate-800">{value.text}</dd>
               </div>
@@ -196,7 +196,7 @@ export default function VoicePage() {
               記録とAIの活用について相談する
             </a>
             <a href="/ai/" className="text-blue-600 hover:text-blue-700 text-base md:text-lg font-bold underline underline-offset-4 japanese-text">
-              AI活用の考え方と実例を見る
+              埼玉のAIの考え方と実例を見る
             </a>
           </div>
         </section>

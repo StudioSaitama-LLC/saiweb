@@ -10,7 +10,7 @@ const LOGO_ID = `${SITE_URL}/#logo`
 // 検索結果と AI の答えに出る題名と説明。社名の表記（カタカナ・英字）と「埼玉」「AI」を先頭寄りに置く。
 // さいたま事務所は拠点の 1 つなので「埼玉の会社」「本社さいたま」とは書かず、さいたま事務所を拠点に活動していると書く。
 export const HOME_TITLE = `${COMPANY.name}（${COMPANY.nameEn}）｜埼玉を拠点に、AI×クリエイティブでスモールチームの突破口をつくる`
-export const SITE_DESCRIPTION = `${COMPANY.name}（${COMPANY.nameEn}／${COMPANY.nameReading}）は、埼玉県さいたま市の${COMPANY.office.label}を拠点に活動するクリエイティブ＆テクノロジーカンパニーです。AI活用設計・AIエージェント設計、事業構想、ブランド戦略設計、コミュニティ運営まで、領域を跨いでスモールチームをサポートします。`
+export const SITE_DESCRIPTION = `${COMPANY.name}（${COMPANY.nameEn}／${COMPANY.nameReading}）は、埼玉県さいたま市の${COMPANY.office.label}を拠点に活動するクリエイティブ＆テクノロジーカンパニーです。AI導入設計・AIエージェント設計、事業構想、ブランド戦略設計、コミュニティ運営まで、領域を跨いでスモールチームをサポートします。`
 
 export const OG_IMAGE = { url: "/og-image.png", width: 1200, height: 630, alt: `${COMPANY.name}（${COMPANY.nameEn}）` }
 
@@ -100,7 +100,7 @@ export function organizationNode() {
       url: `${SITE_URL}/#contact`,
       availableLanguage: ["ja"],
     },
-    knowsAbout: [...SERVICES.flatMap((s) => s.items), "スモールチームのAI活用"],
+    knowsAbout: [...SERVICES.flatMap((s) => s.items), "スモールチームのAI導入"],
     sameAs: OFFICIAL_PROFILES.map((p) => p.url),
   }
 }
@@ -182,6 +182,7 @@ export function projectNode(p: Project) {
     ...(p.detail?.place ? { spatialCoverage: { "@type": "Place", name: p.detail.place } } : {}),
     ...(p.detail ? { mainEntityOfPage: { "@id": `${SITE_URL}/projects/${p.slug}/#webpage` } } : {}),
     ...link,
+    ...(p.press ? { subjectOf: p.press.map((item) => ({ "@type": "WebPage", name: item.label, url: item.url, datePublished: item.date })) } : {}),
   }
 }
 
@@ -208,10 +209,10 @@ export function newsArticleNode(a: NewsArticle) {
     description: a.sub,
     url: `${SITE_URL}${path}`,
     inLanguage: "ja",
-    ...(a.date ? { datePublished: a.date, dateModified: a.date } : {}),
+    ...(a.date && !a.event ? { datePublished: a.date, dateModified: a.date } : {}),
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
-    image: `${SITE_URL}${OG_IMAGE.url}`,
+    image: `${SITE_URL}${a.image?.src ?? OG_IMAGE.url}`,
     mainEntityOfPage: { "@id": `${SITE_URL}${path}#webpage` },
   }
 }

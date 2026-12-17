@@ -1,5 +1,5 @@
 import { SERVICES } from "@/lib/site"
-import { projectTagLink } from "@/lib/projects"
+import { projectAreaLink } from "@/lib/projects"
 
 export function SpecialitySection() {
   return (
@@ -44,34 +44,21 @@ export function SpecialitySection() {
         </div>
       </div>
 
-      {/* ABILITY（カテゴリごとのボックス。会社概要のページと同じ一覧）。押すと、その語で絞り込んだ取り組みの一覧が開く。該当する取り組みがまだ無い語は、押せない札にする。 */}
-      <div className="mt-12 space-y-8">
-        {SERVICES.map((cat) => (
-          <div key={cat.label}>
-            <h3 className="text-xl font-bold text-blue-700 mb-2">{cat.label}</h3>
-            <ul className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {cat.items.map((word) => {
-                const link = projectTagLink(word)
-                return (
-                  <li key={word}>
-                    {link ? (
-                      <a
-                        href={link.href}
-                        className="flex h-full flex-col items-center justify-center rounded-xl border-2 border-blue-400 bg-white px-2 py-3 text-center text-base font-bold text-blue-700 transition-colors duration-200 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
-                      >
-                        {word}
-                        <span className="mt-1 text-[13px] font-medium underline underline-offset-4">取り組み {link.count}件</span>
-                      </a>
-                    ) : (
-                      <span className="flex h-full items-center justify-center rounded-xl bg-blue-100 px-2 py-3 text-center text-base font-bold text-blue-700">{word}</span>
-                    )}
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-        ))}
-      </div>
+      {/* 仕事の領域は 4 つだけを見せる。細かい内容（事業構想・AI導入設計など）は、会社概要のページ・取り組みのページ・構造化データに書いてある。 */}
+      <ul className="mt-16 grid grid-cols-1 border-t border-blue-500/25 sm:grid-cols-2 lg:grid-cols-4">
+        {SERVICES.map((area) => {
+          const link = projectAreaLink(area.label)
+          return (
+            <li key={area.label} className="border-b border-blue-500/25">
+              <a href={link.href} className="group block h-full py-7 pr-6">
+                <span className="block font-inter text-[14px] font-bold text-blue-700">{area.label}</span>
+                <span className="mt-2 block japanese-text text-[20px] md:text-[22px] leading-[1.5] text-blue-600 [word-break:auto-phrase]">{area.labelJa}</span>
+                <span className="mt-3 block text-[14px] font-medium text-blue-700 underline underline-offset-4 group-hover:text-blue-900">取り組み {link.count}件</span>
+              </a>
+            </li>
+          )
+        })}
+      </ul>
     </section>
   )
 }

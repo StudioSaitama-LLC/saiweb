@@ -9,7 +9,7 @@ export default function ContactCta({ note }: { note?: string }) {
           お問い合わせ
         </a>
         <a href="/ai/" className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">
-          AI活用の考え方と実例を見る
+          埼玉のAIの考え方と実例を見る
         </a>
       </div>
     </section>

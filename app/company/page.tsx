@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESC
 const FAQ = [
   {
     q: "スタジオサイタマはどんな会社ですか？",
-    a: "中小企業や小規模チームの事業づくりを、AI・ICT・クリエイティブで支える会社です。事業構想や戦略立案、AI活用設計・AIエージェント設計などのシステムと開発、ブランド戦略設計やクリエイティブ制作、コミュニティ運営まで、4 つの領域を跨いでサポートします。",
+    a: "中小企業や小規模チームの事業づくりを、AI・ICT・クリエイティブで支える会社です。事業構想や戦略立案、AI導入設計・AIエージェント設計などのシステムと開発、ブランド戦略設計やクリエイティブ制作、コミュニティ運営まで、4 つの領域を跨いでサポートします。",
   },
   {
     q: "社名の表記と読み方を教えてください。",
@@ -30,7 +30,7 @@ const FAQ = [
   },
   {
     q: "AIの活用について相談できますか？",
-    a: "はい。決まった業務をAIに任せる仕組みづくりから、空いた時間で人が何に向き合うかまで、一緒に考えます。AI活用設計やAIエージェント設計のご相談は、お問い合わせフォームまたはメールでご連絡ください。",
+    a: "はい。決まった業務をAIに任せる仕組みづくりから、空いた時間で人が何に向き合うかまで、一緒に考えます。AI導入設計やAIエージェント設計のご相談は、お問い合わせフォームまたはメールでご連絡ください。",
   },
   {
     q: "問い合わせの方法を教えてください。",
@@ -139,7 +139,7 @@ export default function CompanyPage() {
           <h2 className="text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text">会社情報</h2>
           <dl className="mt-6 nav-pill rounded-3xl px-6 md:px-10 py-4">
             {rows.map((row) => (
-              <div key={row.label} className="grid grid-cols-1 md:grid-cols-[12rem_1fr] gap-1 md:gap-8 py-5 border-b border-blue-100 last:border-b-0">
+              <div key={row.label} className="grid grid-cols-1 md:grid-cols-[12rem_1fr] md:items-baseline gap-1 md:gap-8 py-5 border-b border-blue-100 last:border-b-0">
                 <dt className="text-blue-700 font-bold japanese-text">{row.label}</dt>
                 <dd className="max-w-[44em] font-japanese font-normal text-[16px] leading-[1.75] text-slate-800">{row.value}</dd>
               </div>
@@ -151,7 +151,7 @@ export default function CompanyPage() {
           <h2 className="text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text">よくある質問</h2>
           <div className="mt-6 space-y-6">
             {FAQ.map((item) => (
-              <div key={item.q} className="nav-pill rounded-3xl p-6 md:p-8 lg:grid lg:grid-cols-[22rem_1fr] lg:gap-12">
+              <div key={item.q} className="nav-pill rounded-3xl p-6 md:p-8 lg:grid lg:grid-cols-[22rem_1fr] lg:items-baseline lg:gap-12">
                 <h3 className="text-lg leading-[1.6] text-blue-700 font-bold japanese-text">{item.q}</h3>
                 <p className="mt-3 max-w-[40em] lg:mt-0 font-japanese font-normal text-[16px] leading-[1.8] text-slate-800">{item.a}</p>
               </div>

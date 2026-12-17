@@ -243,7 +243,7 @@ export function VoiceTrace() {
             <span aria-hidden="true" className={`flex h-12 w-12 items-center justify-center rounded-full border-[1.5px] border-blue-600 text-[18px] font-bold md:h-14 md:w-14 md:text-[20px] ${i === TRACE.length - 1 ? "bg-blue-600 text-white" : "bg-white text-blue-600"}`}>
               {i + 1}
             </span>
-            <div className="pt-1.5 md:pt-2">
+            <div className="pt-1.5 md:pt-[11px]">
               <h3 className="japanese-text text-[19px] md:text-[21px] leading-[1.5] text-blue-600">{step.head}</h3>
               <p className="mt-1 font-japanese text-[15px] leading-[1.75] text-slate-800">{step.text}</p>
             </div>

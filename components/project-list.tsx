@@ -1,6 +1,8 @@
 "use client"
 
 import { useEffect, useState, type ReactNode } from "react"
+import ProjectVisual from "@/components/project-visual"
+import type { ProjectVisual as Visual } from "@/lib/visuals"
 
 // 一覧の 1 行ぶん。ページ（サーバー側）で lib/projects.ts から作って渡す。
 export type ProjectListItem = {
@@ -10,6 +12,7 @@ export type ProjectListItem = {
   period: string
   summary: string
   family?: string
+  visual?: Visual
   areas: { label: string; tags: string[] }[]
   href?: string // 個別のページ
   url?: string // 外のサイト
@@ -25,14 +28,13 @@ const VIEWS = [
 ] as const
 type View = (typeof VIEWS)[number]["key"]
 
-// 絞り込み。area は 4 つの領域、tag は事業内容の 1 語（トップの SPECIALITY のリンクから来る）。
+// 絞り込み。area は 4 つの領域、tag は事業内容の 1 語（トップの SPECIALITY のリンクは area で来る。tag は、人に送るリンクなどで使える）。
 type Filter = { kind: "area" | "tag"; value: string } | null
 
-// すべての取り組みの一覧。中身は最初から 1 つの HTML に全部入っていて、カード・表・年ごとは見せ方（CSS）だけを切り替える。
+// 取り組みの一覧（1 つの並び）。中身は最初から 1 つの HTML に全部入っていて、カード・表・年ごとは見せ方（CSS）だけを切り替える。
 // 見せ方ごとに URL や HTML を分けない（同じ中身のページが増えるのを避ける）。絞り込みも、同じページの中で行を隠すだけ。
 // 絞り込みは # の後ろに残す（例 /projects/#tag=DX）。個別のページから戻ったときや、人に送ったときに、同じ絞り込みで開く。
-// featured（主な取り組み）は、絞り込んでいる間は隠す。押した結果が、ボタンのすぐ下に出るようにするため。
-export default function ProjectList({ items, areas, featured, children }: { items: ProjectListItem[]; areas: ProjectListArea[]; featured: ReactNode; children?: ReactNode }) {
+export default function ProjectList({ items, areas, children }: { items: ProjectListItem[]; areas: ProjectListArea[]; children?: ReactNode }) {
   const [view, setView] = useState<View>("cards")
   const [filter, setFilter] = useState<Filter>(null)
 
@@ -67,7 +69,7 @@ export default function ProjectList({ items, areas, featured, children }: { item
     filter === null || (filter.kind === "area" ? inArea(item, filter.value) : item.areas.some((a) => a.tags.includes(filter.value)))
   const visibleCount = items.filter(matches).length
   const area = filter?.kind === "area" ? filter.value : null
-  const heading = filter === null ? "すべての取り組み" : `「${areas.find((a) => a.label === area)?.labelJa ?? filter.value}」の取り組み`
+  const heading = filter === null ? "主な取り組み" : `「${areas.find((a) => a.label === area)?.labelJa ?? filter.value}」の取り組み`
 
   // 年ごとの見せ方で、その年の最初の行にだけ年を大きく出す（絞り込みで隠れた行は数えない）。
   let lastYear: number | null = null
@@ -105,9 +107,7 @@ export default function ProjectList({ items, areas, featured, children }: { item
         <p role="status" className="sr-only">{filter === null ? "" : `${heading}、${visibleCount}件を表示しています`}</p>
       </section>
 
-      <div hidden={filter !== null}>{featured}</div>
-
-      <section aria-labelledby="all-heading" className={`max-w-7xl mx-auto px-6 ${filter === null ? "mt-28" : "mt-14"}`}>
+      <section aria-labelledby="all-heading" className="max-w-7xl mx-auto px-6 mt-14">
         <h2 id="all-heading" className="scroll-mt-28 japanese-text text-[26px] md:text-[34px] leading-[1.4] text-blue-600">
           {heading}<span className="whitespace-nowrap">（{visibleCount}件）</span>
         </h2>
@@ -115,7 +115,7 @@ export default function ProjectList({ items, areas, featured, children }: { item
           新しい順に並べています。表示は、カード・表・年ごとから選べます。
           {filter !== null ? (
             <button type="button" onClick={() => select(null)} className="ml-2 min-h-[24px] font-bold text-blue-700 underline underline-offset-4 hover:text-blue-800">
-              すべての取り組みに戻す
+              絞り込みをやめる
             </button>
           ) : null}
         </p>
@@ -137,6 +137,7 @@ export default function ProjectList({ items, areas, featured, children }: { item
         </div>
 
         <div className="pj-head japanese-text" data-view={view} aria-hidden="true">
+          <span>写真</span>
           <span>年</span>
           <span>取り組み</span>
           <span>内容</span>
@@ -144,10 +145,11 @@ export default function ProjectList({ items, areas, featured, children }: { item
         </div>
 
         <ol className="pj-list mt-8" data-view={view}>
-          {rows.map(({ item, visible, yearFirst }) => (
+          {rows.map(({ item, visible, yearFirst }, index) => (
             <li key={item.slug} id={item.slug} hidden={!visible} data-year-first={yearFirst} className="scroll-mt-28">
               <div className="pj-year" aria-hidden="true">{item.start}</div>
               <article className="pj-card">
+                <div className="pj-visual">{item.visual ? <ProjectVisual visual={item.visual} eager={index < 3} /> : null}</div>
                 <p className="pj-period">{item.period}</p>
                 <div className="pj-title">
                   <h3>{item.href ? <a href={item.href}>{item.name}</a> : item.name}</h3>

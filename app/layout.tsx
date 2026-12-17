@@ -64,7 +64,7 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body
-        className={`${inter.variable} ${zenKakuGothicNew.variable} font-sans`}
+        className={`${inter.variable} ${zenKakuGothicNew.variable} font-sans pb-16 md:pb-11`}
       >
         {children}
         {/* Google アナリティクス。ページが動き出したらすぐ設定を積み、タグ本体は async で 1 回だけ足す。

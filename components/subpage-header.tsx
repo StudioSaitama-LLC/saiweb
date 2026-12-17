@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import Breadcrumb from "@/components/breadcrumb"
 
 // 下のページの頭。現在地（パンくず）・大きな英字・ページの見出し（h1）を並べる。
-// tabs: 同じまとまりのページを行き来する並び（AI活用のページだけ）。
+// tabs: 同じまとまりのページを行き来する並び（埼玉のAIのページだけ）。
 export default function SubpageHeader({ eyebrow, title, current, parents, tabs }: { eyebrow: string; title: string; current: string; parents?: readonly { path: string; name: string }[]; tabs?: ReactNode }) {
   return (
     <header className="max-w-7xl mx-auto px-6 pt-36 md:pt-44">
