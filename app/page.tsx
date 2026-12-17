@@ -4,7 +4,7 @@ import MessageSection from "@/components/message-section"
 import PhilosophySection from "@/components/philosophy-section"
 import ProjectsSection from "@/components/projects-section"
 import NewsSection from "@/components/news-section"
-import AIXSection from "@/components/aix-section"
+import AiSection from "@/components/ai-section"
 import MembersSection from "@/components/members-section"
 import ContactSection from "@/components/contact-section"
 import Footer from "@/components/footer"
@@ -28,7 +28,7 @@ export default function Home() {
         <PhilosophySection />
         <SpecialitySection />
         <NewsSection />
-        <AIXSection />
+        <AiSection />
         <MembersSection />
         <ContactSection />
         <Footer onHome />

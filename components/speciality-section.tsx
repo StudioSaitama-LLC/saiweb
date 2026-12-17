@@ -31,15 +31,15 @@ export function SpecialitySection() {
             その特性こそが時代を動かす力になると信じている。
           </p>
         </div>
-        {/* POWER: AI COLLABORATION */}
+        {/* POWER: BEYOND “WORK” */}
         <div className="rounded-2xl p-10 bg-[#2563eb] text-white flex flex-col h-full shadow-xl relative">
           <span className="absolute -top-5 left-6 bg-white text-[#2563eb] font-extrabold text-lg px-6 py-2 rounded-full shadow-md border-2 border-[#2563eb] select-none" style={{letterSpacing: '0.08em'}}>POWER</span>
-          <h3 className="font-extrabold text-3xl mb-4 tracking-tight text-white mt-4">AI COLLABORATION</h3>
-          <div className="text-lg font-semibold mb-2 mt-2 text-white">AIとの協働が、組織の手を広げる</div>
+          <h3 className="font-extrabold text-3xl mb-4 tracking-tight text-white mt-4">BEYOND “WORK”</h3>
+          <div className="text-lg font-semibold mb-2 mt-2 text-white">決まった業務は、AIに任せてなくす</div>
           <div className="border-t-2 border-white/40 my-3 w-12" />
           <p className="whitespace-pre-line text-base leading-relaxed text-white">
-            AIを中心に、構造の再設計を推し進める。
-            やり方や仕組みを根本から組み替え、柔軟で多様な課題解決に挑む。
+            そもそも要らなくなる形から、業務を組み直す。
+            空いた時間で、その会社にしかないものに向き合う。
           </p>
         </div>
       </div>

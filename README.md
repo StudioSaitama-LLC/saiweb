@@ -12,7 +12,9 @@
 | 取り組み・実績の一覧 | <https://studiosaitama.com/projects/> |
 | 主な取り組みの個別のページ | `https://studiosaitama.com/projects/<名前>/` |
 | 会社概要・よくある質問 | <https://studiosaitama.com/company/> |
-| AI協業（AIX） | <https://studiosaitama.com/aix/> |
+| AI活用 | <https://studiosaitama.com/ai/>（`/aix/` から転送します） |
+| 声の記録（話したことをAIの手がかりにするまで） | <https://studiosaitama.com/ai/voice/> |
+| サイ坊（自社のAIエージェント）の紹介 | <https://studiosaitama.com/ai/saibo/> |
 
 会社の基本の情報（商号・所在地・設立・代表社員・事業内容）は会社概要のページに、お問い合わせの窓口はトップの CONTACT にあります。
 
@@ -23,7 +25,7 @@
 
 | 場所 | 中身 |
 |---|---|
-| `app/` | ページ（トップ・`projects/`・`projects/[slug]/`・`company/`・`aix/`・404）、共通のレイアウト、アイコン |
+| `app/` | ページ（トップ・`projects/`・`projects/[slug]/`・`company/`・`ai/`・`ai/voice/`・`ai/saibo/`・404）、共通のレイアウト、アイコン |
 | `components/` | 各節の部品（ナビ・フッター・3D の表示など） |
 | `lib/site.ts` | サイトに載せる会社の事実の正本。題名・説明・構造化データ・会社概要はここから読みます |
 | `lib/projects.ts` | 取り組みのデータの正本。トップの PROJECTS、一覧、個別のページ、構造化データはここから読みます |
@@ -69,5 +71,5 @@ pnpm exec tsc --noEmit
 - `slug` は URL になります。一度公開したら変えません
 - 個別のページを足したら、`public/sitemap.xml` にその URL を足します（手書きです）。写真は `public/images/projects/` に webp で置きます
 - トップの SPECIALITY の語は、その語をタグに持つ取り組みがあると、絞り込んだ一覧（`/projects/#tag=…`）へのリンクになります。無い語は、押せない札になります
-- AI協業のページ（`/aix/`）の「AIを使った取り組み」は、`lib/projects.ts` の `AI_CASE_LIST` で選びます。先頭の 1 件が大きく出ます
+- AI活用のページ（`/ai/`）の「AIを使った取り組み」は、`lib/projects.ts` の `AI_CASE_LIST` で選びます。先頭の 1 件が大きく出ます
 - 一覧の 3 つの見せ方は、同じ HTML を CSS で並べ替えています。中身は最初から HTML にあるので、見せ方を足すときも中身をスクリプトで後から差し込む形にしません

@@ -100,7 +100,7 @@ export function organizationNode() {
       url: `${SITE_URL}/#contact`,
       availableLanguage: ["ja"],
     },
-    knowsAbout: [...SERVICES.flatMap((s) => s.items), "AIによる業務刷新（AIX）"],
+    knowsAbout: [...SERVICES.flatMap((s) => s.items), "スモールチームのAI活用"],
     sameAs: OFFICIAL_PROFILES.map((p) => p.url),
   }
 }

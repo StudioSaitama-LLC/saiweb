@@ -1,4 +1,4 @@
-import { Archive, BookOpen, Bot, Briefcase, Camera, ClipboardCheck, Clock, CodeXml, Database, FileText, FolderGit2, Globe, LibraryBig, Mail, MessageCircle, Mic, Newspaper, Package, Presentation, Quote, Send, ShieldCheck, Sparkles, TvMinimalPlay, User, UserCheck, Users, Wrench } from "lucide-react"
+import { Archive, BookOpen, Bot, Briefcase, Camera, ClipboardCheck, Clock, CodeXml, Database, FileText, FolderGit2, Globe, Hand, History, LibraryBig, Mail, MessageCircle, Mic, Newspaper, Package, Presentation, Quote, Send, ShieldCheck, Sparkles, TvMinimalPlay, User, UserCheck, Users, Wrench } from "lucide-react"
 import Diagram, { ArrowHead, type DiagramSpec } from "@/components/diagram"
 
 const TOEI: DiagramSpec = {
@@ -232,37 +232,162 @@ const REALITY: DiagramSpec = {
   },
 }
 
-const AIX_BASIC: DiagramSpec = {
-  id: "aix-basic",
-  title: "AIを仕事に組み込む形の一例",
+// AI活用: 業務はAIへ、人はその先へ。
+const AI_BEYOND: DiagramSpec = {
+  id: "ai-beyond",
+  title: "業務はAIへ、人はその先へ",
   wide: {
-    w: 900, h: 190,
+    w: 900, h: 206,
     nodes: [
-      { id: "ask", x: 1, y: 20, w: 192, h: 92, icon: User, label: "人が頼む・話す", sub: ["現場の言葉や記録が", "始まりになる"], tone: "person" },
-      { id: "ai", x: 236, y: 20, w: 192, h: 92, icon: Sparkles, label: "AIがつくる", sub: ["文字に起こす、まとめる", "原稿や案をつくる"], tone: "ai" },
-      { id: "check", x: 471, y: 20, w: 192, h: 92, icon: UserCheck, label: "確かめる", sub: ["内容に応じて、人の目や", "自動の検査で確かめる"], tone: "person" },
-      { id: "use", x: 707, y: 20, w: 192, h: 92, icon: Briefcase, label: "仕事で使う", sub: ["公開する、提案する", "記録として残す"], tone: "goal" },
+      { id: "ai", x: 1, y: 8, w: 264, h: 112, icon: Sparkles, label: "AIに任せる", sub: ["集める、まとめる、つくる、", "知らせるといった、決まった処理"], tone: "ai" },
+      { id: "time", x: 318, y: 8, w: 264, h: 112, icon: Clock, label: "空いた時間を使う", sub: ["言葉になっていないものが出てくる", "会話や場をつくる"], tone: "system" },
+      { id: "human", x: 635, y: 8, w: 264, h: 112, icon: Users, label: "人が向き合う", sub: ["会社だけが持つ感覚、", "現場の人しか知らない事情、", "判断の機微、無駄に見える話"], tone: "goal" },
     ],
     edges: [
-      { points: [[193, 66], [234, 66]] },
-      { points: [[428, 66], [469, 66]] },
-      { points: [[663, 66], [705, 66]] },
-      { points: [[803, 112], [803, 152], [97, 152], [97, 114]], dashed: true, text: { x: 450, y: 178, value: ["残した記録が、次の仕事の手がかりになる"] } },
+      { points: [[265, 64], [316, 64]] },
+      { points: [[582, 64], [633, 64]] },
+      { points: [[767, 120], [767, 162], [133, 162], [133, 122]], dashed: true, text: { x: 450, y: 190, value: ["言葉になったものが、AIの新しい手がかりになる"] } },
     ],
   },
   narrow: {
-    w: 342, h: 470,
+    w: 342, h: 424,
     nodes: [
-      { id: "ask", x: 1, y: 1, w: 290, h: 72, icon: User, label: "人が頼む・話す", sub: ["現場の言葉や記録が始まりになる"], tone: "person" },
-      { id: "ai", x: 1, y: 105, w: 290, h: 90, icon: Sparkles, label: "AIがつくる", sub: ["文字に起こす、まとめる、", "原稿や案をつくる"], tone: "ai" },
-      { id: "check", x: 1, y: 227, w: 290, h: 72, icon: UserCheck, label: "確かめる", sub: ["人の目や、自動の検査で確かめる"], tone: "person" },
-      { id: "use", x: 1, y: 331, w: 290, h: 72, icon: Briefcase, label: "仕事で使う", sub: ["公開する、提案する、記録として残す"], tone: "goal" },
+      { id: "ai", x: 1, y: 1, w: 290, h: 90, icon: Sparkles, label: "AIに任せる", sub: ["集める、まとめる、つくる、", "知らせるといった、決まった処理"], tone: "ai" },
+      { id: "time", x: 1, y: 125, w: 290, h: 90, icon: Clock, label: "空いた時間を使う", sub: ["言葉になっていないものが出てくる", "会話や場をつくる"], tone: "system" },
+      { id: "human", x: 1, y: 249, w: 290, h: 108, icon: Users, label: "人が向き合う", sub: ["会社だけが持つ感覚、", "現場の人しか知らない事情、", "判断の機微、無駄に見える話"], tone: "goal" },
+    ],
+    edges: [
+      { points: [[146, 91], [146, 123]] },
+      { points: [[146, 215], [146, 247]] },
+      { points: [[291, 303], [322, 303], [322, 46], [293, 46]], dashed: true, text: { x: 1, y: 388, value: ["点線: 言葉になったものが、AIの新しい", "手がかりになる"], anchor: "start" } },
+    ],
+  },
+}
+
+// サイ坊: 頼まれてから、届けるまで。
+const SAIBO_JOB: DiagramSpec = {
+  id: "saibo-job",
+  title: "頼まれてから、届けるまで",
+  wide: {
+    w: 900, h: 178,
+    nodes: [
+      { id: "ask", x: 1, y: 8, w: 154, h: 92, icon: MessageCircle, label: "人が頼む", sub: ["SlackやLINEの", "グループで"], tone: "person" },
+      { id: "take", x: 187, y: 8, w: 154, h: 92, icon: Hand, label: "受け取る", sub: ["受け取った印を", "すぐに付ける"], tone: "ai" },
+      { id: "work", x: 373, y: 8, w: 154, h: 92, icon: Bot, label: "仕事をする", sub: ["判断が要る所は、", "人に聞く"], tone: "ai" },
+      { id: "check", x: 559, y: 8, w: 154, h: 92, icon: ClipboardCheck, label: "確かめる", sub: ["長い仕事は、別の", "AIが中身を見る"], tone: "ai" },
+      { id: "send", x: 745, y: 8, w: 154, h: 92, icon: Send, label: "届ける", sub: ["頼まれた会話に", "戻って返す"], tone: "goal" },
+    ],
+    edges: [
+      { points: [[155, 54], [185, 54]] },
+      { points: [[341, 54], [371, 54]] },
+      { points: [[527, 54], [557, 54]] },
+      { points: [[713, 54], [743, 54]] },
+      { points: [[636, 100], [636, 138], [450, 138], [450, 102]], dashed: true, text: { x: 543, y: 164, value: ["足りなければ、やり直す"] } },
+    ],
+  },
+  narrow: {
+    w: 342, h: 512,
+    nodes: [
+      { id: "ask", x: 1, y: 1, w: 290, h: 72, icon: MessageCircle, label: "人が頼む", sub: ["SlackやLINEのグループで"], tone: "person" },
+      { id: "take", x: 1, y: 105, w: 290, h: 72, icon: Hand, label: "受け取る", sub: ["受け取った印を、すぐに付ける"], tone: "ai" },
+      { id: "work", x: 1, y: 209, w: 290, h: 72, icon: Bot, label: "仕事をする", sub: ["判断が要る所は、人に聞く"], tone: "ai" },
+      { id: "check", x: 1, y: 313, w: 290, h: 72, icon: ClipboardCheck, label: "確かめる", sub: ["長い仕事は、別のAIが中身を見る"], tone: "ai" },
+      { id: "send", x: 1, y: 417, w: 290, h: 72, icon: Send, label: "届ける", sub: ["頼まれた会話に戻って返す"], tone: "goal" },
     ],
     edges: [
       { points: [[146, 73], [146, 103]] },
-      { points: [[146, 195], [146, 225]] },
-      { points: [[146, 299], [146, 329]] },
-      { points: [[291, 367], [322, 367], [322, 37], [293, 37]], dashed: true, text: { x: 1, y: 434, value: ["点線: 残した記録が、次の仕事の", "手がかりになる"], anchor: "start" } },
+      { points: [[146, 177], [146, 207]] },
+      { points: [[146, 281], [146, 311]] },
+      { points: [[146, 385], [146, 415]] },
+      { points: [[291, 349], [322, 349], [322, 245], [293, 245]], dashed: true, text: { x: 1, y: 506, value: ["点線: 足りなければ、やり直す"], anchor: "start" } },
+    ],
+  },
+}
+
+// サイ坊: 話したことが巡る、サイ🦏クル。
+const SAIBO_CYCLE: DiagramSpec = {
+  id: "saibo-cycle",
+  title: "話したことが巡る道すじ",
+  wide: {
+    w: 900, h: 326,
+    image: { href: "/images/saibo/saibo-run.webp", x: 390, y: 98, w: 120, h: 130 },
+    nodes: [
+      { id: "talk", x: 336, y: 1, w: 228, h: 74, icon: Users, label: "人が話す・頼む", sub: ["関心、得意なこと、困りごと"], tone: "person" },
+      { id: "take", x: 651, y: 126, w: 228, h: 74, icon: Bot, label: "サイ坊が受け取る", sub: ["会話に入って、発言を読む"], tone: "ai" },
+      { id: "keep", x: 336, y: 251, w: 228, h: 74, icon: LibraryBig, label: "会社の記憶になる", sub: ["会社ごとに分けて、書きためる"], tone: "system" },
+      { id: "back", x: 21, y: 126, w: 228, h: 74, icon: Send, label: "場に返す", sub: ["答えや仕事、提案にして"], tone: "goal" },
+    ],
+    edges: [
+      { points: [[564, 38], [765, 38], [765, 124]], radius: 60 },
+      { points: [[765, 200], [765, 288], [566, 288]], radius: 60 },
+      { points: [[336, 288], [135, 288], [135, 202]], radius: 60 },
+      { points: [[135, 126], [135, 38], [334, 38]], radius: 60 },
+    ],
+  },
+  narrow: {
+    w: 342, h: 436,
+    image: { href: "/images/saibo/saibo-run.webp", x: 125, y: 226, w: 92, h: 100 },
+    nodes: [
+      { id: "talk", x: 61, y: 1, w: 220, h: 74, icon: Users, label: "人が話す・頼む", sub: ["関心、得意なこと、困りごと"], tone: "person" },
+      { id: "take", x: 181, y: 122, w: 160, h: 92, icon: Bot, label: "受け取る", sub: ["サイ坊が会話に", "入って、発言を読む"], tone: "ai" },
+      { id: "keep", x: 61, y: 344, w: 220, h: 74, icon: LibraryBig, label: "会社の記憶になる", sub: ["会社ごとに分けて、書きためる"], tone: "system" },
+      { id: "back", x: 1, y: 122, w: 160, h: 92, icon: Send, label: "場に返す", sub: ["答えや仕事、", "提案にして"], tone: "goal" },
+    ],
+    edges: [
+      { points: [[281, 38], [312, 38], [312, 120]], radius: 28 },
+      { points: [[312, 214], [312, 381], [283, 381]], radius: 28 },
+      { points: [[61, 381], [30, 381], [30, 216]], radius: 28 },
+      { points: [[30, 122], [30, 38], [59, 38]], radius: 28 },
+    ],
+  },
+}
+
+// 声の記録: どの AI からも、同じ記録を読みに行く。
+const VOICE_HUB: DiagramSpec = {
+  id: "voice-hub",
+  title: "集める場所はひとつ、使うAIは自由に",
+  wide: {
+    w: 900, h: 296,
+    zones: [
+      { x: 1, y: 1, w: 236, h: 294, label: "集めるもの" },
+      { x: 663, y: 1, w: 236, h: 294, label: "ふだん使うAI" },
+    ],
+    nodes: [
+      { id: "life", x: 17, y: 42, w: 204, h: 50, icon: Mic, label: "日々の会話の録音", tone: "person" },
+      { id: "meet", x: 17, y: 104, w: 204, h: 50, icon: Users, label: "会議の録音", tone: "person" },
+      { id: "chat", x: 17, y: 166, w: 204, h: 50, icon: MessageCircle, label: "チャット", tone: "person" },
+      { id: "work", x: 17, y: 228, w: 204, h: 50, icon: History, label: "AIとの作業の履歴", tone: "person" },
+      { id: "hub", x: 344, y: 96, w: 212, h: 104, icon: LibraryBig, label: "ひとつの記録", sub: ["整えたまとめと、", "もとの文字や音声"], tone: "goal" },
+      { id: "gpt", x: 679, y: 42, w: 204, h: 50, icon: Sparkles, label: "ChatGPT", tone: "ai" },
+      { id: "claude", x: 679, y: 104, w: 204, h: 50, icon: Sparkles, label: "Claude", tone: "ai" },
+      { id: "grok", x: 679, y: 166, w: 204, h: 50, icon: Sparkles, label: "Grok", tone: "ai" },
+      { id: "muse", x: 679, y: 228, w: 204, h: 50, icon: Sparkles, label: "Muse", tone: "ai" },
+    ],
+    edges: [
+      { points: [[237, 148], [342, 148]], text: { x: 290, y: 136, value: ["集める"] } },
+      { points: [[663, 148], [558, 148]], text: { x: 610, y: 118, value: ["必要なときに", "読みに行く"] } },
+    ],
+  },
+  narrow: {
+    w: 342, h: 500,
+    zones: [
+      { x: 1, y: 1, w: 340, h: 152, label: "集めるもの" },
+      { x: 1, y: 347, w: 340, h: 152, label: "ふだん使うAI" },
+    ],
+    nodes: [
+      { id: "life", x: 13, y: 36, w: 152, h: 46, icon: Mic, label: "会話の録音", tone: "person" },
+      { id: "meet", x: 177, y: 36, w: 152, h: 46, icon: Users, label: "会議の録音", tone: "person" },
+      { id: "chat", x: 13, y: 94, w: 152, h: 46, icon: MessageCircle, label: "チャット", tone: "person" },
+      { id: "work", x: 177, y: 94, w: 152, h: 46, icon: History, label: "AIとの作業", tone: "person" },
+      { id: "hub", x: 36, y: 207, w: 270, h: 84, icon: LibraryBig, label: "ひとつの記録", sub: ["整えたまとめと、もとの文字や音声"], tone: "goal" },
+      { id: "gpt", x: 13, y: 382, w: 152, h: 46, icon: Sparkles, label: "ChatGPT", tone: "ai" },
+      { id: "claude", x: 177, y: 382, w: 152, h: 46, icon: Sparkles, label: "Claude", tone: "ai" },
+      { id: "grok", x: 13, y: 440, w: 152, h: 46, icon: Sparkles, label: "Grok", tone: "ai" },
+      { id: "muse", x: 177, y: 440, w: 152, h: 46, icon: Sparkles, label: "Muse", tone: "ai" },
+    ],
+    edges: [
+      { points: [[171, 153], [171, 205]], text: { x: 184, y: 183, value: ["集める"], anchor: "start" } },
+      { points: [[171, 347], [171, 293]], text: { x: 184, y: 325, value: ["必要なときに読みに行く"], anchor: "start" } },
     ],
   },
 }
@@ -361,7 +486,7 @@ function ManakaWords() {
   )
 }
 
-export type DiagramKey = "toei-publish" | "manaka-words" | "manaka-voice" | "manaka-update" | "infas-sales" | "aix-basic" | "benten-flow" | "reality-flow"
+export type DiagramKey = "toei-publish" | "manaka-words" | "manaka-voice" | "manaka-update" | "infas-sales" | "ai-beyond" | "saibo-job" | "saibo-cycle" | "voice-hub" | "benten-flow" | "reality-flow"
 
 export default function ProjectDiagram({ name }: { name: DiagramKey }) {
   switch (name) {
@@ -375,8 +500,14 @@ export default function ProjectDiagram({ name }: { name: DiagramKey }) {
       return <Diagram spec={BENTEN} alt="Bentenは、会議・音声デバイス・チャットの記録をデータにし、人の主観や暗黙知を拾って知識としてため、AIが現場の仕事に生かせるようにする。スタジオサイタマは業務委託を受けて、企画と設計、開発、使い始めの案内、改善を支援する。" />
     case "reality-flow":
       return <Diagram spec={REALITY} alt="それまでのサイトのレクチャーの記録87本は、見た目とURLを変えずに新しいサイトへ引き継いだ。新しい記事は、運営メンバーが原稿と画像を渡すとAIがページをつくり、人が確かめてから公開する。" />
-    case "aix-basic":
-      return <Diagram spec={AIX_BASIC} alt="人が頼む、または話す。AIがつくる。内容に応じて、人の目や自動の検査で確かめる。仕事で使う。残した記録が、次の仕事の手がかりになる。" />
+    case "ai-beyond":
+      return <Diagram spec={AI_BEYOND} alt="集める、まとめる、つくる、知らせるといった決まった処理をAIに任せる。空いた時間で、まだ言葉になっていないものが出てくる会話や場をつくる。人は、会社だけが持つ感覚、現場の人しか知らない事情、判断の機微、無駄に見える話に向き合う。言葉になったものが、AIの新しい手がかりになる。" />
+    case "saibo-job":
+      return <Diagram spec={SAIBO_JOB} alt="人がSlackやLINEのグループで頼む。サイ坊が、受け取った印をすぐに付ける。仕事をし、判断が要る所は人に聞く。長い仕事は別のAIが中身を確かめ、足りなければやり直す。頼まれた会話に戻って届ける。" />
+    case "saibo-cycle":
+      return <Diagram spec={SAIBO_CYCLE} alt="人が話す、または頼む。サイ坊が会話に入って受け取る。会社ごとに分けた記憶になる。答えや仕事、提案にして場に返す。それがまた、次の会話を生む。" />
+    case "voice-hub":
+      return <Diagram spec={VOICE_HUB} alt="日々の会話の録音、会議の録音、チャット、AIとの作業の履歴を、ひとつの記録に集める。記録には、整えたまとめと、もとの文字や音声が入っている。ChatGPT、Claude、Grok、Museが、必要なときに同じ記録を読みに行く。" />
     case "manaka-voice":
       return <ManakaVoice />
     case "manaka-words":

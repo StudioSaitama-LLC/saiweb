@@ -232,6 +232,11 @@ export default async function ProjectPage({ params }: Params) {
               {section.after?.map((text) => (
                 <p key={text} className="mt-8 max-w-[40em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">{text}</p>
               ))}
+              {section.more ? (
+                <p className="mt-6">
+                  <a href={section.more.href} className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">{section.more.label}</a>
+                </p>
+              ) : null}
               {section.points?.length ? (
                 <dl className="mt-8 max-w-4xl border-t border-blue-500/25">
                   {section.points.map((point) => (

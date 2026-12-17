@@ -48,6 +48,13 @@ export const SERVICES = [
   { label: "Community & Growth", labelJa: "コミュニティと成長", items: ["コミュニティ運営", "イベント設計", "ナレッジ設計"] },
 ] as const
 
+// 「AI活用」の中のページ。メニュー・フッター・ページの頭の並びが、この一覧を使う（tab は並びに出す短い名前、note は幅のある画面で添える説明）。
+export const AI_PAGES = [
+  { path: "/ai/", name: "AI活用", tab: "考え方と実例", note: "" },
+  { path: "/ai/voice/", name: "声の記録", tab: "声の記録", note: "" },
+  { path: "/ai/saibo/", name: "サイ坊", tab: "サイ坊", note: "（AIエージェント）" },
+] as const
+
 // 会社が自分で持つ公開の窓口だけを入れる（WAZAO-IPPON の Instagram は会社の窓口ではないので入れない）。
 export const OFFICIAL_PROFILES = [
   { label: "PR TIMES（プレスリリース）", url: "https://prtimes.jp/main/html/searchrlp/company_id/56466" },

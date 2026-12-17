@@ -27,6 +27,7 @@ export type ProjectSection = {
   flow?: { caption: string; steps: { head: string; text: string }[] } // 仕事の流れ（番号つきの札で、paragraphs の下に並べる）
   after?: string[] // flow の下に続ける文
   diagrams?: DiagramKey[] // 仕組みの図（components/project-diagrams.tsx。paragraphs の下に並べる）
+  more?: { label: string; href: string } // 節の終わりに置く、サイトの中の別のページへのリンク
   points?: { head: string; text: string }[] // したことの一覧（短い見出しと、1〜2 文）
   note?: string
   // 相手のプロジェクト全体の公表値。自社の実績と読まれないよう、label と note を必ず添える。
@@ -1216,7 +1217,8 @@ export const PROJECTS: Project[] = [
           "paragraphs": [
             "東栄運輸とのLINEのグループには、スタジオサイタマのAIエージェント「サイ坊」が入っています。サイトの更新を頼むと、サイ坊が直して確認用のページを送ります。それを見て「公開して」と返すと、公開まで進みます。",
             "「公開できない」「この設定はどれが正しいのか」といった困りごとも、同じグループで受けています。サイ坊が答え、仕組みの直しが要るときは、スタジオサイタマの担当が原因を調べて直します。11月末に公開が止まったときも、その日の午前中に復旧しました。"
-          ]
+          ],
+          "more": { "label": "サイ坊について", "href": "/ai/saibo/" }
         },
         {
           "no": "05",
@@ -1763,7 +1765,7 @@ export const PROJECTS_COPY = {
   "listExamples": "大宮駅東口の再開発「大宮門街」の開業準備、さいたま市岩槻区の運送会社「東栄運輸」のDXとAIによるサイト更新、竹の釣り竿「和竿」の自社ブランド「WAZAO-IPPON」"
 }
 
-// AI協業のページ（/aix/）に載せる、AIを使った取り組み。先頭の 1 件を大きく出す。
+// AI活用のページ（/ai/）に載せる、AIを使った取り組み。先頭の 1 件を大きく出す。
 // 文は、それぞれの個別のページに書いてあることの言い換えに留める。載せていない取り組み（slug が無いもの）は出ない。
 const AI_CASE_LIST: { slug: string; steps: { icon: StepIcon; label: string }[]; head: string; text: string }[] = [
   {
@@ -1775,8 +1777,8 @@ const AI_CASE_LIST: { slug: string; steps: { icon: StepIcon; label: string }[]; 
   {
     slug: "toei-unyu",
     steps: [{ icon: "user", label: "副社長が頼む" }, { icon: "sparkles", label: "AIが直す" }, { icon: "shield", label: "自動で検査" }, { icon: "globe", label: "公開" }],
-    head: "経営者が、自分のAIでサイトを直して公開する",
-    text: "岩槻の運送会社「東栄運輸」では、副社長がMuseやChatGPTに頼んでサイトを直し、その直しがGitHubの自動検査を通って公開されます。困ったときはLINEで、スタジオサイタマのAIエージェント「サイ坊」に聞けます。",
+    head: "経営者が、AIに頼んでサイトを直し、そのまま公開する",
+    text: "岩槻の運送会社「東栄運輸」では、副社長がMuseやChatGPTなどのAIに頼んでサイトを直し、その直しが自動の検査を通って公開されます。LINEでは、スタジオサイタマのAIエージェント「サイ坊」に、更新を頼んだり、困りごとを相談したりできます。",
   },
   {
     slug: "manaka-ma",

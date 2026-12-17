@@ -1,27 +1,29 @@
 import type { Metadata } from "next"
+import AiTabs from "@/components/ai-tabs"
 import Navbar from "@/components/navbar"
 import ProjectDiagram from "@/components/project-diagrams"
 import StepStrip from "@/components/step-strip"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
+import StorySection, { BODY_TEXT } from "@/components/story-section"
 import SubpageHeader from "@/components/subpage-header"
 import { COMPANY, SITE_URL } from "@/lib/site"
 import { AI_CASES, projectHref } from "@/lib/projects"
 import { ORG_ID, breadcrumbNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
 
-const PATH = "/aix/"
-const NAME = "AI協業（AIX）"
-const TITLE = `${NAME}｜埼玉を拠点にスモールチームのAI活用を支援｜${COMPANY.name}`
-const DESCRIPTION = `中小企業や小規模チームのためのAI協業（AIX）。埼玉県さいたま市の${COMPANY.office.label}を拠点に活動するスタジオサイタマが、AI活用設計・AIエージェント設計・システム導入から、事業構想とPoCまでサポートします。`
+const PATH = "/ai/"
+const NAME = "AI活用"
+const TITLE = `${NAME}｜埼玉を拠点に、スモールチームの業務をAIに任せる｜${COMPANY.name}`
+const DESCRIPTION = `決まった業務はAIに任せてなくし、空いた時間で、その会社にしかないものに向き合う。埼玉県さいたま市の${COMPANY.office.label}を拠点に活動するスタジオサイタマが、中小企業や小規模チームのAI活用設計・AIエージェント設計・システム導入を支援します。`
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
 
 // できることは、トップの SPECIALITY に載せている項目だけ。説明はその言い換えに留める。
 const ABILITIES = [
-  { name: "AI活用設計", text: "業務のどこにAIを使うかを見立て、使い方を設計します。" },
-  { name: "AIエージェント設計", text: "仕事の一部をAIエージェントに任せるための役割と仕組みを設計します。" },
+  { name: "AI活用設計", text: "AIに任せてなくせる業務を見立て、使い方を設計します。" },
+  { name: "AIエージェント設計", text: "頼まれた仕事を、自分で手順を踏んで進めるAIの役割と仕組みを設計します。" },
   { name: "システム導入", text: "必要なツールやシステムを選び、現場で使える形に整えます。" },
-  { name: "DX", text: "デジタルとAIを前提に、業務の流れを組み替えます。" },
+  { name: "DX", text: "デジタルとAIを前提に、要らない業務をなくし、流れを組み替えます。" },
   { name: "事業構想・PoC", text: "AIを使った事業やサービスの構想を描き、小さく試して確かめます。" },
 ] as const
 
@@ -29,17 +31,17 @@ const serviceNode = {
   "@type": "Service",
   "@id": `${SITE_URL}${PATH}#service`,
   name: NAME,
-  serviceType: "AIによる業務刷新",
+  serviceType: "AI活用の支援",
   description: DESCRIPTION,
   url: `${SITE_URL}${PATH}`,
   // 対応地域（areaServed）は公表していないので書かない。埼玉との結び付きは、provider の拠点（さいたま事務所）と本文で示す。
   provider: { "@id": ORG_ID },
 }
 
-const bodyClass = "mt-6 max-w-[40em] space-y-[1.6em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800"
+const bodyClass = `mt-6 space-y-[1.6em] ${BODY_TEXT}`
 const h2Class = "text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text"
 
-export default function AixPage() {
+export default function AiPage() {
   return (
     <>
       <JsonLd
@@ -51,31 +53,70 @@ export default function AixPage() {
           serviceNode,
         ]}
       />
-      <Navbar current="aix" />
-      <main className="hero-gradient min-h-screen overflow-x-hidden">
-        <SubpageHeader eyebrow="AIX" title={`${NAME}｜埼玉から、スモールチームのAI活用を`} current={NAME} />
+      <Navbar current="ai" aiPage={PATH} />
+      <main className="hero-gradient min-h-screen overflow-x-clip">
+        <SubpageHeader eyebrow="AI" title={`${NAME}｜埼玉から、スモールチームと一緒に`} current={NAME} tabs={<AiTabs current={PATH} />} />
 
-        <section className="max-w-7xl mx-auto px-6 mt-12">
-          <div className="max-w-5xl text-blue-500 text-[20px] sm:text-[24px] md:text-[32px] leading-[1.8] font-bold japanese-text" style={{ fontWeight: 900 }}>
-            <p>AIの波が、やってきました。</p>
-            <p>スモールチームの皆さん、またとないチャンスです。</p>
-            <p>スタジオサイタマではこれまでの知見をベースに、</p>
-            <p>AIによる業務刷新（AIX）に全てを捧げることに決めました。</p>
+        <section aria-label="大切にしている考え" className="max-w-7xl mx-auto px-6 mt-12">
+          <div className="max-w-5xl space-y-[0.6em] text-blue-500 text-[20px] sm:text-[24px] md:text-[32px] leading-[1.6] japanese-text [word-break:auto-phrase]" style={{ fontWeight: 900 }}>
+            <p>AIを使って、新しいリテラシーで人が生きていく時代になる。</p>
+            <p>だから、これまでの「仕事」は、とにかく潰しましょう。</p>
           </div>
         </section>
 
-        <section className="max-w-7xl mx-auto px-6 mt-20">
-          <h2 className={h2Class}>AI協業（AIX）とは</h2>
-          <div className={bodyClass}>
-            <p>
-              AIX は、AIによる業務刷新のことです。AIを中心に仕事の構造を設計し直し、やり方や仕組みを根本から組み替えて、柔軟で多様な課題解決に挑みます。
-            </p>
-            <p>
-              このAIX を、スモールチームと一緒に進めるのがスタジオサイタマの「AI協業」です。AIとの協働が、組織の手を広げると考えています。
-            </p>
-          </div>
-          <ProjectDiagram name="aix-basic" />
-        </section>
+        <StorySection id="work" no="01" head="潰すのは、カッコつきの「仕事」">
+          <p className={BODY_TEXT}>
+            読み書きと同じように、AIを使うことが当たり前になっていきます。そのときに、いまのやり方のまま業務を残しておく理由は、あまりないと考えています。
+          </p>
+          <p className={BODY_TEXT}>
+            潰したいのは、人の働く場所ではありません。情報を集める、まとめる、書類をつくる、知らせる。決まったものを決まった形に処理する、カッコつきの「仕事」のほうです。組織である以上、その処理は誰かがしなければなりません。けれど、もうAIに任せればいい。
+          </p>
+          <p className={BODY_TEXT}>
+            だから、業務を少し楽にする画面やアプリを足すことよりも、その業務がそもそも要らなくなる形から考えます。
+          </p>
+        </StorySection>
+
+        <StorySection id="time" no="02" head="時間が空いただけでは、誰もうれしくない">
+          <p className={BODY_TEXT}>
+            AIを使えば、業務にかかる時間ははっきり減ります。それなのに、何かが良くなった感じがしない。時間が空いた人が、うれしそうにも見えない。
+          </p>
+          <p className={BODY_TEXT}>
+            AIで何に向き合うかが、少しずれているのだと思います。業務を減らすのは入口で、大事なのは、空いた時間で何をするかです。
+          </p>
+        </StorySection>
+
+        <StorySection id="beyond" no="03" head="言葉になる前のものに、人の時間を使う">
+          <p className={BODY_TEXT}>
+            人が向き合いたいのは、まだ言葉にもデータにもなっていないものです。その会社だけが持っている感覚や、現場の人しか知らない事情、なぜそう決めたのかという判断の機微。無駄に見える話のほうに、意味があることもあります。
+          </p>
+          <p className={BODY_TEXT}>
+            だから、そういうものが出てくる会話や場をつくることに、人の時間を使います。どこかの成功例をなぞっても、その会社に合うとは限りません。会社の動かし方も、人との付き合い方も、本当はもっとその会社に合った形がある。現場の話を聞きながら、その形を一緒に探します。
+          </p>
+          <p className={BODY_TEXT}>そうして言葉になったものは、今度はAIの新しい手がかりになります。</p>
+          <ProjectDiagram name="ai-beyond" />
+          <p className="flex flex-col items-start gap-x-8 gap-y-3 pt-4 sm:flex-row sm:flex-wrap">
+            <a href="/ai/voice/" className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">
+              話したことをAIの手がかりにするまで
+            </a>
+            <a href="/ai/voice/#good-talk" className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">
+              だれと、どんな会話をするか
+            </a>
+          </p>
+        </StorySection>
+
+        <StorySection id="share" no="04" head="自分だけのAIにしない">
+          <p className={BODY_TEXT}>
+            自分のAIは、自分の考えに合わせて話を進めてくれます。便利ですが、それぞれが自分のAIとだけ話していると、近くにいる人とも話がかみ合わなくなっていきます。
+          </p>
+          <p className={BODY_TEXT}>
+            だから、話したことや記録はそれぞれが自分で持ちながら、ほかの人の考えや事情ともつなげて、ほかの人のためにも使う。スタジオサイタマのAIエージェント「サイ坊」は、人が話している場に入って、そのつなぎ役をしています。
+          </p>
+          <p>
+            <a href="/ai/saibo/" className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">
+              サイ坊について
+            </a>
+          </p>
+        </StorySection>
 
         {/* 実例。先頭の 1 件は横いっぱいに大きく出す。カード全体が個別のページへのリンクになる（リンクの文字は見出しだけ）。 */}
         <section aria-labelledby="cases-heading" className="max-w-7xl mx-auto px-6 mt-20">
@@ -143,7 +184,7 @@ export default function AixPage() {
           </div>
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6">
             <a href="/#contact" className="bg-blue-600 hover:bg-blue-700 text-white text-xl font-bold px-10 py-4 rounded-full shadow-lg transition-all duration-300 japanese-text">
-              AI協業について相談する
+              AI活用について相談する
             </a>
             <a href="/company/" className="text-blue-600 hover:text-blue-700 text-base md:text-lg font-bold underline underline-offset-4 japanese-text">
               会社概要を見る

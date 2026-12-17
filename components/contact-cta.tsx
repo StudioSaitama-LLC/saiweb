@@ -8,8 +8,8 @@ export default function ContactCta({ note }: { note?: string }) {
         <a href="/#contact" className="bg-blue-600 hover:bg-blue-700 text-white text-xl font-bold px-10 py-4 rounded-full shadow-lg transition-all duration-300 japanese-text">
           お問い合わせ
         </a>
-        <a href="/aix/" className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">
-          AI協業（AIX）について詳しく見る
+        <a href="/ai/" className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">
+          AI活用の考え方と実例を見る
         </a>
       </div>
     </section>

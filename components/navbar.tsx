@@ -1,10 +1,12 @@
 "use client"
 
-import { Menu, X } from "lucide-react"
+import { Mail, Menu, X } from "lucide-react"
 import { useState, useEffect } from "react"
+import { AI_PAGES } from "@/lib/site"
 
-// current: いま開いているページ（取り組みの一覧と個別のページでは "projects"）。
-export default function Navbar({ onHome = false, current }: { onHome?: boolean; current?: "projects" | "aix" | "company" }) {
+// current: いま開いているページ（取り組みの一覧と個別のページでは "projects"、声の記録とサイ坊では "ai"）。
+// aiPage: 「AI活用」の中の、いま開いているページの住所。
+export default function Navbar({ onHome = false, current, aiPage }: { onHome?: boolean; current?: "projects" | "ai" | "company"; aiPage?: (typeof AI_PAGES)[number]["path"] }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -21,12 +23,14 @@ export default function Navbar({ onHome = false, current }: { onHome?: boolean; 
   const closeMenu = () => setIsMenuOpen(false)
   const items = [
     { key: "projects", label: "PROJECTS", labelJa: "取り組み・実績", href: "/projects/" },
-    { key: "aix", label: "AIX", labelJa: "AI協業", href: "/aix/" },
+    { key: "ai", label: "AI", labelJa: "AI活用", href: "/ai/" },
     { key: "company", label: "COMPANY", labelJa: "会社概要", href: "/company/" },
     { key: "news", label: "NEWS", labelJa: "お知らせ", href: `${home}#news` },
   ]
   const contact = { label: "CONTACT", labelJa: "お問い合わせ", href: `${home}#contact` }
-  const ariaCurrent = (key: string) => (current === key ? { "aria-current": "page" as const } : {})
+  // 中のページを開いている時、親の「AI活用」は「いまのページ」ではなく「いまいるまとまり」と伝える。
+  const ariaCurrent = (key: string) => (current === key ? { "aria-current": aiPage && aiPage !== "/ai/" ? ("true" as const) : ("page" as const) } : {})
+  const aiChildren = AI_PAGES.filter((page) => page.path !== "/ai/")
   // 下へ送った後とメニューを開いた時は、後ろの青いカードや文字に紛れないように、地を白くする。
   const solid = scrolled || isMenuOpen ? "nav-pill-solid" : ""
 
@@ -42,12 +46,14 @@ export default function Navbar({ onHome = false, current }: { onHome?: boolean; 
               key={item.key}
               href={item.href}
               {...ariaCurrent(item.key)}
-              className={`px-4 py-2 rounded-full text-[15px] whitespace-nowrap japanese-text transition-colors ${current === item.key ? "bg-blue-100 text-blue-800" : "text-blue-700 hover:bg-blue-50 hover:text-blue-800"}`}
+              className={`px-4 py-2 rounded-full text-[15px] whitespace-nowrap japanese-text transition-colors ${current === item.key ? "bg-blue-200 text-blue-900" : "text-blue-700 hover:bg-blue-50 hover:text-blue-800"}`}
             >
               {item.labelJa}
             </a>
           ))}
-          <a href={contact.href} className="ml-3 px-5 py-2 rounded-full bg-blue-600 text-white text-[15px] whitespace-nowrap japanese-text transition-colors hover:bg-blue-700">
+          {/* 塗りの色は「いまいる場所」だけに使う。お問い合わせは枠だけにして、現在地と見分けがつくようにする。 */}
+          <a href={contact.href} className="ml-3 flex items-center gap-2 px-5 py-2 rounded-full border border-blue-600 text-blue-700 text-[15px] whitespace-nowrap japanese-text transition-colors hover:bg-blue-600 hover:text-white">
+            <Mail size={16} aria-hidden="true" />
             {contact.labelJa}
           </a>
         </nav>
@@ -71,10 +77,21 @@ export default function Navbar({ onHome = false, current }: { onHome?: boolean; 
         <ul>
           {[...items, { key: "contact", ...contact }].map((item) => (
             <li key={item.key}>
-              <a href={item.href} onClick={closeMenu} {...ariaCurrent(item.key)} className="flex min-h-[44px] items-center gap-3 px-1">
+              <a href={item.href} onClick={closeMenu} {...ariaCurrent(item.key)} className={`-mx-2 flex min-h-[44px] items-center gap-3 rounded-xl px-3 ${current === item.key ? "bg-blue-100" : ""}`}>
                 <span className="w-[92px] text-sm font-bold tracking-[0.06em] text-blue-600">{item.label}</span>
                 <span className="text-[15px] text-gray-700 whitespace-nowrap japanese-text">{item.labelJa}</span>
               </a>
+              {item.key === "ai" ? (
+                <ul className="ml-[104px] pl-1">
+                  {aiChildren.map((page) => (
+                    <li key={page.path}>
+                      <a href={page.path} onClick={closeMenu} aria-current={aiPage === page.path ? "page" : undefined} className={`flex min-h-[44px] items-center text-[15px] whitespace-nowrap japanese-text ${aiPage === page.path ? "text-blue-800 underline underline-offset-4" : "text-gray-700"}`}>
+                        {page.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </li>
           ))}
         </ul>

@@ -4,10 +4,10 @@ import type { LucideIcon } from "lucide-react"
 // 色の決まり: 人＝白に青い線、AI＝淡い青の面、自動の仕組みと置き場＝白に薄い線、行き先＝青い面。
 export type DiagramTone = "person" | "ai" | "system" | "goal"
 export type DiagramNode = { id: string; x: number; y: number; w: number; h: number; icon: LucideIcon; label: string; sub?: string[]; tone: DiagramTone }
-export type DiagramEdge = { points: [number, number][]; dashed?: boolean; both?: boolean; text?: { x: number; y: number; value: string[]; anchor?: "start" | "middle" | "end" } }
+export type DiagramEdge = { points: [number, number][]; radius?: number; dashed?: boolean; both?: boolean; text?: { x: number; y: number; value: string[]; anchor?: "start" | "middle" | "end" } }
 export type DiagramZone = { x: number; y: number; w: number; h: number; label: string; labelX?: number }
 export type DiagramLayout = { w: number; h: number; top?: number; // top は図の上端の y
-  zones?: DiagramZone[]; nodes: DiagramNode[]; edges: DiagramEdge[] }
+  zones?: DiagramZone[]; nodes: DiagramNode[]; edges: DiagramEdge[]; image?: { href: string; x: number; y: number; w: number; h: number } }
 export type DiagramSpec = { id: string; title: string; wide: DiagramLayout; narrow: DiagramLayout }
 
 const INK = "#1f2937"
@@ -60,7 +60,7 @@ function Layout({ layout, id, className }: { layout: DiagramLayout; id: string; 
       ))}
       {layout.edges.map((edge, i) => (
         <g key={i}>
-          <path d={roundedPath(edge.points)} fill="none" stroke={LINE} strokeWidth="1.6" strokeDasharray={edge.dashed ? "5 5" : undefined} markerEnd={`url(#${arrow})`} markerStart={edge.both ? `url(#${arrow})` : undefined} />
+          <path d={roundedPath(edge.points, edge.radius)} fill="none" stroke={LINE} strokeWidth="1.6" strokeDasharray={edge.dashed ? "5 5" : undefined} markerEnd={`url(#${arrow})`} markerStart={edge.both ? `url(#${arrow})` : undefined} />
           {edge.text ? (
             <text fontSize="12.5" fontWeight="500" fill={SUB} textAnchor={edge.text.anchor ?? "middle"}>
               {edge.text.value.map((line, n) => (
@@ -86,6 +86,7 @@ function Layout({ layout, id, className }: { layout: DiagramLayout; id: string; 
           </g>
         )
       })}
+      {layout.image ? <image href={layout.image.href} x={layout.image.x} y={layout.image.y} width={layout.image.w} height={layout.image.h} /> : null}
     </svg>
   )
 }
