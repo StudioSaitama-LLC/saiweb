@@ -32,7 +32,8 @@
 | `lib/news.ts` | トップの NEWS に出すお知らせ |
 | `lib/seo.ts` | 題名・説明と構造化データ（JSON-LD）の組み立て |
 | `public/` | 画像・3D モデル・`robots.txt`・`sitemap.xml` |
-| `scripts/` | 画像の最適化、OG 画像の生成、検索順位の見張り（説明は `docs/seo-rank-watch.md`） |
+| `assets/fonts/` | 和文の書体の元のファイルと許諾（SIL Open Font License） |
+| `scripts/` | 和文の書体づくり、画像の最適化、OG 画像の生成、検索順位の見張り（説明は `docs/seo-rank-watch.md`） |
 | `data/seo/` | 検索順位の見張りの公開の設定と、空のひな形（実測の数字はこのリポに入れません） |
 
 ## 手元で動かす
@@ -46,6 +47,8 @@ pnpm build
 ```
 
 `pnpm dev` は開発用のサーバーを起こし、`pnpm build` は `out/` に静的な HTML を書き出します。
+
+どちらも先に `scripts/build-fonts.mjs` を動かし、サイトで使う文字だけの和文の書体（Zen Kaku Gothic New）を `app/fonts/` に作ります。使う文字は `app/`・`components/`・`lib/` の文から集めるので、文を足しても手で直すものはありません。`next build` を直接動かすときは、先に `node scripts/build-fonts.mjs` を動かします。
 
 `next.config.mjs` は組み立ての時に型と ESLint のエラーを止めません。型は別に調べます。
 
