@@ -56,6 +56,8 @@ export function InfiniteScroll() {
         {[...items, ...items, ...items].map((item, index) => (
           <div
             key={index}
+            // 途切れずに流すための 2 周目と 3 周目は、読み上げない。
+            aria-hidden={index >= items.length ? true : undefined}
             className={`flex flex-col items-center ${isMobile ? "mobile-tight-space" : "mx-20"}`}
           >
             <span

@@ -43,9 +43,26 @@ export const OFFICE_ADDRESS_LINE = `〒${COMPANY.office.postalCode} ${COMPANY.of
 // 事業内容。トップの SPECIALITY と会社概要の両方がこの一覧を使う。
 export const SERVICES = [
   { label: "Business Design", labelJa: "事業づくり", items: ["事業構想", "戦略立案", "組織デザイン", "PoC"] },
-  { label: "System & Development", labelJa: "システムと開発", items: ["システム導入", "AI活用設計", "AIエージェント設計", "DX"] },
+  { label: "System & Development", labelJa: "システムと開発", items: ["システム導入", "AI導入設計", "AIエージェント設計", "DX"] },
   { label: "Brand & Communication", labelJa: "ブランドとコミュニケーション", items: ["ブランド戦略設計", "理念開発", "リサーチ", "クリエイティブ制作"] },
   { label: "Community & Growth", labelJa: "コミュニティと成長", items: ["コミュニティ運営", "イベント設計", "ナレッジ設計"] },
+] as const
+
+// 「埼玉のAI、略してサイ」の中のページ。メニュー・フッター・ページの頭の並びが、この一覧を使う（tab は並びに出す短い名前、note は幅のある画面で添える説明）。
+// 呼び名は 2026-12-18 に加藤千晃が決めた。「AI活用」は名前として使わない。
+export const AI_PAGES = [
+  { path: "/ai/", name: "埼玉のAI", tab: "考え方と実例", note: "" },
+  { path: "/ai/voice/", name: "声の記録", tab: "声の記録", note: "" },
+  { path: "/ai/saibo/", name: "サイ坊", tab: "サイ坊", note: "（AIエージェント）" },
+  { path: "/ai/lab/", name: "勝手に開発シリーズ", tab: "勝手に開発", note: "" },
+] as const
+
+// トップの「B-SIDE（B面）」の節でまとめるページ。仕事になる前のもの、ならなかったもの。
+// トップの節・それぞれのページの終わりの「ほかのB面」・メニュー・フッターが、この一覧を使う。
+export const BSIDE_PAGES = [
+  { path: "/ai/lab/", name: "勝手に開発シリーズ", text: "頼まれていないのにつくっている、AIの実験です。リビングに置くAI、夫婦のAIどうしの取り次ぎ、途中でやめたものまで。", image: "/images/lab/workshop-room.webp" },
+  { path: "/projects/botsu/", name: "没企画シリーズ", text: "やってみて、やめた企画の記録です。釣り占いアプリ、29分で終わったたばこの企画、電話一本の「テレワークかとちゃん」。2020年から、年ごとに。", image: "/images/botsu/iine-sai-day2.webp" },
+  { path: "/rakugaki/", name: "落書き帳", text: "会社のあちこちに散らばっていた絵を集めました。2019年のサイから、サイ坊、年賀状、ロゴの案まで。", image: null },
 ] as const
 
 // 会社が自分で持つ公開の窓口だけを入れる（WAZAO-IPPON の Instagram は会社の窓口ではないので入れない）。
