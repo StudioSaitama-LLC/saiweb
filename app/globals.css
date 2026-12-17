@@ -398,19 +398,80 @@ dd {
   }
 }
 
-/* 声の記録のページ（/ai/voice/）の頭の図。音の波が、開いた時に 1 回だけ左から立ち上がる。 */
+/* 「声の記録」の頭の図。5 つの段が左から順に 1 回だけ動いて、止まった絵になる。 */
 @keyframes voice-rise {
   from {
     transform: scaleY(0.08);
   }
 }
-.voice-bar {
+@keyframes voice-write {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes voice-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@keyframes voice-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes voice-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@keyframes voice-slide {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+}
+.voice-move {
   transform-box: fill-box;
   transform-origin: center;
-  animation: voice-rise 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  animation: 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+.voice-rise {
+  animation-name: voice-rise;
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.voice-write {
+  transform-origin: left center;
+  animation-name: voice-write;
+  animation-duration: 0.3s;
+}
+.voice-settle {
+  animation-name: voice-settle;
+}
+.voice-draw {
+  animation-name: voice-draw;
+  animation-duration: 0.35s;
+}
+.voice-pop {
+  animation-name: voice-pop;
+  animation-duration: 0.4s;
+}
+.voice-slide {
+  animation-name: voice-slide;
+}
+/* 画面の外にある間は待ち、見えた時に始める（components/play-in-view.tsx）。 */
+[data-wait] .voice-move {
+  animation: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .voice-bar {
+  .voice-move {
     animation: none;
   }
 }

@@ -1,5 +1,6 @@
 import { ArrowRight, Check, Mic, Play } from "lucide-react"
 import { ArrowHead } from "@/components/diagram"
+import PlayInView from "@/components/play-in-view"
 
 // 「声の記録」のページ（/ai/voice/）の図。色は、ほかの図（components/diagram.tsx）にそろえる。
 const BLUE = "#2563eb"
@@ -19,17 +20,20 @@ const TEXT_W = [34, 52, 26, 44, 30, 58, 38, 24, 50, 32, 46, 28, 56, 36, 42]
 const DOTS: [number, number][] = [[100, 60], [62, 34], [138, 30], [150, 74], [58, 84], [102, 100], [100, 18], [26, 56], [174, 50], [30, 18], [172, 100], [24, 100], [134, 106], [178, 18], [68, 112]]
 const LINKS = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [1, 7], [1, 9], [2, 13], [3, 8], [3, 10], [4, 11], [5, 14], [5, 12]]
 
+// 頭の図は、左の段から順に動く。at は段の始まる時、n は段の中の順番、step は 1 つずつのずれ（ミリ秒）。
+const delay = (at: number, n: number, step: number) => ({ animationDelay: `${at + n * step}ms` })
+
 function Wave() {
-  return <>{WAVE.map((h, i) => <rect key={i} className="voice-bar" style={{ animationDelay: `${i * 45}ms` }} x={20 + i * 11.4} y={60 - h / 2} width="5" height={h} rx="2.5" fill={i % 3 === 1 ? MID : BLUE} />)}</>
+  return <>{WAVE.map((h, i) => <rect key={i} className="voice-move voice-rise" style={delay(0, i, 35)} x={20 + i * 11.4} y={60 - h / 2} width="5" height={h} rx="2.5" fill={i % 3 === 1 ? MID : BLUE} />)}</>
 }
 function Lines() {
-  return <>{TEXT_W.map((w, i) => <rect key={i} x={[22, 22 + TEXT_W[i - 1] + 8, 22 + (TEXT_W[i - 2] ?? 0) + (TEXT_W[i - 1] ?? 0) + 16][i % 3]} y={20 + Math.floor(i / 3) * 18} width={w} height="6" rx="3" fill={i % 4 === 1 ? BLUE : MID} />)}</>
+  return <>{TEXT_W.map((w, i) => <rect key={i} className="voice-move voice-write" style={delay(600, i, 40)} x={[22, 22 + TEXT_W[i - 1] + 8, 22 + (TEXT_W[i - 2] ?? 0) + (TEXT_W[i - 1] ?? 0) + 16][i % 3]} y={20 + Math.floor(i / 3) * 18} width={w} height="6" rx="3" fill={i % 4 === 1 ? BLUE : MID} />)}</>
 }
 function Topics() {
   return (
     <>
       {[[20, 14, 74, 56], [106, 14, 74, 56], [62, 78, 76, 34]].map(([x, y, w, h], n) => (
-        <g key={n}>
+        <g key={n} className="voice-move voice-settle" style={delay(1250, n, 160)}>
           <rect x={x} y={y} width={w} height={h} rx="9" fill="#fff" stroke={BLUE} strokeWidth="1.5" />
           <rect x={x + 9} y={y + 9} width={n === 2 ? 34 : 40} height="7" rx="3.5" fill={BLUE} />
           {(n === 2 ? [52] : [52, 36, 46]).map((lw, i) => <rect key={i} x={x + 9} y={y + 22 + i * 10} width={lw} height="4" rx="2" fill={SOFT} />)}
@@ -41,8 +45,8 @@ function Topics() {
 function Links() {
   return (
     <>
-      {LINKS.map(([a, b]) => <path key={`${a}-${b}`} d={`M${DOTS[a][0]} ${DOTS[a][1]} L${DOTS[b][0]} ${DOTS[b][1]}`} stroke={SOFT} strokeWidth="1.5" />)}
-      {DOTS.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i === 0 ? 13 : i < 7 ? 7 : 4.5} fill={i === 0 ? BLUE : i < 7 ? PALE : "#fff"} stroke={BLUE} strokeWidth="1.5" />)}
+      {LINKS.map(([a, b], i) => <path key={`${a}-${b}`} pathLength={1} className="voice-move voice-draw" style={delay(1950, i, 45)} d={`M${DOTS[a][0]} ${DOTS[a][1]} L${DOTS[b][0]} ${DOTS[b][1]}`} stroke={SOFT} strokeWidth="1.5" />)}
+      {DOTS.map(([x, y], i) => <circle key={i} className="voice-move voice-pop" style={delay(1850, i, 50)} cx={x} cy={y} r={i === 0 ? 13 : i < 7 ? 7 : 4.5} fill={i === 0 ? BLUE : i < 7 ? PALE : "#fff"} stroke={BLUE} strokeWidth="1.5" />)}
     </>
   )
 }
@@ -50,10 +54,10 @@ function Done() {
   return (
     <>
       {[70, 92, 56].map((w, i) => (
-        <g key={i}>
+        <g key={i} className="voice-move voice-slide" style={delay(2750, i, 180)}>
           <rect x="26" y={12 + i * 34} width="148" height="28" rx="9" fill={BLUE} />
           <circle cx="43" cy={26 + i * 34} r="7.5" fill="#fff" />
-          <path d={`M39.6 ${26 + i * 34} l2.5 2.6 l4.6 -5`} fill="none" stroke={BLUE} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path pathLength={1} className="voice-move voice-draw" style={delay(3100, i, 180)} d={`M39.6 ${26 + i * 34} l2.5 2.6 l4.6 -5`} fill="none" stroke={BLUE} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           <rect x="59" y={23 + i * 34} width={w} height="6" rx="3" fill="#fff" fillOpacity="0.85" />
         </g>
       ))}
@@ -72,7 +76,7 @@ const STAGES = [
 // 頭の図。広い画面では横に 5 つ、狭い画面では縦に並べる。
 export function VoiceStages() {
   return (
-    <ol role="list" aria-label="声が仕事になるまでの 5 つの段" className="grid grid-cols-1 gap-y-1 md:grid-cols-5 md:gap-y-0">
+    <PlayInView aria-label="声が仕事になるまでの 5 つの段" className="grid grid-cols-1 gap-y-1 md:grid-cols-5 md:gap-y-0">
       {STAGES.map(({ head, text, Art }, i) => (
         <li key={head} className="relative grid grid-cols-[8.5rem_1fr] items-center gap-5 md:block">
           <svg viewBox="0 0 200 120" aria-hidden="true" className="h-auto w-full">
@@ -89,7 +93,7 @@ export function VoiceStages() {
           </p>
         </li>
       ))}
-    </ol>
+    </PlayInView>
   )
 }
 
