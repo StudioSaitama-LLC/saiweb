@@ -417,6 +417,7 @@ dd {
 }
 @keyframes voice-draw {
   from {
+    opacity: 0;
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
   }
@@ -466,12 +467,22 @@ dd {
 .voice-slide {
   animation-name: voice-slide;
 }
-/* 画面の外にある間は待ち、見えた時に始める（components/play-in-view.tsx）。 */
-[data-wait] .voice-move {
+/* 見えるまでは頭で止めて待つ（components/play-in-view.tsx）。 */
+[data-wait="reset"] .voice-move {
   animation: none;
 }
+[data-wait="ready"] .voice-move {
+  animation-play-state: paused;
+}
+@media print {
+  .voice-move,
+  [data-wait="ready"] .voice-move {
+    animation: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .voice-move {
+  .voice-move,
+  [data-wait="ready"] .voice-move {
     animation: none;
   }
 }
