@@ -48,7 +48,7 @@ pnpm build
 
 `pnpm dev` は開発用のサーバーを起こし、`pnpm build` は `out/` に静的な HTML を書き出します。
 
-どちらも先に `scripts/build-fonts.mjs` を動かし、サイトで使う文字だけの和文の書体（Zen Kaku Gothic New）を `app/fonts/` に作ります。使う文字は `app/`・`components/`・`lib/` の文から集めるので、文を足しても手で直すものはありません。`next build` を直接動かすときは、先に `node scripts/build-fonts.mjs` を動かします。
+どちらも先に `scripts/build-fonts.mjs` を動かし、サイトで使う文字だけの和文の書体（Zen Kaku Gothic New）を `app/fonts/` に作ります。使う文字は `app/`・`components/`・`lib/` の文から集めるので、文を足しても手で直すものはありません（`pnpm dev` の途中で新しい漢字を足したときだけ、起こし直すと書体に入ります）。`next build` を直接動かすときは、先に `node scripts/build-fonts.mjs` を動かします。
 
 `next.config.mjs` は組み立ての時に型と ESLint のエラーを止めません。型は別に調べます。
 
