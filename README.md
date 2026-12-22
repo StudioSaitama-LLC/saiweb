@@ -34,10 +34,16 @@
 | `lib/projects.ts` | 取り組みのデータの正本。トップの PROJECTS、一覧、個別のページ、構造化データはここから読みます |
 | `lib/news.ts` | トップの NEWS に出すお知らせ |
 | `lib/seo.ts` | 題名・説明と構造化データ（JSON-LD）の組み立て |
-| `public/` | 画像・3D モデル・`robots.txt`・`sitemap.xml` |
+| `public/` | 画像・3D モデル・`robots.txt`・`sitemap.xml`・IndexNow の鍵のファイル |
 | `assets/fonts/` | 和文の書体の元のファイルと許諾（SIL Open Font License） |
-| `scripts/` | 和文の書体づくり、画像の最適化、OG 画像の生成、検索順位の見張り（説明は `docs/seo-rank-watch.md`） |
+| `scripts/` | 和文の書体づくり、AI 向けの案内（`llms.txt`）づくり、IndexNow への知らせ、画像の最適化、OG 画像の生成、検索順位の見張り（説明は `docs/seo-rank-watch.md`） |
 | `data/seo/` | 検索順位の見張りの公開の設定と、空のひな形（実測の数字はこのリポに入れません） |
+
+## 検索エンジンと AI に向けたファイル
+
+- `public/sitemap.xml` は手で書いています。ページを足したら URL を足し、ページを直したらそのページの `lastmod` を直します。
+- `llms.txt`（AI に向けたサイトの案内）は、`pnpm build` の最後に `scripts/build-llms.mjs` が `out/` に作ります。`sitemap.xml` にあるページの題名・説明と、トップの構造化データにある会社の事実を並べるだけなので、手で直すものはありません。
+- 公開のたびに、`sitemap.xml` の `lastmod` が直近 2 日のうちの URL を、`scripts/indexnow.mjs` が IndexNow（Bing などが受け取る更新の知らせ）へ送ります。送れなくても公開は成功のままです。
 
 ## 手元で動かす
 
