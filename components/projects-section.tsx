@@ -1,7 +1,7 @@
 import ProjectCard, { ProjectMiniCard, ProjectWideCard } from "./project-card"
 import { PROJECTS, PROJECTS_COPY, TOP_MORE_PROJECTS, TOP_PROJECTS, TOP_WIDE_PROJECTS } from "@/lib/projects"
 
-// トップの PROJECTS の節。自分たちから始めた 3 件、横長の 4 件、小さい 6 件と、取り組みの一覧（/projects/）への入口。
+// トップの PROJECTS の節。横長の大きな箱 4 件、3 列の 3 件、小さい 6 件と、取り組みの一覧（/projects/）への入口。
 export default function ProjectsSection() {
   return (
     <section id="projects" aria-labelledby="projects-heading" className="w-full max-w-7xl mx-auto px-6 mt-20 md:mt-24">
@@ -13,14 +13,14 @@ export default function ProjectsSection() {
       <p className="mt-8 max-w-[40em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
         {PROJECTS_COPY.topLead}
       </p>
-      <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {TOP_PROJECTS.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
-      </div>
-      <div className="mt-8 grid gap-8">
+      <div className="mt-14 grid gap-8">
         {TOP_WIDE_PROJECTS.map((project, index) => (
           <ProjectWideCard key={project.slug} project={project} flip={index % 2 === 1} />
+        ))}
+      </div>
+      <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {TOP_PROJECTS.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
       <ul role="list" className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

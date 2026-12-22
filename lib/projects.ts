@@ -2730,10 +2730,10 @@ export const DETAIL_PROJECTS = PROJECTS.filter((p) => p.detail)
 
 // 自分たちから始めた取り組み。会社の考え方がいちばん見えるので、トップでも一覧でも、仕事の実績より先に置く。
 const STANCE_SLUGS = ["wazao-ippon", "nengajo", "tsukanoma-no-sugoi-sauna", "sugoi-saitama", "mizube-quest", "nonstop-silicon-valley"]
-// トップに大きく出す 3 件（自分たちから始めた取り組み）。
-const TOP_SLUGS = ["wazao-ippon", "nengajo", "tsukanoma-no-sugoi-sauna"]
-// トップの 3 件の下に、横長の写真で出す 4 件と、小さい写真で出す 6 件。
-const TOP_WIDE_SLUGS = ["toei-unyu", "manaka-ma", "omiya-kadomachi", "omiya-art-wall"]
+// トップの先頭に、横長の大きな箱で出す 4 件（自分たちから始めた 3 件と、サイの彫刻を街に置いた OMIYA ART WALL）。
+const TOP_WIDE_SLUGS = ["wazao-ippon", "nengajo", "tsukanoma-no-sugoi-sauna", "omiya-art-wall"]
+// その下に 3 列で出す 3 件と、小さい写真で出す 6 件。
+const TOP_SLUGS = ["toei-unyu", "manaka-ma", "omiya-kadomachi"]
 const TOP_MORE_SLUGS = ["benten", "reality-science", "shaba", "infas", "mizube-quest", "nonstop-silicon-valley"]
 const pick = (slugs: string[]) => slugs.map((slug) => PROJECTS.find((p) => p.slug === slug)).filter((p): p is Project => Boolean(p?.detail))
 export const TOP_PROJECTS = pick(TOP_SLUGS)
