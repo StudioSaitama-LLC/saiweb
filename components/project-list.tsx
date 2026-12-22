@@ -80,15 +80,16 @@ export default function ProjectList({ items, areas, children }: { items: Project
     return { item, visible, yearFirst }
   })
 
-
   return (
     <>
       <section aria-labelledby="all-heading" className="max-w-7xl mx-auto px-6 mt-12">
         <h2 id="all-heading" className="scroll-mt-28 japanese-text text-[26px] md:text-[34px] leading-[1.4] text-blue-600">
           {heading}<span className="whitespace-nowrap">（{visibleCount}件）</span>
         </h2>
+        {/* # つきのリンクで絞り込んだときと、絞り込みをやめたときに、件数を読み上げに伝える。 */}
+        <p role="status" className="sr-only">{filter === null ? "" : `${heading}、${visibleCount}件を表示しています`}</p>
         <p className="mt-3 mb-8 font-japanese font-normal text-[15px] leading-[1.75] text-slate-600">
-          新しい順に並べています。表示は、カード・表・年ごとから選べます。
+          自分たちで始めたことを先に、あとは新しい順に並べています。表示は、カード・表・年ごとから選べます。
           {filter !== null ? (
             <button type="button" onClick={() => select(null)} className="ml-2 min-h-[24px] font-bold text-blue-700 underline underline-offset-4 hover:text-blue-800">
               絞り込みをやめる
