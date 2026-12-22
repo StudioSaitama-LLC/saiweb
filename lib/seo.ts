@@ -19,7 +19,8 @@ type ShareImage = { url: string; width?: number; height?: number; alt: string }
 
 // ページごとの題名・説明・canonical・OGP をまとめて返す（Next は openGraph を親から足し合わせないので毎回すべて渡す）。
 // image を渡すと、共有の画像をそのページの写真にする（取り組みの個別のページ）。
-export function pageMetadata({ title, description, path, image = OG_IMAGE }: { title: string; description: string; path: string; image?: ShareImage }): Metadata {
+// article を渡すと、共有の種類を記事にする（お知らせのページ。公開日が決まっていれば publishedTime も書く）。
+export function pageMetadata({ title, description, path, image = OG_IMAGE, article }: { title: string; description: string; path: string; image?: ShareImage; article?: { publishedTime?: string } }): Metadata {
   return {
     title: { absolute: title },
     description,
@@ -29,9 +30,9 @@ export function pageMetadata({ title, description, path, image = OG_IMAGE }: { t
       description,
       url: path,
       siteName: COMPANY.name,
-      type: "website",
       locale: "ja_JP",
       images: [image],
+      ...(article ? { type: "article" as const, ...(article.publishedTime ? { publishedTime: article.publishedTime } : {}) } : { type: "website" as const }),
     },
     twitter: {
       card: "summary_large_image",

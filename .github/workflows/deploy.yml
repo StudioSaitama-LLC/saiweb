@@ -47,3 +47,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # 変わったページを IndexNow（Bing などが受け取る更新の知らせ）へ送る。失敗しても公開は成功のまま。
+  notify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Notify IndexNow
+        run: sleep 30 && node scripts/indexnow.mjs

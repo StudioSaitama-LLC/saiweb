@@ -26,7 +26,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const article = articleBySlug(slug)
   if (!article) return {}
   // 説明は、題名と副題（リードは長いので、検索結果で切れる）。
-  return pageMetadata({ title: `${article.title}｜${COMPANY.name}`, description: `${article.title}。${article.sub}`, path: pathOf(article.slug) })
+  return pageMetadata({
+    title: `${article.title}｜${COMPANY.name}`,
+    description: `${article.title}。${article.sub}`,
+    path: pathOf(article.slug),
+    // 公開日の扱いは構造化データ（newsArticleNode）と同じ。催しの日付は公開日として書かない。
+    article: article.date && !article.event ? { publishedTime: article.date } : {},
+  })
 }
 
 const bodyClass = "font-japanese font-normal text-[16px] md:text-[18px] leading-[1.8] text-slate-800"
