@@ -4,6 +4,7 @@ import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
 import SubpageHeader from "@/components/subpage-header"
+import WordHistory from "@/components/word-history"
 import { COMPANY, HEAD_OFFICE_LINE, OFFICE_ADDRESS_LINE, OFFICIAL_PROFILES, SERVICES } from "@/lib/site"
 import { breadcrumbNode, faqNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
 
@@ -18,7 +19,7 @@ export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESC
 const FAQ = [
   {
     q: "スタジオサイタマはどんな会社ですか？",
-    a: "中小企業や小規模チームの事業づくりを、AI・ICT・クリエイティブで支える会社です。事業構想や戦略立案、AI活用設計・AIエージェント設計などのシステムと開発、ブランド戦略設計やクリエイティブ制作、コミュニティ運営まで、4 つの領域を跨いでサポートします。",
+    a: "中小企業や小規模チームの事業づくりを、AI・ICT・クリエイティブで支える会社です。事業構想や戦略立案、AI導入設計・AIエージェント設計などのシステムと開発、ブランド戦略設計やクリエイティブ制作、コミュニティ運営まで、4 つの領域を跨いでサポートします。",
   },
   {
     q: "社名の表記と読み方を教えてください。",
@@ -30,7 +31,7 @@ const FAQ = [
   },
   {
     q: "AIの活用について相談できますか？",
-    a: "はい。スタジオサイタマはAIによる業務刷新（AIX）に力を注いでいます。AI活用設計やAIエージェント設計のご相談は、お問い合わせフォームまたはメールでご連絡ください。",
+    a: "はい。決まった業務をAIに任せる仕組みづくりから、空いた時間で人が何に向き合うかまで、一緒に考えます。AI導入設計やAIエージェント設計のご相談は、お問い合わせフォームまたはメールでご連絡ください。",
   },
   {
     q: "問い合わせの方法を教えてください。",
@@ -119,15 +120,15 @@ export default function CompanyPage() {
           faqNode({ path: PATH, items: FAQ }),
         ]}
       />
-      <Navbar />
+      <Navbar current="company" />
       <main className="hero-gradient min-h-screen overflow-x-hidden">
         <SubpageHeader eyebrow="COMPANY" title={`${NAME}｜${COMPANY.legalName}`} current={NAME} />
 
         <section className="max-w-7xl mx-auto px-6 mt-16">
           <h2 className="text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text">スタジオサイタマについて</h2>
-          <div className="mt-6 max-w-4xl space-y-4 text-base md:text-lg text-neutral-800 leading-relaxed japanese-text font-medium">
+          <div className="mt-6 max-w-[40em] space-y-[1.6em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
             <p>
-              スタジオサイタマ（Studio Saitama）は、埼玉を拠点に、AI・ICT・クリエイティブを駆使してスモールチームの突破口をつくる、クリエイティブ＆テクノロジーカンパニーです。
+              スタジオサイタマ（Studio Saitama）は、埼玉を拠点に、気のいい仲間と喋るところから仕事をつくる会社です。決まった処理はAIに任せて、事業や店づくり、会社の言葉とサイト、AIを使った仕組み、人が集まる場を、取引先と一緒につくっています。
             </p>
             <p>
               主流ではなく傍流に立ち、中小企業や小規模チームの素早い意思決定としなやかな挑戦力を、AIとの協働で広げていきます。
@@ -135,13 +136,15 @@ export default function CompanyPage() {
           </div>
         </section>
 
+        <WordHistory />
+
         <section className="max-w-7xl mx-auto px-6 mt-16">
           <h2 className="text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text">会社情報</h2>
           <dl className="mt-6 nav-pill rounded-3xl px-6 md:px-10 py-4">
             {rows.map((row) => (
-              <div key={row.label} className="grid grid-cols-1 md:grid-cols-[12rem_1fr] gap-1 md:gap-8 py-5 border-b border-blue-100 last:border-b-0">
+              <div key={row.label} className="grid grid-cols-1 md:grid-cols-[12rem_1fr] md:items-baseline gap-1 md:gap-8 py-5 border-b border-blue-100 last:border-b-0">
                 <dt className="text-blue-700 font-bold japanese-text">{row.label}</dt>
-                <dd className="text-neutral-800 leading-relaxed">{row.value}</dd>
+                <dd className="max-w-[44em] font-japanese font-normal text-[16px] leading-[1.75] text-slate-800">{row.value}</dd>
               </div>
             ))}
           </dl>
@@ -151,13 +154,23 @@ export default function CompanyPage() {
           <h2 className="text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text">よくある質問</h2>
           <div className="mt-6 space-y-6">
             {FAQ.map((item) => (
-              <div key={item.q} className="nav-pill rounded-3xl p-6 md:p-8">
-                <h3 className="text-lg md:text-xl text-blue-700 font-bold japanese-text">{item.q}</h3>
-                <p className="mt-3 text-neutral-800 leading-relaxed">{item.a}</p>
+              <div key={item.q} className="nav-pill rounded-3xl p-6 md:p-8 lg:grid lg:grid-cols-[22rem_1fr] lg:items-baseline lg:gap-12">
+                <h3 className="text-lg leading-[1.6] text-blue-700 font-bold japanese-text">{item.q}</h3>
+                <p className="mt-3 max-w-[40em] lg:mt-0 font-japanese font-normal text-[16px] leading-[1.8] text-slate-800">{item.a}</p>
               </div>
             ))}
           </div>
-          <div className="mt-12 max-w-4xl text-sm text-neutral-600 leading-relaxed">
+          <div id="contact-privacy" className="mt-12 max-w-[44em] font-japanese text-sm text-slate-600 leading-[1.75] scroll-mt-28">
+            <h2 className="text-base text-blue-700 font-bold japanese-text">お問い合わせでいただいた情報について</h2>
+            <p className="mt-2">
+              お問い合わせフォームに入力されたお名前、会社名・団体名、メールアドレス、件名、お問い合わせ内容は、お返事と、ご相談への対応のために使います。フォームの送信には、外部のサービス Formspree を使っています。送信された内容は、
+              <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                Formspree のプライバシーポリシー（英語）
+              </a>
+              に基づいて扱われ、スタジオサイタマに届きます。
+            </p>
+          </div>
+          <div className="mt-8 max-w-[44em] font-japanese text-sm text-slate-600 leading-[1.75]">
             <h2 className="text-base text-blue-700 font-bold japanese-text">このサイトのアクセス解析について</h2>
             <p className="mt-2">
               このサイトでは、利用状況を知ってサイトを良くするために、Google アナリティクスを使っています。Google アナリティクスは Cookie を使い、個人を特定しない形で、見られたページなどの情報を集めます。集めた情報は{" "}

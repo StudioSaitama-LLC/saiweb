@@ -21,9 +21,19 @@ function ensureModelViewerScript() {
 const ModelViewerComponent = () => {
   const [mobile, setMobile] = useState(false);
   const [loading, setLoading] = useState(true);
+  // 端末で「動きを減らす」を選んでいる人には、自動で回さない。
+  const [still, setStill] = useState(false);
 
   useEffect(() => {
     ensureModelViewerScript();
+  }, []);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setStill(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
   }, []);
 
   useEffect(() => {
@@ -37,7 +47,7 @@ const ModelViewerComponent = () => {
     <model-viewer
       src="/suigetsu-rhino.glb"
       alt="水月の3Dモデル"
-      auto-rotate
+      auto-rotate={still ? undefined : true}
       shadow-intensity="1"
       rotation-per-second="40deg"
       reveal="auto"

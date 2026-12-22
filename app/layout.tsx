@@ -1,23 +1,30 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
-import { Zen_Kaku_Gothic_New } from "next/font/google"
+import localFont from "next/font/local"
 import Script from "next/script"
 import "./globals.css"
 import { COMPANY, GA_MEASUREMENT_ID, SITE_URL } from "@/lib/site"
 import { HOME_TITLE, OG_IMAGE, SITE_DESCRIPTION } from "@/lib/seo"
 
+// 書体は先に読ませ、届くまでのごく短い間（約 0.1 秒）は文字を出さずに待つ（display: "fallback"）。
+// 既定の "swap" だと、ページを移るたびに端末の書体が一瞬見えてから替わる。
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "fallback",
 })
 
-// 和文フォントは分割ファイルが多い（先読みすると 240 本・約 3MB）。先読みせず、使う文字の分だけ読ませる。
-const zenKakuGothicNew = Zen_Kaku_Gothic_New({
-  weight: ["400", "500", "700"],
-  subsets: ["latin"],
+// 和文（Zen Kaku Gothic New）は、このサイトで使う文字だけを太さごとに 1 本にまとめた物を使う。
+// 作るのは scripts/build-fonts.mjs（`pnpm build` と `pnpm dev` が先に動かす）。元の書体と許諾は assets/fonts/。
+const zenKakuGothicNew = localFont({
+  src: [
+    { path: "./fonts/zen-kaku-gothic-new-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/zen-kaku-gothic-new-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-zen-kaku-gothic-new",
-  preload: false,
+  display: "fallback",
+  adjustFontFallback: false,
 })
 
 // 全ページ共通の既定。題名・説明・canonical・構造化データは各ページで渡す。
@@ -57,7 +64,7 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body
-        className={`${inter.variable} ${zenKakuGothicNew.variable} font-sans`}
+        className={`${inter.variable} ${zenKakuGothicNew.variable} font-sans pb-16 md:pb-11`}
       >
         {children}
         {/* Google アナリティクス。ページが動き出したらすぐ設定を積み、タグ本体は async で 1 回だけ足す。

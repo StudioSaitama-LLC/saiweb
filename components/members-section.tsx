@@ -105,7 +105,7 @@ export default function MembersSection() {
               <div className="space-y-4">
                 <h3 className="text-2xl font-medium text-[#2563EB] japanese-text">{member.name}</h3>
                 <p className="text-[15px] text-neutral-800 font-normal whitespace-pre-line">{member.position}</p>
-                <p className="text-[#2563EB] japanese-text leading-relaxed text-sm font-normal">{member.description}</p>
+                <p className="font-japanese font-normal text-[15px] leading-[1.8] text-slate-800">{member.description}</p>
               </div>
             </div>
           ))}

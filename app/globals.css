@@ -19,6 +19,12 @@ body {
   font-weight: 700;
 }
 
+/* 段落の最後の行に 1〜2 文字だけ残るのを減らす（対応していないブラウザでは、ふつうに折り返す）。 */
+p,
+dd {
+  text-wrap: pretty;
+}
+
 .hero-gradient {
   background: linear-gradient(135deg, #f0f5ff 0%, #e0eaff 50%, #ffffff 100%);
 }
@@ -29,6 +35,12 @@ body {
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.3);
   box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15), 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 固定のメニューの地。下へ送ると後ろに青いカードや文字が来るので、ほぼ白にして文字を読めるようにする。 */
+.nav-pill-solid {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(59, 130, 246, 0.2);
 }
 
 .model-viewer-container {
@@ -133,4 +145,505 @@ body {
   animation-fill-mode: forwards;
   animation-direction: normal;
   animation-play-state: running;
+}
+
+/* 取り組みの一覧（/projects/）。
+   同じ HTML を、カード・表・年ごとの 3 つの見せ方で出す（data-view で切り替える。components/project-list.tsx）。 */
+.pj-list {
+  list-style: none;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0;
+  display: grid;
+  gap: 24px;
+}
+.pj-list > li[hidden] {
+  display: none !important;
+}
+.pj-year,
+.pj-head {
+  display: none;
+}
+.pj-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15), 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+/* 写真か絵。カードでは上の端いっぱいに、表と年ごとでは左に小さく出す。 */
+.pj-visual {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin: -24px -24px 4px;
+  overflow: hidden;
+  border-radius: 23px 23px 0 0;
+  background: #e0eaff;
+}
+.pj-period {
+  font-family: var(--font-zen-kaku-gothic-new), sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #1d4ed8;
+}
+.pj-title h3 {
+  font-family: var(--font-zen-kaku-gothic-new), sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #2563eb;
+}
+.pj-title h3 a,
+.pj-links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pj-title h3 a:hover,
+.pj-links a:hover {
+  color: #1e40af;
+}
+.pj-family {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #e0eaff;
+  color: #1d4ed8;
+  font-family: var(--font-zen-kaku-gothic-new), sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.pj-body {
+  font-family: var(--font-zen-kaku-gothic-new), sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #1e293b;
+}
+.pj-links {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #2563eb;
+}
+.pj-areas {
+  margin-top: auto;
+  padding-top: 4px;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.pj-areas dt {
+  font-weight: 700;
+  color: #1d4ed8;
+}
+.pj-areas dd {
+  margin: 0;
+  font-family: var(--font-zen-kaku-gothic-new), sans-serif;
+  font-weight: 400;
+  color: #334155;
+}
+@media (min-width: 768px) {
+  .pj-list[data-view="cards"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .pj-list[data-view="cards"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 表 */
+.pj-list[data-view="table"] {
+  gap: 0;
+}
+.pj-list[data-view="table"] .pj-card {
+  height: auto;
+  padding: 18px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.22);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.pj-list[data-view="table"] .pj-areas {
+  margin-top: 0;
+}
+.pj-list[data-view="table"] .pj-visual,
+.pj-list[data-view="years"] .pj-visual {
+  margin: 0;
+  border-radius: 12px;
+}
+@media (max-width: 899px) {
+  .pj-list[data-view="table"] .pj-visual {
+    width: 160px;
+  }
+}
+@media (min-width: 900px) {
+  .pj-head[data-view="table"],
+  .pj-list[data-view="table"] .pj-card {
+    display: grid;
+    grid-template-columns: 132px 92px 200px minmax(0, 1fr) 210px;
+    gap: 20px;
+    align-items: start;
+  }
+  .pj-head[data-view="table"] {
+    margin-top: 32px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #81a4ff;
+    font-size: 14px;
+    color: #1d4ed8;
+  }
+  .pj-head[data-view="table"] + .pj-list {
+    margin-top: 0;
+  }
+}
+
+/* 年ごと */
+.pj-list[data-view="years"] {
+  gap: 12px;
+}
+.pj-list[data-view="years"] .pj-card {
+  height: auto;
+  border-radius: 20px;
+  padding: 16px 24px;
+}
+.pj-list[data-view="years"] .pj-areas {
+  margin-top: 0;
+}
+.pj-list[data-view="years"] > li[data-year-first="true"] .pj-year {
+  display: block;
+  margin: 20px 0 10px;
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #3b82f6;
+}
+@media (min-width: 900px) {
+  .pj-list[data-view="years"] > li {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .pj-list[data-view="years"] > li[data-year-first="true"] {
+    margin-top: 20px;
+  }
+  .pj-list[data-view="years"] .pj-year,
+  .pj-list[data-view="years"] > li[data-year-first="true"] .pj-year {
+    display: block;
+    margin: 0;
+    font-family: var(--font-inter), sans-serif;
+    font-weight: 800;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #3b82f6;
+  }
+  .pj-list[data-view="years"] > li:not([data-year-first="true"]) .pj-year {
+    visibility: hidden;
+  }
+  .pj-list[data-view="years"] .pj-card {
+    display: grid;
+    grid-template-columns: 180px 210px minmax(0, 1fr) 170px;
+    /* 1 行目は年の高さだけ、残りは 2 行目へ（年と名前が離れないように） */
+    grid-template-rows: auto 1fr;
+    column-gap: 20px;
+    row-gap: 6px;
+    align-items: start;
+  }
+  .pj-list[data-view="years"] .pj-visual {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .pj-list[data-view="years"] .pj-period {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .pj-list[data-view="years"] .pj-title {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .pj-list[data-view="years"] .pj-body {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .pj-list[data-view="years"] .pj-areas {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* 端末で「動きを減らす」を選んでいる人には、流れ続ける帯を止めて、1 周ぶんを折り返して見せる。 */
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll {
+    animation: none !important;
+    width: 100% !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 2rem;
+  }
+  .animate-scroll > [aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* サイ坊が手を振る絵（4 こま）。5 回（約 4 秒）動いて、最初のこまで止まる。 */
+@keyframes saibo-wave {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.saibo-wave {
+  animation: saibo-wave 0.8s steps(4) 5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saibo-wave {
+    animation: none;
+  }
+}
+
+/* 「声の記録」の頭の図。5 つの段が左から順に 1 回だけ動いて、止まった絵になる。 */
+@keyframes voice-rise {
+  from {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes voice-write {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes voice-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@keyframes voice-draw {
+  from {
+    opacity: 0;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes voice-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@keyframes voice-slide {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+}
+.voice-move {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+.voice-rise {
+  animation-name: voice-rise;
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.voice-write {
+  transform-origin: left center;
+  animation-name: voice-write;
+  animation-duration: 0.3s;
+}
+.voice-settle {
+  animation-name: voice-settle;
+}
+.voice-draw {
+  animation-name: voice-draw;
+  animation-duration: 0.35s;
+}
+.voice-pop {
+  animation-name: voice-pop;
+  animation-duration: 0.4s;
+}
+.voice-slide {
+  animation-name: voice-slide;
+}
+/* 見えるまでは頭で止めて待つ（components/play-in-view.tsx）。 */
+[data-wait="reset"] .voice-move {
+  animation: none;
+}
+[data-wait="ready"] .voice-move {
+  animation-play-state: paused;
+}
+@media print {
+  .voice-move,
+  [data-wait="ready"] .voice-move {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voice-move,
+  [data-wait="ready"] .voice-move {
+    animation: none;
+  }
+}
+
+/* 読み物の節（components/story-section.tsx）。右の先頭が一覧のときは、上の線と余白を外して、左の見出しと同じ高さから始める。 */
+@media (min-width: 1280px) {
+  .story-body > dl:first-child {
+    margin-top: 0;
+    border-top: 0;
+  }
+  .story-body > dl:first-child > div:first-child {
+    padding-top: 0;
+  }
+}
+
+/* 落書き帳（components/doodle-wall.tsx）。ますは正方形で、大きさの違う絵を、空いた所へ詰めて並べる。 */
+.doodle-wall {
+  container-type: inline-size;
+}
+.doodle-grid {
+  --cols: 4;
+  --gap: 5px;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  grid-auto-flow: dense;
+  gap: var(--gap);
+}
+.doodle-d { grid-column: span 2; }
+.doodle-n { grid-column: span 3; }
+.doodle-m { grid-area: span 2 / span 2; }
+.doodle-h { grid-area: span 3 / span 2; }
+.doodle-x { grid-area: span 3 / span 4; } /* スマホでは幅いっぱい。3ます幅だと、横に1ますの隙間が残る */
+.doodle-w { grid-area: span 2 / span 4; }
+.doodle-l { grid-area: span 3 / span 3; }
+.doodle-g { grid-area: span 2 / span 4; }
+@media (min-width: 640px) {
+  .doodle-grid { --cols: 6; --gap: 6px; }
+  .doodle-x { grid-area: span 2 / span 3; }
+  .doodle-g { grid-area: span 3 / span 6; }
+}
+@media (min-width: 768px) {
+  .doodle-grid { --cols: 8; --gap: 8px; }
+}
+@media (min-width: 1024px) {
+  .doodle-grid { --cols: 12; }
+}
+/* 種類で絞り込んだ時の並び。どの行も、絵の形のまま高さをそろえて、端まで埋める。 */
+.doodle-rows {
+  --row: 108px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.doodle-rows > li {
+  flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--row));
+  min-width: 0;
+  max-width: calc(var(--r) * var(--row) * 2.2); /* 1 枚だけの行で、縦長の絵が大きくなりすぎないように */
+}
+.doodle-rows::after {
+  content: "";
+  flex: 100000 1 0;
+}
+.doodle-rows .doodle-tile {
+  height: auto;
+  aspect-ratio: var(--r);
+}
+@media (min-width: 768px) {
+  .doodle-rows { --row: 190px; gap: 10px; }
+}
+/* サイ図鑑の「うちのサイのうつりかわり」。高さのそろった行に、説明を添えて並べる。 */
+.sai-rows {
+  --row: 120px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 12px;
+}
+.sai-rows > li {
+  flex: 0 1 max(132px, calc(var(--r) * var(--row)));
+  min-width: 0;
+}
+.sai-rows img {
+  width: 100%;
+  height: var(--row);
+  border-radius: 8px;
+  object-fit: contain;
+  background: rgb(37 99 235 / 0.05);
+  box-shadow: 0 0 0 1px rgb(37 99 235 / 0.14);
+}
+@media (min-width: 768px) {
+  .sai-rows { --row: 190px; gap: 28px 16px; }
+}
+.doodle-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  cursor: zoom-in;
+}
+.doodle-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(37 99 235 / 0.14);
+}
+.doodle-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.doodle-tile:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .doodle-tile:hover img { transform: scale(1.06); }
+}
+.doodle-dialog {
+  width: min(94vw, 860px);
+  max-width: none;
+  max-height: 92svh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.doodle-dialog::backdrop {
+  background: rgb(15 23 42 / 0.78);
+}
+html:has(.doodle-dialog[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .doodle-tile img { transition: none; }
+  .doodle-tile:hover img { transform: none; }
 }

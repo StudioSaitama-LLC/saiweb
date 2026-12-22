@@ -12,7 +12,7 @@ Studio Saitama corporate site generated from v0.dev and exported as a static Nex
 ## Key commands
 
 - `npm run dev` - Next.js dev server
-- `npm run build` - static export build
+- `npm run build` - build the subset Japanese fonts (`scripts/build-fonts.mjs`), then static export build
 - `npm start` - Next.js start
 - `npm run lint` - Next lint
 - `npm run optimize-images` - run `scripts/optimize-images.mjs`

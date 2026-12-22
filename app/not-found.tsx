@@ -17,7 +17,7 @@ export default function NotFound() {
         <div className="max-w-7xl mx-auto px-6 pt-40 pb-24">
           <p className="hilowave-text text-left text-[clamp(40px,16vw,200px)]">404</p>
           <h1 className="mt-8 text-[24px] md:text-[36px] text-blue-500 font-bold japanese-text">ページが見つかりません</h1>
-          <p className="mt-6 text-base md:text-lg text-neutral-800 japanese-text font-medium">
+          <p className="mt-6 font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
             お探しのページは移動したか、削除された可能性があります。
           </p>
           <div className="mt-10">

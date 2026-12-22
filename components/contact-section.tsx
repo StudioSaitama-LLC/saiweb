@@ -1,24 +1,20 @@
-"use client"
+import { COMPANY } from "@/lib/site"
 
-import type React from "react"
+// 送り先は Formspree（外部のフォームのサービス）。name は、届くメールの項目名になる。
+// autoComplete は、ブラウザが覚えている名前・会社名・メールアドレスを入れられるようにするため。
+const FIELDS = [
+  { id: "name", label: "お名前", type: "text", required: true, autoComplete: "name", placeholder: "例：埼玉 太郎" },
+  { id: "company", label: "会社名・団体名", type: "text", required: false, autoComplete: "organization", placeholder: "例：株式会社〇〇" },
+  { id: "email", label: "メールアドレス", type: "email", required: true, autoComplete: "email", placeholder: "your@email.com" },
+  { id: "title", label: "件名", type: "text", required: true, autoComplete: "off", placeholder: "例：AIの活用について" },
+] as const
 
-import { useState } from "react"
+const labelClass = "block text-lg font-medium text-blue-600 mb-3 japanese-text"
+const inputClass =
+  "w-full px-4 py-3 rounded-lg border border-blue-500 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white bg-opacity-80"
+const linkClass = "text-blue-700 underline underline-offset-4 hover:text-blue-800"
 
 export default function ContactSection() {
-  const [formData, setFormData] = useState({
-    email: "",
-    title: "",
-    content: "",
-  })
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }))
-  }
-
   return (
     <div id="contact" className="hero-gradient py-24 snap-start">
       <div className="max-w-7xl mx-auto px-6">
@@ -30,54 +26,48 @@ export default function ContactSection() {
         <div className="max-w-4xl mx-auto">
           <div className="nav-pill rounded-3xl p-8 md:p-12">
             <form action="https://formspree.io/f/xgvyoboy" method="POST" className="space-y-8">
-              {/* Email Field */}
+              {FIELDS.map((field) => (
+                <div key={field.id}>
+                  <label htmlFor={field.id} className={labelClass}>
+                    {field.label}
+                    {field.required ? null : <span className="ml-2 text-sm text-gray-600">任意</span>}
+                  </label>
+                  <input
+                    type={field.type}
+                    id={field.id}
+                    name={field.id}
+                    required={field.required}
+                    autoComplete={field.autoComplete}
+                    placeholder={field.placeholder}
+                    className={inputClass}
+                  />
+                </div>
+              ))}
               <div>
-                <label htmlFor="email" className="block text-lg font-medium text-blue-600 mb-3 japanese-text">
-                  メールアドレス
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  className="w-full px-4 py-3 rounded-lg border border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white bg-opacity-80"
-                  placeholder="your@email.com"
-                />
-              </div>
-
-              {/* Title Field */}
-              <div>
-                <label htmlFor="title" className="block text-lg font-medium text-blue-600 mb-3 japanese-text">
-                  件名
-                </label>
-                <input
-                  type="text"
-                  id="title"
-                  name="title"
-                  required
-                  className="w-full px-4 py-3 rounded-lg border border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white bg-opacity-80"
-                  placeholder="お問い合わせの件名を入力してください"
-                />
-              </div>
-
-              {/* Content Field */}
-              <div>
-                <label htmlFor="content" className="block text-lg font-medium text-blue-600 mb-3 japanese-text">
+                <label htmlFor="content" className={labelClass}>
                   お問い合わせ内容
                 </label>
-                <textarea
-                  id="content"
-                  name="content"
-                  required
-                  className="w-full px-4 py-3 rounded-lg border border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white bg-opacity-80 min-h-[120px]"
-                  placeholder="お問い合わせ内容を入力してください"
-                />
+                <textarea id="content" name="content" required placeholder="お問い合わせ内容を入力してください" className={`${inputClass} min-h-[160px]`} />
               </div>
+
+              <p className="font-japanese font-normal text-sm leading-[1.75] text-gray-700">
+                いただいた情報は、お返事と、ご相談への対応のために使います。くわしくは
+                <a href="/company/#contact-privacy" className={linkClass}>
+                  お問い合わせでいただいた情報について
+                </a>
+                をご覧ください。
+              </p>
 
               <button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white text-lg font-bold py-4 rounded-full transition-colors duration-300">
                 送信
               </button>
             </form>
+            <p className="mt-6 text-center font-japanese font-normal text-sm leading-[1.75] text-gray-700">
+              メールでもご連絡いただけます：
+              <a href={`mailto:${COMPANY.email}`} className={linkClass}>
+                {COMPANY.email}
+              </a>
+            </p>
           </div>
         </div>
       </div>

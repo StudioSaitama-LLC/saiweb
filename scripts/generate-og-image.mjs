@@ -16,7 +16,8 @@ const svg = `
   <rect width="${width}" height="${height}" fill="url(#bg)"/>
   <text x="80" y="260" font-family="sans-serif" font-weight="800" font-size="96" fill="#3B82F6" letter-spacing="-2">STUDIO</text>
   <text x="80" y="380" font-family="sans-serif" font-weight="800" font-size="96" fill="#3B82F6" letter-spacing="-2">SAITAMA</text>
-  <text x="80" y="460" font-family="sans-serif" font-weight="400" font-size="28" fill="#64748b">AI × Creative で、スモールチームの突破口をつくる</text>
+  <text x="80" y="452" font-family="sans-serif" font-weight="400" font-size="28" fill="#64748b">これまでの「仕事」は、もうAIに任せればいい。</text>
+  <text x="80" y="496" font-family="sans-serif" font-weight="400" font-size="28" fill="#64748b">気のいい仲間と喋るところから、仕事をつくる会社です。</text>
   <text x="80" y="560" font-family="sans-serif" font-weight="400" font-size="20" fill="#94a3b8">studiosaitama.com</text>
 </svg>`;
 

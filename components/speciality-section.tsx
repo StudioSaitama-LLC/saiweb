@@ -1,30 +1,8 @@
-"use client"
-
-import { useState } from "react"
 import { SERVICES } from "@/lib/site"
 
 export function SpecialitySection() {
-  // 各カテゴリの単語リスト（会社概要のページと同じ一覧を使う）
-  const abilityCategories = SERVICES;
-
-  // 選択状態を管理（Setで管理）
-  const [selected, setSelected] = useState<Set<string>>(new Set());
-
-  // クリック時のトグル関数
-  const handleToggle = (word: string) => {
-    setSelected(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(word)) {
-        newSet.delete(word);
-      } else {
-        newSet.add(word);
-      }
-      return newSet;
-    });
-  };
-
   return (
-    <section className="w-full max-w-7xl mx-auto px-6 mt-32 mb-32">
+    <section id="speciality" className="w-full max-w-7xl mx-auto px-6 mt-32 mb-32 scroll-mt-28">
       <h2 className="font-extrabold text-left text-[#3B82F6] leading-[0.8] tracking-[-0.02em] font-inter text-[clamp(40px,16vw,256px)]">SPECIALITY</h2>
       <div className="text-[20px] sm:text-[24px] md:text-[36px] text-blue-500 mt-8 font-bold japanese-text">現場でブリコラージュし、領域を跨いでサイ適を描く</div>
 
@@ -52,44 +30,39 @@ export function SpecialitySection() {
             その特性こそが時代を動かす力になると信じている。
           </p>
         </div>
-        {/* POWER: AI COLLABORATION */}
+        {/* POWER: BEYOND “WORK” */}
         <div className="rounded-2xl p-10 bg-[#2563eb] text-white flex flex-col h-full shadow-xl relative">
           <span className="absolute -top-5 left-6 bg-white text-[#2563eb] font-extrabold text-lg px-6 py-2 rounded-full shadow-md border-2 border-[#2563eb] select-none" style={{letterSpacing: '0.08em'}}>POWER</span>
-          <h3 className="font-extrabold text-3xl mb-4 tracking-tight text-white mt-4">AI COLLABORATION</h3>
-          <div className="text-lg font-semibold mb-2 mt-2 text-white">AIとの協働が、組織の手を広げる</div>
+          <h3 className="font-extrabold text-3xl mb-4 tracking-tight text-white mt-4">BEYOND “WORK”</h3>
+          <div className="text-lg font-semibold mb-2 mt-2 text-white">決まった業務は、AIに任せてなくす</div>
           <div className="border-t-2 border-white/40 my-3 w-12" />
           <p className="whitespace-pre-line text-base leading-relaxed text-white">
-            AIを中心に、構造の再設計を推し進める。
-            式や仕組みを根本から組み替え、柔軟で多様な課題解決に挑む。
+            そもそも要らなくなる形から、業務を組み直す。
+            空いた時間で、その会社にしかないものに向き合う。
           </p>
         </div>
       </div>
 
-      {/* ABILITY（カテゴリごとのボックス） */}
-      <div className="mt-12 space-y-8">
-        {abilityCategories.map((cat) => (
-          <div key={cat.label}>
-            <div className="text-xl font-bold text-blue-700 mb-2">{cat.label}</div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {cat.items.map((word) => (
-                <button
-                  key={word}
-                  type="button"
-                  onClick={() => handleToggle(word)}
-                  className={`rounded-xl border-2 text-base font-bold py-4 text-center transition-colors duration-200
-                    ${selected.has(word)
-                      ? 'bg-[#2563eb] text-white border-[#2563eb]'
-                      : 'bg-white text-blue-700 border-blue-400'
-                    }
-                  `}
-                >
-                  {word}
-                </button>
+      {/* 頼めることを、相手の言葉で 1 文ずつ言う。下に、実際にした仕事を並べる（それぞれのページへ飛ぶ）。 */}
+      <h3 className="mt-20 japanese-text text-[22px] md:text-[28px] leading-[1.5] text-blue-600">たとえば、こんなことを一緒にできます</h3>
+      <ul role="list" className="mt-8 grid grid-cols-1 gap-x-14 border-t border-blue-500/25 md:grid-cols-2">
+        {SERVICES.map((area) => (
+          <li key={area.label} className="border-b border-blue-500/25 py-8">
+            <p className="font-inter text-[13px] font-bold text-blue-700">{area.label}</p>
+            <h4 className="mt-2 japanese-text text-[20px] md:text-[24px] leading-[1.5] text-blue-600 [word-break:auto-phrase]">{area.ask}</h4>
+            <ul role="list" className="mt-4">
+              {area.examples.map((ex) => (
+                <li key={ex.slug}>
+                  <a href={`/projects/${ex.slug}/`} className="group flex min-h-[44px] flex-wrap items-baseline gap-x-3 py-1.5 font-japanese font-normal text-[15px] md:text-[16px] leading-[1.7] text-slate-800">
+                    <span className="underline decoration-blue-300 underline-offset-4 group-hover:text-blue-700 group-hover:decoration-blue-600">{ex.text}</span>
+                    <span className="text-[13px] text-blue-700">{ex.who}</span>
+                  </a>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   )
-} 
+}
