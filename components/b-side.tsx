@@ -2,7 +2,7 @@ import { DOODLES } from "@/lib/doodles"
 import { BSIDE_PAGES } from "@/lib/site"
 
 // 落書き帳の札に敷きつめる絵（lib/doodles.ts の id）。
-const MOSAIC = ["saibo-hero", "dragon-pop", "rhino-line", "hats-color", "rhino-orange", "newyear-flat", "saibo-sun", "rhino-yellow", "oarfish", "logo-spiral", "old-angler", "sauna-magic"]
+const MOSAIC = ["kaiju-namigaro", "rhino-line", "icon-3", "hand-2", "saibo-hero", "fish-leap", "pencil-beast", "rhino-psyche-1", "ball-12", "icon-5", "oarfish", "rhino-orange"]
 
 function Mosaic() {
   const tiles = MOSAIC.flatMap((id) => DOODLES.find((d) => d.id === id) ?? [])

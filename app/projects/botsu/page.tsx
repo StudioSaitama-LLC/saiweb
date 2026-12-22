@@ -15,7 +15,7 @@ const PATH = "/projects/botsu/"
 const NAME = "没企画シリーズ"
 const PARENTS = [{ path: PROJECTS_PATH, name: "取り組み・実績" }]
 const TITLE = `${COMPANY.name}の${NAME}｜やってみて、やめたこと`
-const DESCRIPTION = `${COMPANY.name}が、やってみてやめた企画と、つくらずに終わった案の記録です。電話一本の相談「テレワークかとちゃん」、釣り占いアプリ、寿司屋のカウンターのような和竿の店。2020年から年ごとに、どこまでやったかを書いています。`
+const DESCRIPTION = `${COMPANY.name}が、やってみてやめた企画と、つくらずに終わった案の記録です。電話一本の相談「テレワークかとちゃん」、釣り占いアプリ、餌木神社、寿司屋のカウンターのような和竿の店。2020年から年ごとに、どこまでやったかを書いています。`
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
 

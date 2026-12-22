@@ -2,18 +2,18 @@ import { DOODLES } from "@/lib/doodles"
 
 // 会社のサイの移り変わり。絵は lib/doodles.ts の id で選ぶ（年の順）。
 const STEPS: { id: string; when: string; text: string; focus?: string }[] = [
+  { id: "rhino-2019", when: "2019.5", text: "会社をつくった月の資料にいたサイ" },
   { id: "saibo-sun", when: "2019.8", text: "サイのツノをかぶった少年、初代の「サイ坊」", focus: "78% 50%" },
-  { id: "iine-sai", when: "2020.4", text: "「イイねを押すと増えるサイ」の、最初の1匹" },
-  { id: "site-2020", when: "2020.5", text: "会社のサイトの表紙のサイ" },
-  { id: "figure-wood", when: "2020.10", text: "木彫りのサイと、石のサイ" },
-  { id: "hats-color", when: "2022.1", text: "サイのツノの帽子" },
-  { id: "dragon-bold", when: "2023.12", text: "辰年の年賀状の案" },
-  { id: "logo-spiral", when: "2024.12", text: "うずまきのロゴの案" },
-  { id: "newyear-flat", when: "2024.12", text: "釣りをする、年賀状のサイ" },
+  { id: "rhino-neon", when: "2020.4", text: "蛍光色の、太い線" },
+  { id: "rhino-blue", when: "2020.5", text: "会社のサイトの表紙の案" },
+  { id: "sauna-sugoi", when: "2021.2", text: "サウナの丸いしるし" },
+  { id: "rhino-psyche-1", when: "2022.11", text: "AIに描かせた、うずまき" },
+  { id: "rhino-card", when: "2024.11", text: "名刺のサイ" },
+  { id: "newyear-flat", when: "2024.12", text: "年賀状のサイ" },
   { id: "rhino-line", when: "2025.4", text: "線だけで描いたサイ" },
-  { id: "horn-sunset", when: "2025.5", text: "夕日に浮かぶサイ" },
+  { id: "toy-orange", when: "2025.5", text: "透明なおもちゃ" },
+  { id: "newyear-horse", when: "2025.12", text: "競馬場を駆ける、午年のサイ" },
   { id: "saibo-hero", when: "2026.6", text: "AIエージェントになった「サイ坊」" },
-  { id: "rhino-yellow", when: "2026.6", text: "子どものサイ" },
 ]
 
 export default function RhinoHistory() {

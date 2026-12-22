@@ -115,7 +115,7 @@ export const WAZAO_LOG: WazaoYear[] = [
     text: "渓流ルアー用の和竿「Inheritor」の受注生産を始めました。庄内の磯、貴船の川床、高浜の祭りと、竿を持って土地の行事にも加わっています。",
     cover: cover("2025", "渓流ルアー用の和竿Inheritor。握りと、継ぐ前の3本"),
     items: [
-      { id: "2025-fes", date: "2025.1.17–19", kind: "出展", head: "釣りフェス2025に出展", text: "石垣島のエギ、燕の煙管、秋田の天然の釣り糸など、訪ねた土地の道具を標本のように並べました。真ん中には、自社で持つサイの彫刻「水月〜シロサイ〜」を立てました。", place: "パシフィコ横浜", links: [{ label: "彫刻の話", href: "/news/suigetsu-ritz-carlton-tokyo/" }], image: ph("2025-fes", "木の箱に納めた煙管の道具と、編んだ籠") },
+      { id: "2025-fes", date: "2025.1.17–19", kind: "出展", head: "釣りフェス2025に出展", text: "石垣島のエギ、燕の煙管、秋田の天然の釣り糸など、訪ねた土地の道具を標本のように並べました。真ん中には、自社で持つサイの彫刻「水月〜シロサイ〜」を立てました。", place: "パシフィコ横浜", links: [{ label: "彫刻の話と写真", href: "/news/suigetsu-ritz-carlton-tokyo/" }], image: ph("2025-fes", "木の箱に納めた煙管の道具と、編んだ籠") },
       { id: "2025-inheritor", date: "2025.2", kind: "商品", head: "「Inheritor」の受注生産を始める", text: "2021年に最初の竿の受注を始めてから4年、開発を重ねた渓流ルアー用の和竿です。職人の手づくりで、月に3本まで受けています。", links: [...site("editorials/mountain-stream-lure"), ...pr("12")], image: ph("2025-inheritor", "Inheritorの、漆で仕上げた竹の節") },
       { id: "2025-digit", date: "2025.2", kind: "掲載", head: "Dig-itに掲載", text: "Inheritorの受注生産の開始が記事になりました。", links: [{ label: "Dig-itの記事", href: "https://dig-it.media/lightning/article/859135/" }] },
       { id: "2025-shonai", date: "2025.5.4", kind: "協働", head: "第一回 庄内竿釣り大会の企画に参加", text: "地元の会が開いた、庄内竿でクロダイを狙う大会です。かつて藩士が武芸として釣りを競った磯に立ちました。", place: "山形県鶴岡市", image: ph("2025-shonai", "夜明けの磯に立てた、長い庄内竿") },

@@ -233,6 +233,46 @@ const REALITY: DiagramSpec = {
   },
 }
 
+// 現実科学研究所: 軸になる言葉から趣意書をつくり、そこから立ち上げの言葉をそろえる。
+const REALITY_MANIFEST: DiagramSpec = {
+  id: "reality-manifest",
+  title: "「意志と責任」から、研究所の開設まで",
+  wide: {
+    w: 900, h: 236,
+    zones: [{ x: 496, y: 1, w: 214, h: 226, label: "趣意書に合わせて整える" }],
+    nodes: [
+      { id: "axis", x: 1, y: 66, w: 196, h: 108, icon: Quote, label: "意志と責任", sub: ["いちばん大切にする", "ことを、言葉にする"], tone: "person" },
+      { id: "doc", x: 244, y: 66, w: 206, h: 108, icon: FileText, label: "設立趣意書", sub: ["スタジオサイタマが第1稿", "藤井氏が仕上げる"], tone: "system" },
+      { id: "press", x: 511, y: 40, w: 184, h: 50, icon: Newspaper, label: "プレスリリース", tone: "system" },
+      { id: "top", x: 511, y: 100, w: 184, h: 50, icon: Globe, label: "トップページ", tone: "system" },
+      { id: "page", x: 511, y: 160, w: 184, h: 50, icon: BookOpen, label: "趣意書のページ", tone: "system" },
+      { id: "open", x: 757, y: 66, w: 142, h: 108, icon: LibraryBig, label: "開設", sub: ["2026年7月"], tone: "goal" },
+    ],
+    edges: [
+      { points: [[197, 120], [242, 120]] },
+      { points: [[450, 120], [494, 120]] },
+      { points: [[710, 120], [755, 120]] },
+    ],
+  },
+  narrow: {
+    w: 342, h: 560,
+    zones: [{ x: 1, y: 229, w: 290, h: 206, label: "趣意書に合わせて整える" }],
+    nodes: [
+      { id: "axis", x: 1, y: 1, w: 290, h: 72, icon: Quote, label: "意志と責任", sub: ["いちばん大切にすることを、言葉にする"], tone: "person" },
+      { id: "doc", x: 1, y: 105, w: 290, h: 92, icon: FileText, label: "設立趣意書", sub: ["スタジオサイタマが第1稿を書き、", "藤井氏が仕上げる"], tone: "system" },
+      { id: "press", x: 17, y: 265, w: 258, h: 46, icon: Newspaper, label: "プレスリリース", tone: "system" },
+      { id: "top", x: 17, y: 319, w: 258, h: 46, icon: Globe, label: "トップページ", tone: "system" },
+      { id: "page", x: 17, y: 373, w: 258, h: 46, icon: BookOpen, label: "趣意書のページ", tone: "system" },
+      { id: "open", x: 1, y: 467, w: 290, h: 72, icon: LibraryBig, label: "開設", sub: ["2026年7月"], tone: "goal" },
+    ],
+    edges: [
+      { points: [[146, 73], [146, 103]] },
+      { points: [[146, 197], [146, 227]] },
+      { points: [[146, 435], [146, 465]] },
+    ],
+  },
+}
+
 // 埼玉のAI: 業務はAIへ、人はその先へ。
 const AI_BEYOND: DiagramSpec = {
   id: "ai-beyond",
@@ -487,7 +527,7 @@ function ManakaWords() {
   )
 }
 
-export type DiagramKey = "toei-publish" | "manaka-words" | "manaka-voice" | "manaka-update" | "infas-sales" | "ai-beyond" | "saibo-job" | "saibo-cycle" | "voice-hub" | "benten-flow" | "reality-flow" | "sauna-rooftop" | "sauna-map"
+export type DiagramKey = "toei-publish" | "manaka-words" | "manaka-voice" | "manaka-update" | "infas-sales" | "ai-beyond" | "saibo-job" | "saibo-cycle" | "voice-hub" | "benten-flow" | "reality-flow" | "reality-manifest" | "sauna-rooftop" | "sauna-map"
 
 export default function ProjectDiagram({ name }: { name: DiagramKey }) {
   switch (name) {
@@ -501,6 +541,8 @@ export default function ProjectDiagram({ name }: { name: DiagramKey }) {
       return <Diagram spec={BENTEN} alt="Bentenは、会議・音声デバイス・チャットの記録をデータにし、人の主観や暗黙知を拾って知識としてため、AIが現場の仕事に生かせるようにする。スタジオサイタマは業務委託を受けて、企画と設計、開発、使い始めの案内、改善を支援する。" />
     case "reality-flow":
       return <Diagram spec={REALITY} alt="それまでのサイトのレクチャーの記録87本は、見た目とURLを変えずに新しいサイトへ引き継いだ。新しい記事は、運営メンバーが原稿と画像を渡すとAIがページをつくり、人が確かめてから公開する。" />
+    case "reality-manifest":
+      return <Diagram spec={REALITY_MANIFEST} alt="はじめに、いちばん大切にすることを「意志と責任」という言葉にした。それをもとに設立趣意書をつくり、スタジオサイタマが第1稿を書き、藤井氏が仕上げた。プレスリリース、トップページ、趣意書のページの言葉を趣意書に合わせて整え、2026年7月に研究所が開設された。" />
     case "ai-beyond":
       return <Diagram spec={AI_BEYOND} alt="集める、まとめる、つくる、知らせるといった決まった処理をAIに任せる。空いた時間で、まだ言葉になっていないものが出てくる会話や場をつくる。人は、会社だけが持つ感覚、現場の人しか知らない事情、判断の機微、無駄に見える話に向き合う。言葉になったものが、AIの新しい手がかりになる。" />
     case "saibo-job":

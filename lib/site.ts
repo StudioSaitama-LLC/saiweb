@@ -61,8 +61,8 @@ export const AI_PAGES = [
 // トップの節・それぞれのページの終わりの「ほかのB面」・メニュー・フッターが、この一覧を使う。
 export const BSIDE_PAGES = [
   { path: "/ai/lab/", name: "勝手に開発シリーズ", text: "頼まれていないのにつくっている、AIの実験です。リビングに置くAI、夫婦のAIどうしの取り次ぎ、途中でやめたものまで。", image: "/images/lab/workshop-room.webp" },
-  { path: "/projects/botsu/", name: "没企画シリーズ", text: "やってみて、やめた企画の記録です。釣り占いアプリ、29分で終わったたばこの企画、電話一本の「テレワークかとちゃん」。2020年から、年ごとに。", image: "/images/botsu/iine-sai-day2.webp" },
-  { path: "/rakugaki/", name: "落書き帳", text: "会社のあちこちに散らばっていた絵を集めました。2019年のサイから、サイ坊、年賀状、ロゴの案まで。", image: null },
+  { path: "/projects/botsu/", name: "没企画シリーズ", text: "やってみて、やめた企画の記録です。釣り占いアプリ、餌木神社、電話一本の「テレワークかとちゃん」。2020年から、年ごとに。", image: "/images/botsu/iine-sai-day2.webp" },
+  { path: "/rakugaki/", name: "落書き帳", text: "会社のあちこちに散らばっていた絵を集めました。2019年の最初のサイから、怪獣、魚、道具の想像図まで。", image: null },
 ] as const
 
 // 会社が自分で持つ公開の窓口だけを入れる（WAZAO-IPPON の Instagram は会社の窓口ではないので入れない）。

@@ -13,6 +13,9 @@ function Figure({ caption, children, className = "pt-2" }: { caption: string; ch
   )
 }
 
+// 魚の形（いくつかの絵で使う）。
+const FISH = "M18 50c14-22 44-26 62-8l14-12c-4 14-4 26 0 40L80 58c-18 18-48 14-62-8Z"
+
 // 2021年 青春取り戻しカンパニー
 const YOUTH = [
   ["和竿、", "釣り文化の青春を取り戻す。"],
@@ -62,6 +65,48 @@ export function SpreadBoard() {
   )
 }
 
+// 2021年 竹の繊維で竿をつくる
+const BAMBOO: { label: string; art: ReactNode }[] = [
+  { label: "竹を切る", art: <g stroke="#2f7d57" strokeWidth="5" fill="#8fd0a8"><rect x="28" y="10" width="18" height="80" rx="5" /><rect x="54" y="18" width="18" height="72" rx="5" /><path d="M28 38h18M28 64h18M54 46h18M54 70h18" /></g> },
+  { label: "繊維までほぐす", art: <g stroke="#2f7d57" strokeWidth="3.5" fill="none" strokeLinecap="round">{[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M${14 + i * 14} 12c-14 18 16 26 2 42s12 20 2 34`} />)}</g> },
+  { label: "材料にかためる", art: <g stroke="#2f7d57" strokeWidth="4" fill="#d8efdf"><path d="M50 14 86 32 50 50 14 32Z" /><path d="M14 32v34l36 18V50ZM86 32v34L50 84V50Z" /></g> },
+  { label: "竿にする", art: <g stroke="#94a3b8" strokeWidth="4" fill="none" strokeDasharray="7 7" strokeLinecap="round"><path d="M12 88C40 70 70 44 90 10" /><path d="M90 10c2 22 0 40-6 60" /></g> },
+]
+export function BambooFlow() {
+  return (
+    <Figure caption="やろうとしたことの順番。点線の所には、たどり着いていません。">
+      <ol role="list" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {BAMBOO.map((step, i) => (
+          <li key={step.label} className={`flex flex-col items-center rounded-2xl border bg-white px-3 py-5 ${i === 3 ? "border-dashed border-slate-400" : "border-blue-500/25"}`}>
+            <svg viewBox="0 0 100 100" className="h-24 w-24" aria-hidden="true">{step.art}</svg>
+            <p className={`mt-3 text-center japanese-text text-[15px] leading-[1.5] ${i === 3 ? "text-slate-600" : "text-blue-600"}`}>{i + 1}. {step.label}</p>
+          </li>
+        ))}
+      </ol>
+    </Figure>
+  )
+}
+
+
+// 2022年 NFTの会員証
+export function MemberCard() {
+  return (
+    <Figure className="max-w-[440px] pt-2" caption="会員証の想像図。当時の絵は残っていないので、今回描きました。">
+      <svg viewBox="0 0 440 276" role="img" aria-label="紺色の会員証の絵。左に和竿と魚、右に「WAZAO-IPPON 会員証」と「No.0001」の文字" className="h-auto w-full">
+        <defs><linearGradient id="member-card-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0d1b4c" /><stop offset="0.55" stopColor="#2563eb" /><stop offset="1" stopColor="#f2789f" /></linearGradient></defs>
+        <rect width="440" height="276" rx="22" fill="url(#member-card-bg)" />
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => <path key={i} d={`M-10 ${150 + i * 22}q60 -26 120 0t120 0 120 0 120 0`} fill="none" stroke="#fff" strokeOpacity="0.16" strokeWidth="2" />)}
+        <path d="M34 236C88 190 150 110 176 34" fill="none" stroke="#ffe08a" strokeWidth="6" strokeLinecap="round" />
+        <path d="M176 34c10 40 8 74-2 104" fill="none" stroke="#fff" strokeWidth="2" />
+        <g transform="translate(120 132) rotate(-60 50 50) scale(0.82)"><path d={FISH} fill="#fff" /><circle cx="33" cy="46" r="4" fill="#0d1b4c" /></g>
+        <text x="238" y="66" fill="#fff" fontSize="24" fontWeight="700">WAZAO-IPPON</text>
+        <text x="238" y="98" fill="#fff" fontSize="20" fontWeight="700">会員証</text>
+        <text x="238" y="234" fill="#fff" fontSize="26" fontWeight="700">No.0001</text>
+      </svg>
+    </Figure>
+  )
+}
+
 // 2022年 マレー語の投稿
 export function MalayPost() {
   return (
@@ -97,6 +142,93 @@ export function GoodsBoard() {
             <svg viewBox="0 0 100 100" className="h-20 w-20" aria-hidden="true" fill="none" stroke="#2563eb" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">{g.art}</svg>
             <p className="mt-2 japanese-text text-[15px] leading-[1.5] text-slate-800 [word-break:auto-phrase]">{g.name}</p>
             <p className={`mt-3 rounded-md border-2 px-2 py-1 japanese-text text-[13px] leading-[1.45] [word-break:auto-phrase] ${i < 3 ? "-rotate-3 border-[#c2410c] text-[#c2410c]" : "border-slate-400 text-slate-600"}`}>{g.verdict}</p>
+          </li>
+        ))}
+      </ul>
+    </Figure>
+  )
+}
+
+// 2022年 AIの絵で埋めるブース
+const BOOTH = [
+  { src: "/images/rakugaki/rhino-psyche-1.webp", alt: "うずまき模様の、紫とオレンジのサイの絵" },
+  { src: "/images/botsu/booth/sea-1.webp", alt: "しぶきを上げて海を泳ぐサイの、写真のような絵" },
+  { src: "/images/rakugaki/rhino-psyche-2.webp", alt: "うずまき模様の、黒いサイの絵" },
+  { src: "/images/botsu/booth/sea-2.webp", alt: "水面から顔を出したサイの、写真のような絵" },
+  { src: "/images/botsu/booth/sea-3.webp", alt: "波を分けて進むサイの、写真のような絵" },
+  { src: "/images/rakugaki/rhino-psyche-3.webp", alt: "うずまき模様の、黄色いサイの絵" },
+  { src: "/images/botsu/booth/sea-4.webp", alt: "正面から泳いでくるサイの、写真のような絵" },
+  { src: "/images/rakugaki/rhino-psyche-4.webp", alt: "うずまき模様の、緑とオレンジのサイの絵" },
+]
+export function BoothWall() {
+  return (
+    <Figure caption="その夜にAIが描いたサイから8枚。うずまき模様は社内のメンバー、海を泳ぐサイは加藤の指示です。">
+      <div className="grid grid-cols-4 gap-1 overflow-hidden rounded-2xl">
+        {BOOTH.map((b) => <img key={b.src} src={b.src} alt={b.alt} width={420} height={420} loading="lazy" decoding="async" className="aspect-square w-full object-cover" />)}
+      </div>
+    </Figure>
+  )
+}
+
+// 2023年 餌木の企画書
+const LEVELS = [
+  { lv: "Lev.01", text: "いまある薩摩と石垣の餌木を、そのまま売る。" },
+  { lv: "Lev.02", text: "大島紬や、昔のデニムを巻く。" },
+  { lv: "Lev.03", text: "布に匂いを染み込ませる。200メートル先まで飛ばす。「イカ曳きの夢を乗せて、海の彼方まで無限に飛ぶ餌木」。" },
+  { lv: "Lev.04", text: "「エギングの持つ祈り性」から考える。" },
+]
+const EGI = <><path d="M16 56C24 34 52 28 78 40c8 4 10 10 4 14-18 14-48 18-66 2Z" /><path d="M16 56 6 46M16 56 4 58M16 56 8 68" /><circle cx="70" cy="43" r="2.5" /><path d="M44 58l6 14h8l-2-16" /></>
+const PRAYERS: { name: string; art: ReactNode }[] = [
+  { name: "結界を張るロープ", art: <><path d="M16 20v66M84 20v66" /><path d="M16 34c20 16 48 16 68 0" strokeWidth="6" /><path d="M34 44l-4 12 8 2-4 14M64 44l-4 12 8 2-4 14" /></> },
+  { name: "イカと餌木の正月飾り", art: <><circle cx="50" cy="40" r="26" strokeWidth="7" strokeDasharray="9 5" /><path d="M50 28c8 8 8 20 0 28-8-8-8-20 0-28ZM44 56l-4 14M50 58v16M56 56l4 14" /><path d="M36 66 28 88M64 66l8 22" /></> },
+  { name: "釣ったイカを撮る、祠", art: <><path d="M12 40 50 14l38 26H12ZM22 40v46h56V40" /><rect x="36" y="50" width="28" height="36" /><path d="M50 56c5 5 5 12 0 18-5-6-5-13 0-18ZM46 74l-2 8M54 74l2 8" /></> },
+  { name: "数珠の玉を埋めた餌木", art: <>{EGI}<circle cx="34" cy="50" r="4" fill="#2563eb" /><circle cx="47" cy="47" r="4" fill="#2563eb" /><circle cx="60" cy="47" r="4" fill="#2563eb" /></> },
+  { name: "エギングアイドル", art: <><circle cx="50" cy="32" r="13" /><path d="M36 30c-8 2-12 10-10 20M64 30c8 2 12 10 10 20M44 45 34 70h32L56 45M34 70l-4 10h40l-4-10M42 80v10M58 80v10M58 52l16-10 6-12" /><circle cx="82" cy="26" r="4" /><path d="M14 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" /></> },
+  { name: "餌木神社", art: <><path d="M10 22c26 8 54 8 80 0M18 40h64M28 26v62M72 26v62M50 28v12" strokeWidth="5" /></> },
+]
+export function EgiPlan() {
+  return (
+    <Figure caption="2023年9月の企画書から。下の6つの絵は、言葉をもとに今回描きました。">
+      <ol role="list" className="overflow-hidden rounded-2xl border border-blue-500/25">
+        {LEVELS.map((l, i) => (
+          <li key={l.lv} className="grid gap-x-6 gap-y-1 px-5 py-4 sm:grid-cols-[6rem_1fr] sm:items-baseline md:px-7" style={{ background: ["#ffffff", "#eef4ff", "#dbe8ff", "#c3d8ff"][i] }}>
+            <span className="text-[19px] font-bold text-blue-700">{l.lv}</span>
+            <span className="font-japanese text-[15px] md:text-[16px] leading-[1.7] text-slate-800">{l.text}</span>
+          </li>
+        ))}
+        <li className="bg-[#c3d8ff] px-5 pb-6 md:px-7">
+          <ul role="list" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {PRAYERS.map((p) => (
+              <li key={p.name} className="flex flex-col items-center rounded-xl bg-white px-3 py-4 text-center">
+                <svg viewBox="0 0 100 100" className="h-20 w-20" aria-hidden="true" fill="none" stroke="#2563eb" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">{p.art}</svg>
+                <p className="mt-2 japanese-text text-[14px] leading-[1.5] text-slate-800 [word-break:auto-phrase]">{p.name}</p>
+              </li>
+            ))}
+          </ul>
+        </li>
+      </ol>
+    </Figure>
+  )
+}
+
+// 2023年 書かれなかった読み物の題
+const TITLES: { small?: string; big: string; bg: string; fg: string; accent: string; art: ReactNode }[] = [
+  { small: "エクストリーム on the ストリーム", big: "寝かしつけたら、俺は行く", bg: "#0d1b4c", fg: "#fff", accent: "#ffe08a", art: <><path d="M66 12a26 26 0 1 0 22 40 22 22 0 0 1-22-40Z" fill="#ffe08a" stroke="none" /><path d="M14 80q14-10 28 0t28 0 28 0" /></> },
+  { small: "エクストリーム on the ストリーム", big: "夕方にはお迎えに行かないといけない", bg: "#f08a4b", fg: "#1f1300", accent: "#5c2600", art: <><circle cx="50" cy="46" r="34" /><path d="M50 46V68M50 46h20" /></> },
+  { big: "海外の餌木 フィリピン編", bg: "#c81e4b", fg: "#fff", accent: "#ffd9e2", art: <><path d="M12 56c10-16 34-20 50-12 9 5 16 7 24 3-7 13-20 18-34 18-17 2-32 0-40-9z" /><circle cx="27" cy="53" r="2.5" /><path d="M27 64l4 11h8l1-9M50 53c5 6 11 6 16 2" /><path d="M86 47c-9-1-12-9-9-16M86 47c8-2 11-9 8-16M86 47V28" /></> },
+  { big: "レイクトラウト修行", bg: "#1f6f5c", fg: "#fff", accent: "#bff0df", art: <><path d="M6 60 34 22l16 22 14-16 30 32Z" /><path d="M10 74h80M22 86h56" /></> },
+  { big: "魚を使ったしめ飾り", bg: "#fff3c9", fg: "#3b2a00", accent: "#8a5a00", art: <><circle cx="50" cy="34" r="22" strokeDasharray="9 5" strokeWidth="8" /><path d="M40 54 32 90M50 56v34M60 54l8 36" /></> },
+  { big: "日本最古のリールメーカー", bg: "#dbe8ff", fg: "#0d1b4c", accent: "#1d4ed8", art: <><circle cx="46" cy="48" r="32" /><circle cx="46" cy="48" r="12" /><path d="M46 48 74 20h14M46 16v20M46 60v20M14 48h20M58 48h20" /></> },
+]
+export function TitleWall() {
+  return (
+    <Figure caption="当時の表にあったのは、題だけです。表紙の絵は、今回描きました。">
+      <ul role="list" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {TITLES.map((t) => (
+          <li key={t.big} className="flex aspect-[4/5] flex-col justify-between rounded-lg p-4 md:p-5" style={{ background: t.bg, color: t.fg }}>
+            <p className="min-h-[1.5em] japanese-text text-[12px] md:text-[13px] leading-[1.5]" style={{ color: t.accent }}>{t.small}</p>
+            <svg viewBox="0 0 100 100" className="mx-auto my-2 min-h-0 w-full flex-1" aria-hidden="true" fill="none" stroke={t.accent} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">{t.art}</svg>
+            <p className="japanese-text text-[18px] md:text-[23px] leading-[1.45] [text-wrap:balance] [word-break:auto-phrase]">{t.big}</p>
           </li>
         ))}
       </ul>

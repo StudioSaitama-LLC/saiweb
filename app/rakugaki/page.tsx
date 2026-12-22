@@ -12,8 +12,8 @@ import { COMPANY } from "@/lib/site"
 import { breadcrumbNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
 
 const NAME = "落書き帳"
-const TITLE = `${COMPANY.name}の${NAME}｜サイ、サイ坊、年賀状、ロゴの案`
-const DESCRIPTION = `${COMPANY.name}のあちこちに散らばっていたイラストと落書きを、1ページに集めました。会社のキャラクターのサイとサイ坊、年賀状、ロゴの案、サイのツノの帽子。会社をつくった2019年から、2026年までの絵と写真が並びます。`
+const TITLE = `${COMPANY.name}の${NAME}｜サイ、怪獣、魚、道具の想像図`
+const DESCRIPTION = `${COMPANY.name}のあちこちに散らばっていたイラストと落書きを、1ページに集めました。会社のキャラクターのサイとサイ坊、透明な怪獣と魚、アイコンとロゴの案、道具の想像図。会社をつくった2019年のサイから、2026年までの絵が並びます。`
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
 
@@ -34,9 +34,9 @@ export default function RakugakiPage() {
           <SubpageHeader eyebrow="DOODLE" title={`${COMPANY.name}の${NAME}`} current={NAME} />
           <div className="max-w-7xl mx-auto px-6">
             <p className="mt-8 max-w-[40em] font-japanese font-normal text-[17px] md:text-[19px] leading-[1.8] text-slate-800">
-              会社のSlackや共有ドライブ、手元のパソコンに散らばっていた絵を集めました。会社をつくった年のサイ、年賀状、ロゴの案、ドット絵のサイ坊。押すと、大きく見られます。
+              会社のSlackや共有ドライブ、手元のパソコンに散らばっていた絵を集めました。会社をつくった年のサイ、アプリのために描いた案、年賀状、鉛筆の落書き。押すと、大きく見られます。
             </p>
-            <p className={`mt-5 ${BODY_TEXT}`}>多くは、AIに描いてもらった絵です。人形や帽子の写真も、少し混ざっています。</p>
+            <p className={`mt-5 ${BODY_TEXT}`}>多くは、AIに描いてもらった絵です。道具や人形に見えるものの多くは、考えるために描いた想像図で、実物や製品ではありません。</p>
           </div>
         </div>
 

@@ -49,17 +49,32 @@ export const ARTICLES: NewsArticle[] = [
     "title": "サイの彫刻「水月〜シロサイ〜」、ザ・リッツ・カールトン東京で展示",
     "sub": "彫刻家・瀬戸優の作品。六本木のあとは横浜の釣りフェスを経て、大宮門街へ",
     "lead": "スタジオサイタマが所有する、彫刻家・瀬戸優の「水月〜シロサイ〜」が、2024年11月11日から2025年1月6日まで、東京・六本木のザ・リッツ・カールトン東京で展示されました。2021年に迎えたときは公開しておらず、広く見てもらえる、ふさわしい置き場所を探していた作品です。",
+    "image": {"src": "/images/suigetsu/ritz-front.webp", "alt": "ホテルの館内で、切り株の台に頭を下げるサイの彫刻", "width": 1000, "height": 1498},
     "sections": [
       {
-        "head": "水を飲もうと、頭を下げるサイ",
+        "head": "ホテルの明かりの中で、水を飲むサイ",
         "blocks": [
           {
+            "type": "photos",
+            "photos": [
+              {"src": "/images/suigetsu/ritz-lounge.webp", "alt": "夜のホテルの館内。木の柱と明かりの前に、切り株に載ったサイの彫刻が立つ", "caption": "ザ・リッツ・カールトン東京の館内で（2024年11月）", "width": 1600, "height": 1068, "wide": true}
+            ]
+          },
+          {
             "type": "p",
-            "text": "「水月」は、水に映る月のこと。切り株の台の上を水面に、ツノを三日月に見立てた作品です。"
+            "text": "サイは、水を飲もうと頭を下げています。「水月」は、水に映る月のこと。切り株の台の上を水面に、ツノを三日月に見立てた作品です。"
           },
           {
             "type": "p",
             "text": "題材は、2018年に最後のオスが死んだキタシロサイ。瀬戸優が、東京藝術大学大学院の修了制作としてつくりました。"
+          },
+          {
+            "type": "photos",
+            "shape": "tall",
+            "photos": [
+              {"src": "/images/suigetsu/ritz-front.webp", "alt": "シャンデリアの下で、切り株の台に口先をつけるサイの彫刻", "caption": "シャンデリアの下で", "width": 1000, "height": 1498},
+              {"src": "/images/suigetsu/ritz-face.webp", "alt": "サイの彫刻の顔。土を押した手の跡が、しわになっている", "caption": "手で押した土の跡が、そのまま皮膚のしわになっている", "width": 1000, "height": 1498}
+            ]
           }
         ]
       },
@@ -69,6 +84,12 @@ export const ARTICLES: NewsArticle[] = [
           {
             "type": "p",
             "text": "ホテルのオリジナルウイスキー「Ichiro's Malt & Grain」のラベルも、瀬戸優が手がけました。金色の地に、水を飲むサイが線で描かれています。ウイスキーをつくったのは、埼玉県秩父市の蒸溜所です。"
+          },
+          {
+            "type": "photos",
+            "photos": [
+              {"src": "/images/suigetsu/ritz-label.webp", "alt": "金色のラベルに、水を飲むサイの線画が描かれたウイスキーのボトル", "caption": "ラベルの真ん中に、サイがいる", "width": 1600, "height": 800, "wide": true}
+            ]
           }
         ]
       },
@@ -80,8 +101,20 @@ export const ARTICLES: NewsArticle[] = [
             "text": "六本木の次に、彫刻が向かったのは横浜です。2025年1月17日から19日まで、パシフィコ横浜の「釣りフェス2025」で、和竿の自社ブランド「WAZAO-IPPON」のブースに立ちました。「なんなら、釣れなくてもいい。」と書いた札の前で、各地で集めた釣り道具に囲まれていました。"
           },
           {
+            "type": "photos",
+            "photos": [
+              {"src": "/images/suigetsu/fes-booth.webp", "alt": "緑の壁に釣り道具の標本を掛けたブースの真ん中に、サイの彫刻が立つ", "caption": "釣りフェスのブースの真ん中に（2025年1月）", "width": 1600, "height": 1067, "wide": true}
+            ]
+          },
+          {
             "type": "p",
             "text": "そして2025年4月、大宮門街5階の「OMIYA ART WALL」のシンボルになりました。6月からは、作家が設計した砂と岩の台の上で、鏡の水面に顔を映しています。"
+          },
+          {
+            "type": "photos",
+            "photos": [
+              {"src": "/images/suigetsu/omiya-mirror.webp", "alt": "砂と岩の水辺に頭を下げるサイの彫刻。後ろの壁にOMIYA ART WALLの文字", "caption": "大宮門街5階、OMIYA ART WALLで（2025年6月）", "width": 1600, "height": 1068, "wide": true}
+            ]
           }
         ]
       }
