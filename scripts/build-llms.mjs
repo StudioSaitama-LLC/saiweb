@@ -19,9 +19,16 @@ const decode = (s) =>
     .replace(/&gt;/g, ">")
     .replace(/&amp;/g, "&")
 
-const pick = (html, re) => {
-  const m = html.match(re)
-  return m ? decode(m[1]).replace(/\s+/g, " ").trim() : ""
+const clean = (s) => decode(s).replace(/\s+/g, " ").trim()
+
+// <meta name="…" content="…"> の content。属性の順が入れ替わっても読めるように、タグごとに見る。
+function metaContent(html, name) {
+  for (const [tag] of html.matchAll(/<meta\b[^>]*>/g)) {
+    if (!tag.includes(`name="${name}"`)) continue
+    const m = tag.match(/\bcontent="([^"]*)"/)
+    if (m) return clean(m[1])
+  }
+  return ""
 }
 
 function graphOf(html) {
@@ -36,8 +43,8 @@ function graphOf(html) {
 async function readPage(url, site) {
   const path = url.slice(site.length)
   const html = await readFile(join(OUT, path, "index.html"), "utf8")
-  const title = pick(html, /<title>([^<]*)<\/title>/)
-  const description = pick(html, /<meta name="description" content="([^"]*)"/)
+  const title = clean(html.match(/<title[^>]*>([^<]*)<\/title>/)?.[1] ?? "")
+  const description = metaContent(html, "description")
   if (!title || !description) throw new Error(`題名か説明が無い: ${path}`)
   return { url, path, title, description, html }
 }
@@ -66,7 +73,8 @@ async function main() {
   if (!org) throw new Error("トップに会社の構造化データが無い")
 
   // 題名の終わりの「｜社名」は、一覧では繰り返しになるので外す。
-  const suffix = new RegExp(`｜${org.name}(合同会社)?(（[^）]*）)?$`)
+  const escaped = org.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+  const suffix = new RegExp(`｜${escaped}(合同会社)?(（[^）]*）)?$`)
   const label = (p) => p.title.replace(suffix, "")
   const item = (p) => link(label(p), p.url, p.description)
 
@@ -108,5 +116,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.warn(`llms.txt をつくれませんでした（公開は続けます）: ${error.message}`)
+  // 「::warning::」で始めると、GitHub Actions の実行の要約に注意として出る。
+  console.warn(`::warning::llms.txt をつくれませんでした（公開は続けます）: ${error.message}`)
 })

@@ -40,9 +40,10 @@ async function main() {
   })
   // 200 は受け取った、202 は受け取って鍵を確かめている途中。
   console.log(`IndexNow: ${urlList.length} 件を送った（HTTP ${response.status}）`)
-  if (!response.ok) console.warn((await response.text()).slice(0, 300))
+  // 「::warning::」で始めると、GitHub Actions の実行の要約に注意として出る。
+  if (!response.ok) console.warn(`::warning::IndexNow が受け取りませんでした（HTTP ${response.status}）: ${(await response.text()).slice(0, 300)}`)
 }
 
 main().catch((error) => {
-  console.warn(`IndexNow へ送れませんでした（公開は済んでいます）: ${error.message}`)
+  console.warn(`::warning::IndexNow へ送れませんでした（公開は済んでいます）: ${error.message}`)
 })
