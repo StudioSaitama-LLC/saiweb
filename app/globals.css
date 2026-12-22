@@ -576,6 +576,28 @@ dd {
 @media (min-width: 768px) {
   .doodle-rows { --row: 190px; gap: 10px; }
 }
+/* サイ図鑑の「うちのサイのうつりかわり」。高さのそろった行に、説明を添えて並べる。 */
+.sai-rows {
+  --row: 120px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 12px;
+}
+.sai-rows > li {
+  flex: 0 1 max(132px, calc(var(--r) * var(--row)));
+  min-width: 0;
+}
+.sai-rows img {
+  width: 100%;
+  height: var(--row);
+  border-radius: 8px;
+  object-fit: contain;
+  background: rgb(37 99 235 / 0.05);
+  box-shadow: 0 0 0 1px rgb(37 99 235 / 0.14);
+}
+@media (min-width: 768px) {
+  .sai-rows { --row: 190px; gap: 28px 16px; }
+}
 .doodle-tile {
   position: relative;
   display: block;

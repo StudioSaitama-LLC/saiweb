@@ -62,6 +62,7 @@ export const AI_PAGES = [
 export const BSIDE_PAGES = [
   { path: "/ai/lab/", name: "勝手に開発シリーズ", text: "頼まれていないのにつくっている、AIの実験です。リビングに置くAI、夫婦のAIどうしの取り次ぎ、途中でやめたものまで。", image: "/images/lab/workshop-room.webp" },
   { path: "/projects/botsu/", name: "没企画シリーズ", text: "やってみて、やめた企画の記録です。釣り占いアプリ、餌木神社、電話一本の「テレワークかとちゃん」。2020年から、年ごとに。", image: "/images/botsu/iine-sai-day2.webp" },
+  { path: "/zukan/", name: "サイ図鑑", text: "街で見つけたサイに、番号をつけて記録しています。カレー屋の看板、入口のマット、学園祭の窓。自社のサイのうつりかわりも、2019年から。", image: "/images/zukan/sai-001.webp" },
   { path: "/rakugaki/", name: "落書き帳", text: "会社のあちこちに散らばっていた絵を集めました。2019年の最初のサイから、怪獣、魚、道具の想像図まで。", image: null },
 ] as const
 

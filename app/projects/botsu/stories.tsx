@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { BambooFlow, BoothWall, EgiPlan, GoodsBoard, MalayPost, MemberCard, SmokeTimeline, SpreadBoard, TitleWall, YouthPoster } from "@/components/botsu-visuals"
+import { BambooFlow, BoothWall, EgiPlan, GoodsBoard, KeepCasterCards, MalayPost, MemberCard, SmokeTimeline, SpreadBoard, TitleWall, YouthPoster } from "@/components/botsu-visuals"
 import { OutLinks, Shot } from "@/components/story-parts"
 import { BODY_TEXT } from "@/components/story-section"
 
@@ -241,6 +241,21 @@ const Y2024: Story[] = [
       </>
     ),
   },
+  {
+    id: "keepcaster",
+    name: "釣りを目的にしない、釣りのカードゲーム",
+    state: "ルールの案まで",
+    since: "2024年11月",
+    body: (
+      <>
+        <p className={BODY_TEXT}>名前は「KEEP CASTER」。川と湖と海に囲まれた町で、釣りの名手「キャスター」が、魚を釣りながら、生きもののバランスを守ります。「密漁者」「ダム建設」「釣り禁止」という札もあります。</p>
+        <KeepCasterCards />
+        <p className={BODY_TEXT}>昼は、社内のメンバーが対戦の場面を書き、AIに続きのルールを書かせて遊んでいました。そのうち、加藤はAIにこう頼みます。魚どうしを戦わせるのではなく、環境や魚を守ることを、勝つ条件にできないか。</p>
+        <p className={BODY_TEXT}>夜中の2時半、ルールの案を読んだ加藤の書き込みです。「なんなら釣れなくて良いの呪縛に囚われており、そこだけ上手く回収したい」「釣るのが目的として見えない工夫が結構必要」。「なんなら釣れなくてもいい。」は、WAZAO-IPPONの合言葉です。魚を釣って点を取るゲームとは、どうしても相性が悪い。</p>
+        <p className={BODY_TEXT}>カードの案は、41枚までたまりました。製品にはなっていません。</p>
+      </>
+    ),
+  },
 ]
 
 const Y2025: Story[] = [
@@ -307,7 +322,7 @@ export const BOTSU_YEARS: { year: string; head: string; stories: Story[]; small:
   },
   {
     year: "2024",
-    head: "たばこの部屋と、生命保険",
+    head: "たばこの部屋と、釣りのカードゲームと、生命保険",
     stories: Y2024,
     small: [
       { head: "釣りのあと、そのまま働くツアー", since: "2024年1月", text: "釣り、サウナ、仮眠、仕事。この順番で1日を回る旅の案です。" },

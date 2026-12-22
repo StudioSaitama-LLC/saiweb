@@ -19,7 +19,7 @@ function Mosaic() {
 export function BSideCards({ except }: { except?: (typeof BSIDE_PAGES)[number]["path"] }) {
   const pages = BSIDE_PAGES.filter((page) => page.path !== except)
   return (
-    <ul role="list" className={`grid grid-cols-1 gap-6 ${pages.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2"}`}>
+    <ul role="list" className={`grid grid-cols-1 gap-6 ${pages.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-4"}`}>
       {pages.map((page) => (
         <li key={page.path} className="group relative flex flex-col overflow-hidden rounded-2xl border border-blue-500/25 bg-white transition-colors hover:border-blue-500">
           <div className="aspect-[4/3] overflow-hidden border-b border-blue-500/15">
@@ -51,7 +51,7 @@ export function BSideSection() {
       </h2>
       <p className="mt-8 text-[20px] sm:text-[24px] md:text-[36px] text-blue-500 font-bold japanese-text [word-break:auto-phrase]">仕事になる前のもの、ならなかったもの。</p>
       <p className="mt-8 max-w-[40em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
-        レコードのB面のように、表の実績には並ばないものを置いています。頼まれていない実験、途中でやめた企画、あちこちにたまった落書き。
+        レコードのB面のように、表の実績には並ばないものを置いています。頼まれていない実験、途中でやめた企画、街で見つけたサイ、あちこちにたまった落書き。
       </p>
       <div className="mt-14">
         <BSideCards />

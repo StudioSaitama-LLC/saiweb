@@ -18,7 +18,7 @@ export const WAZAO_LOG: WazaoYear[] = [
     year: "2020",
     head: "渓流から、和竿へ",
     text: "渓流釣りに通ううちに、埼玉県川口市の和竿師と出会いました。竹の竿でルアーを投げてみるところから、すべてが始まります。",
-    cover: cover("2020", "渓流の岩の上に置いた、竹の和竿と赤いリール"),
+    cover: cover("2020", "渓流の岩の上に置いた、和竿と赤いリール"),
     items: [
       { id: "2020-hokkaido", date: "2020.9", kind: "釣り行", head: "秋の北海道へ、1回目の旅", text: "リールを付けた布袋竹の和竿で、渓流のルアー釣りを試しました。この後、北海道へは毎年通うことになります。", place: "北海道", image: ph("2020-iwana", "渓流の浅瀬に並べた、イワナと竹の和竿") },
       { id: "2020-ig", date: "2020.9.18", kind: "発信", head: "Instagramを始める", text: "最初の投稿は、渓流の動画「都市から川へ」。", links: [{ label: "WAZAO-IPPONのInstagram", href: "https://www.instagram.com/wazaoippon/" }] },

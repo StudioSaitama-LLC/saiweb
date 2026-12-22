@@ -265,3 +265,28 @@ export function SmokeTimeline() {
     </Figure>
   )
 }
+
+// 2024年 カードゲーム KEEP CASTER
+const CARDS: { name: string; note?: string; bg: string; art: ReactNode }[] = [
+  { name: "浮きスプーンの謎", note: "餌釣りなのか、ルアーフィッシングなのか、ウキ釣りなのか。（中略）よくわからない。", bg: "#2b6cb0", art: <><ellipse cx="60" cy="46" rx="15" ry="28" fill="#e2e8f0" /><circle cx="60" cy="26" r="4" fill="#2b6cb0" /><path d="M60 74c0 14 14 14 14 3" stroke="#fff" strokeWidth="3" fill="none" /><text x="92" y="40" fontSize="30" fontWeight="700" fill="#ffe08a">?</text><text x="14" y="66" fontSize="22" fontWeight="700" fill="#ffe08a">?</text></> },
+  { name: "宇宙からの導き", bg: "#1e1b4b", art: <><circle cx="60" cy="40" r="20" fill="#f2789f" /><ellipse cx="60" cy="40" rx="38" ry="9" fill="none" stroke="#ffe08a" strokeWidth="4" transform="rotate(-18 60 40)" />{[[14, 16], [104, 18], [20, 70], [98, 72], [80, 10]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="2.4" fill="#fff" />)}<path d="M60 62v30" stroke="#fff" strokeWidth="2" strokeDasharray="4 5" /></> },
+  { name: "アキアジ（ブナ毛モード）", note: "3年の時を経て、故郷に戻ってきた鮭。どれだけ体力を減らしても、遡上することをやめない。", bg: "#7a2e3a", art: <><path d="M0 24q15-10 30 0t30 0 30 0 30 0M0 84q15-10 30 0t30 0 30 0 30 0" stroke="#bfdbfe" strokeWidth="4" fill="none" /><g transform="translate(8 -2) rotate(-14 50 50)"><path d={FISH} fill="#d97757" /><path d="M36 38c4 8 4 16 0 24M50 34c4 10 4 20 0 32M64 36c4 8 4 18 0 28" stroke="#5c1a24" strokeWidth="4" fill="none" /><circle cx="28" cy="47" r="3.5" fill="#fff" /></g></> },
+  { name: "竿鬼の一振り", bg: "#9b1c31", art: <><path d="M16 92C44 70 84 40 106 8" stroke="#ffe08a" strokeWidth="6" strokeLinecap="round" fill="none" /><path d="M36 58c0-16 10-24 22-24s22 8 22 24-10 24-22 24-22-8-22-24Z" fill="#fff" /><path d="M40 40 34 20l14 14M76 40l6-20-14 14" fill="#ffe08a" /><path d="M46 54l8 4M70 54l-8 4M48 70c6 5 14 5 20 0" stroke="#9b1c31" strokeWidth="3.5" strokeLinecap="round" fill="none" /></> },
+  { name: "素人の竹竿", bg: "#3f6b3a", art: <><path d="M18 90 C38 66 34 58 58 48 S86 28 100 12" stroke="#e7d28a" strokeWidth="8" strokeLinecap="round" fill="none" /><path d="M33 68l10 5M56 44l5 10M80 30l6 8" stroke="#3f6b3a" strokeWidth="3" /><path d="M100 12c4 22-4 40 2 62" stroke="#fff" strokeWidth="2" fill="none" /><path d="M96 74h12l-2 14h-8Z" fill="#8b5e34" /></> },
+  { name: "鮭の大介", note: "コインを3回投げて、表が出た数だけ、場のサポート札を捨てる。", bg: "#c2541b", art: <><g transform="translate(6 -2) scale(1.08)"><path d={FISH} fill="#ffd2b8" /><path d="M34 60c12 6 26 4 38-6" stroke="#c2541b" strokeWidth="3" fill="none" /><circle cx="33" cy="46" r="3.5" fill="#3b1300" /></g><path d="M44 22l6-12 8 9 8-9 6 12Z" fill="#ffe08a" /></> },
+]
+export function KeepCasterCards() {
+  return (
+    <Figure caption="41枚の案から、6枚。カードの絵は残っていないので、名前をもとに今回描きました。「鮭の大介」の文は、短く直しています。">
+      <ul role="list" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {CARDS.map((c) => (
+          <li key={c.name} className="flex flex-col rounded-xl border-[5px] border-[#e9c46a] p-2.5" style={{ background: c.bg }}>
+            <p className="rounded-md bg-white/95 px-2 py-1.5 japanese-text text-[14px] md:text-[16px] leading-[1.4] text-slate-900">{c.name}</p>
+            <svg viewBox="0 0 120 100" className="my-2 w-full flex-1 rounded-md bg-black/15" aria-hidden="true">{c.art}</svg>
+            <p className="min-h-[5.4em] rounded-md bg-white/90 px-2 py-1.5 font-japanese text-[12px] leading-[1.55] text-slate-800">{c.note ?? <span className="text-slate-500">（説明は、空欄のまま）</span>}</p>
+          </li>
+        ))}
+      </ul>
+    </Figure>
+  )
+}

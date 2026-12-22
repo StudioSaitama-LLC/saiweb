@@ -44,6 +44,7 @@ export default function RakugakiPage() {
           <h2 id="sai" className="scroll-mt-28 japanese-text text-[21px] md:text-[26px] text-blue-600">サイのうつりかわり</h2>
           <p className={`mt-3 ${BODY_TEXT}`}>会社のしるしは、ずっとサイです。描くたびに、姿が変わってきました。</p>
           <div className="mt-8"><RhinoHistory /></div>
+          <p className="mt-6"><a href="/zukan/#uchi" className="inline-flex min-h-[44px] items-center japanese-text text-[15px] md:text-[16px] text-blue-600 underline underline-offset-4 hover:text-blue-700">サイ図鑑で、年ごとに全部見る</a></p>
         </section>
 
         <section aria-labelledby="all" className="pt-20">

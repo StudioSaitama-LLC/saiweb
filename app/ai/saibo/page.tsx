@@ -47,7 +47,7 @@ const HISTORY: { when: string; head: string; text: string; look?: "before" | "no
     head: "X（当時はTwitter）で鳴きはじめる",
     text: "最初のあいさつは「こんにちは！サイ坊です。埼玉のサウナを盛り上げるために生まれました！」。渋谷の屋上で開いた自社のサウナ「ツカノマノスゴイサウナ」も、サイ坊が知らせました。その後、発言は少しずつ減り、長い冬眠に入ります。",
     look: "before",
-    more: { label: "サイの絵のうつりかわりを、落書き帳で見る", href: "/rakugaki/" },
+    more: { label: "サイの絵のうつりかわりを、サイ図鑑で見る", href: "/zukan/" },
   },
   {
     when: "2025年の春",
