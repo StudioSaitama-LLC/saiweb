@@ -8,7 +8,7 @@ import ProjectDiagram from "@/components/project-diagrams"
 import { SaiboPose, SaiboWave } from "@/components/saibo-figure"
 import StepLog from "@/components/step-log"
 import StorySection, { BODY_TEXT } from "@/components/story-section"
-import { SAIBO_STEPS } from "@/lib/saibo-steps"
+import { SAIBO_CHANGES_TOTAL, SAIBO_CHANGES_UNTIL, SAIBO_STEPS } from "@/lib/saibo-steps"
 import { AI_PAGES, COMPANY, SITE_URL } from "@/lib/site"
 import { ORG_ID, breadcrumbNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
 
@@ -168,7 +168,7 @@ export default function SaiboPage() {
 
         <StorySection id="steps" no="02" head="毎日、少しずつ変わってきた">
           <p className={BODY_TEXT}>
-            サイ坊は、一度つくって終わりではありません。2026年6月に動きはじめてから、会話でつまずくたびに直してきました。できるようになったことを、日付の順に並べます。
+            サイ坊は、一度つくって終わりではありません。2026年6月に動きはじめてから、会話でつまずくたびに直してきました。プログラムの変更の記録を数えると、{SAIBO_CHANGES_UNTIL}までで{SAIBO_CHANGES_TOTAL}回です。その中から、できるようになったことを選んで、日付の順に並べます。
           </p>
           <StepLog groups={SAIBO_STEPS} narrow />
         </StorySection>

@@ -1,11 +1,12 @@
 // サイ坊が育ってきた刻み（/ai/saibo/ の「小さな刻み」）。日付は、プログラムの変更の記録による。
-// changes は、その月にプログラムを変えた回数（コミットの数）。12月は17日まで。
+// changes は、その月にプログラムを変えた回数。サイ坊を動かしている 2 つのプログラム（考える側と、チャットにつなぐ側）の
+// 変更の記録（コミット）を足した数で、枝を取り込んだだけの記録（マージ）は数えない。12月は21日まで。
 // 取引先の名前、守りの仕組み、サーバーの構成、費用の話は書かない。
 import type { Step, StepGroup } from "@/components/step-log"
 
 const SAIBO_MONTHS: { month: string; changes: number; title: string; steps: Step[] }[] = [
   {
-    month: "6月", changes: 192, title: "動かして、人柄を覚えさせる",
+    month: "6月", changes: 191, title: "動かして、人柄を覚えさせる",
     steps: [
       { day: "11日", head: "最初の返事をする", text: "話しかけると返事がくる所まで、つくりました。相手はまだ代表の加藤ひとりで、Telegramという連絡アプリの中です。" },
       { day: "12日", head: "起動の途中で何度も止まる", text: "止まるたびに直して、また動かすのを繰り返しました。" },
@@ -26,7 +27,7 @@ const SAIBO_MONTHS: { month: string; changes: number; title: string; steps: Step
     ],
   },
   {
-    month: "7月", changes: 329, title: "ロボットとLINEで話せるようになる",
+    month: "7月", changes: 754, title: "ロボットとLINEで話せるようになる",
     steps: [
       { day: "2日", head: "できあがりを別のAIが確かめる", text: "「できました」と言う前に、その仕事をしていない別のAIが中身を見ます。" },
       { day: "2日", head: "会社ごとに情報を分ける", text: "ある会社で聞いた話が、別の会社とのやり取りに出ないようにしました。" },
@@ -38,20 +39,20 @@ const SAIBO_MONTHS: { month: string; changes: number; title: string; steps: Step
     ],
   },
   {
-    month: "8月", changes: 535, title: "いちばん多く直した月",
+    month: "8月", changes: 405, title: "夜に1日を振り返る",
     steps: [
       { day: "8日", head: "1日の会話を夜に振り返る", text: "チャンネルごとに振り返ります。1つでつまずいても、ほかは止まりません。" },
     ],
   },
   {
-    month: "9月", changes: 242, title: "頼まれた変化を知らせる",
+    month: "9月", changes: 324, title: "頼まれた変化を知らせる",
     steps: [
       { day: "9日", head: "新しくできることを知らせる", text: "機能が増えたら、相手の仕事に合った使い方を添えて伝えます。" },
       { day: "17日", head: "「こうなったら教えて」を引き受ける", text: "頼まれた条件をときどき確かめ、変わったときだけ知らせます。" },
     ],
   },
   {
-    month: "10月", changes: 438, title: "返事を出す前に見直す",
+    month: "10月", changes: 739, title: "返事を出す前に見直す",
     steps: [
       { day: "22日", head: "返事を7つの問いで見直す", text: "相手の本当の目的は何か、具体的な場面が浮かぶか、などを確かめてから出します。" },
       { day: "22日", head: "人に合わせた話し方を覚える", text: "どう話すと相手の言葉が出てくるかを、少しずつ書きためます。" },
@@ -59,7 +60,7 @@ const SAIBO_MONTHS: { month: string; changes: number; title: string; steps: Step
     ],
   },
   {
-    month: "11月", changes: 241, title: "余計な返事をしない",
+    month: "11月", changes: 458, title: "余計な返事をしない",
     steps: [
       { day: "6日", head: "相づちだけの返事をやめる", text: "足すことがないときは、何も返しません。" },
       { day: "12日", head: "止まっていた仕事の続きをする", text: "引き受けたまま止まっている仕事を、自分で見つけて進めます。" },
@@ -67,7 +68,7 @@ const SAIBO_MONTHS: { month: string; changes: number; title: string; steps: Step
     ],
   },
   {
-    month: "12月", changes: 294, title: "冗談や意図をくみ取る",
+    month: "12月", changes: 391, title: "冗談や意図をくみ取る",
     steps: [
       { day: "10日", head: "「考え中」と先に伝える", text: "時間がかかりそうなときは、黙って待たせません。" },
       { day: "12日", head: "先に送られた画像も見る", text: "LINEで呼びかけより先に送られていた画像も、さかのぼって見ます。" },
@@ -77,10 +78,15 @@ const SAIBO_MONTHS: { month: string; changes: number; title: string; steps: Step
 ]
 
 const MAX = Math.max(...SAIBO_MONTHS.map((m) => m.changes))
+const count = (n: number) => n.toLocaleString("en-US")
+
+// 動きはじめてからの合計と、数えた最後の日（ページの導入の文で使う）。
+export const SAIBO_CHANGES_TOTAL = count(SAIBO_MONTHS.reduce((sum, m) => sum + m.changes, 0))
+export const SAIBO_CHANGES_UNTIL = "12月21日"
 
 export const SAIBO_STEPS: StepGroup[] = SAIBO_MONTHS.map((m) => ({
   label: m.month,
   title: m.title,
   steps: m.steps,
-  bar: { text: `プログラムの変更 ${m.changes}回${m.month === "12月" ? "（17日まで）" : ""}`, percent: Math.round((m.changes / MAX) * 100) },
+  bar: { text: `プログラムの変更 ${count(m.changes)}回${m.month === "12月" ? "（21日まで）" : ""}`, percent: Math.round((m.changes / MAX) * 100) },
 }))
