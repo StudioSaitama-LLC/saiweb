@@ -8,9 +8,10 @@ export const WEBSITE_ID = `${SITE_URL}/#website`
 const LOGO_ID = `${SITE_URL}/#logo`
 
 // 検索結果と AI の答えに出る題名と説明。社名の表記（カタカナ・英字）と「埼玉」「AI」を先頭寄りに置く。
+// 題名は、それだけ読んで何の会社かが分かる言い方にする。考え方（トップの最初の文と同じ）は説明に入れる。
 // さいたま事務所は拠点の 1 つなので「埼玉の会社」「本社さいたま」とは書かず、さいたま事務所を拠点に活動していると書く。
-export const HOME_TITLE = `${COMPANY.name}（${COMPANY.nameEn}）｜埼玉を拠点に、AI×クリエイティブでスモールチームの突破口をつくる`
-export const SITE_DESCRIPTION = `${COMPANY.name}（${COMPANY.nameEn}／${COMPANY.nameReading}）は、埼玉県さいたま市の${COMPANY.office.label}を拠点に活動するクリエイティブ＆テクノロジーカンパニーです。AI導入設計・AIエージェント設計、事業構想、ブランド戦略設計、コミュニティ運営まで、領域を跨いでスモールチームをサポートします。`
+export const HOME_TITLE = `${COMPANY.name}（${COMPANY.nameEn}）｜埼玉を拠点に、事業・ブランド・AIの仕組みをつくる会社`
+export const SITE_DESCRIPTION = `${COMPANY.name}（${COMPANY.nameEn}／${COMPANY.nameReading}）は、埼玉県さいたま市の${COMPANY.office.label}を拠点に活動する会社です。これまでの「仕事」はAIに任せ、気のいい仲間と喋るところから仕事をつくります。AI導入設計・AIエージェント設計、事業構想、ブランド戦略設計、コミュニティ運営まで、取引先と一緒に進めています。`
 
 export const OG_IMAGE = { url: "/og-image.png", width: 1200, height: 630, alt: `${COMPANY.name}（${COMPANY.nameEn}）` }
 

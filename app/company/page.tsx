@@ -128,7 +128,7 @@ export default function CompanyPage() {
           <h2 className="text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text">スタジオサイタマについて</h2>
           <div className="mt-6 max-w-[40em] space-y-[1.6em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
             <p>
-              スタジオサイタマ（Studio Saitama）は、埼玉を拠点に、AI・ICT・クリエイティブを駆使してスモールチームの突破口をつくる、クリエイティブ＆テクノロジーカンパニーです。
+              スタジオサイタマ（Studio Saitama）は、埼玉を拠点に、気のいい仲間と喋るところから仕事をつくる会社です。決まった処理はAIに任せて、事業や店づくり、会社の言葉とサイト、AIを使った仕組み、人が集まる場を、取引先と一緒につくっています。
             </p>
             <p>
               主流ではなく傍流に立ち、中小企業や小規模チームの素早い意思決定としなやかな挑戦力を、AIとの協働で広げていきます。

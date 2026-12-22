@@ -2,7 +2,7 @@
 
 スタジオサイタマ合同会社（Studio Saitama LLC）の公式サイト <https://studiosaitama.com/> のソースです。
 
-スタジオサイタマ（Studio Saitama／すたじおさいたま）は、埼玉県さいたま市のさいたま事務所を拠点に活動するクリエイティブ＆テクノロジーカンパニーです。AI導入設計・AIエージェント設計、事業構想、ブランド戦略設計、コミュニティ運営まで、領域を跨いでスモールチームをサポートします。
+スタジオサイタマ（Studio Saitama／すたじおさいたま）は、埼玉県さいたま市のさいたま事務所を拠点に活動する会社です。これまでの「仕事」はAIに任せ、気のいい仲間と喋るところから仕事をつくります。AI導入設計・AIエージェント設計、事業構想、ブランド戦略設計、コミュニティ運営まで、取引先と一緒に進めています。
 
 *Studio Saitama LLC is a creative and technology company working from its office in Saitama City, Japan. This repository holds the source of its official website.*
 
