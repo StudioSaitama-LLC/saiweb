@@ -28,7 +28,7 @@ const VIEWS = [
 ] as const
 type View = (typeof VIEWS)[number]["key"]
 
-// 絞り込み。area は 4 つの領域、tag は事業内容の 1 語（トップの SPECIALITY のリンクは area で来る。tag は、人に送るリンクなどで使える）。
+// 絞り込み。area は 4 つの領域、tag は事業内容の 1 語。画面に絞り込みのボタンは置かず、# つきのリンク（人に送るリンクなど）で開いたときだけ効く。
 type Filter = { kind: "area" | "tag"; value: string } | null
 
 // 取り組みの一覧（1 つの並び）。中身は最初から 1 つの HTML に全部入っていて、カード・表・年ごとは見せ方（CSS）だけを切り替える。
@@ -80,34 +80,10 @@ export default function ProjectList({ items, areas, children }: { items: Project
     return { item, visible, yearFirst }
   })
 
-  const filterButton = (active: boolean) =>
-    `flex flex-col justify-start text-left rounded-2xl border-2 px-4 py-3 transition-colors ${active ? "bg-blue-600 border-blue-600 text-white" : "bg-white/80 border-blue-400 text-blue-700 hover:bg-blue-50"}`
 
   return (
     <>
-      <section aria-labelledby="filter-heading" className="max-w-7xl mx-auto px-6 mt-12">
-        <h2 id="filter-heading" className="japanese-text text-[20px] md:text-[24px] text-blue-600">仕事の内容から探す</h2>
-        <div role="group" aria-labelledby="filter-heading" className="mt-5 grid grid-cols-2 lg:grid-cols-5 gap-3">
-          <button type="button" aria-pressed={filter === null} onClick={() => select(null)} className={`${filterButton(filter === null)} col-span-2 lg:col-span-1`}>
-            <span className="japanese-text block text-base">すべて</span>
-            <span className="japanese-text block text-sm mt-1">{items.length}件</span>
-          </button>
-          {areas.map((a) => (
-            <button key={a.label} type="button" aria-pressed={area === a.label} onClick={() => select(area === a.label ? null : { kind: "area", value: a.label })} className={filterButton(area === a.label)}>
-              <span className="flex flex-wrap items-baseline justify-between gap-x-2 font-bold text-[15px] sm:text-base leading-[1.4]">
-                <span>{a.label}</span>
-                <span className="japanese-text text-sm">{items.filter((item) => inArea(item, a.label)).length}件</span>
-              </span>
-              <span className="font-japanese font-normal block text-[12px] leading-[1.6] mt-1">
-                {a.labelJa}：{a.items.join("・")}
-              </span>
-            </button>
-          ))}
-        </div>
-        <p role="status" className="sr-only">{filter === null ? "" : `${heading}、${visibleCount}件を表示しています`}</p>
-      </section>
-
-      <section aria-labelledby="all-heading" className="max-w-7xl mx-auto px-6 mt-14">
+      <section aria-labelledby="all-heading" className="max-w-7xl mx-auto px-6 mt-12">
         <h2 id="all-heading" className="scroll-mt-28 japanese-text text-[26px] md:text-[34px] leading-[1.4] text-blue-600">
           {heading}<span className="whitespace-nowrap">（{visibleCount}件）</span>
         </h2>

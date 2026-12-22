@@ -13,14 +13,14 @@ import { PROJECTS_PATH, PROJECT_LIST_ID, breadcrumbNode, organizationNode, pageM
 const NAME = "取り組み・実績"
 // 人は「スタジオサイタマ 実績」「〜 事例」で探すので、題名と説明に「取り組み」「実績」「事例」を入れる。
 const TITLE = `${NAME}（PROJECTS）｜${COMPANY.name}（${COMPANY.nameEn}）`
-const DESCRIPTION = `${COMPANY.name}（${COMPANY.nameEn}）の取り組み・実績の一覧です。${PROJECTS_COPY.listExamples}など、2019年からの事例を、4つの領域から探せます。`
+const DESCRIPTION = `${COMPANY.name}（${COMPANY.nameEn}）の取り組み・実績の一覧です。${PROJECTS_COPY.listExamples}など、2019年からの事例を載せています。`
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PROJECTS_PATH })
 
 const AREAS = SERVICES.map((s) => ({ label: s.label, labelJa: s.labelJa, items: s.items }))
 
 const GUIDE = [
-  "「2020年〜」のように終わりの年が無いものは、いまも続いている取り組みです。取引先と進める仕事と、自分たちから始めた取り組みをあわせて載せています。",
+  "「2020年〜」のように終わりの年が無いものは、いまも続いている取り組みです。頼まれた仕事と、自分たちで始めたことを、あわせて載せています。",
   "取り組みの中で開いた催しや出展、発売などは、その取り組みのページに「これまでの活動」としてまとめています。",
   "気になった取り組みがあれば、お問い合わせの際に、その取り組みの名前を添えてください。その取り組みの話から、ご相談を始められます。",
 ]

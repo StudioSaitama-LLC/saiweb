@@ -1,9 +1,8 @@
 import { SERVICES } from "@/lib/site"
-import { projectAreaLink } from "@/lib/projects"
 
 export function SpecialitySection() {
   return (
-    <section className="w-full max-w-7xl mx-auto px-6 mt-32 mb-32">
+    <section id="speciality" className="w-full max-w-7xl mx-auto px-6 mt-32 mb-32 scroll-mt-28">
       <h2 className="font-extrabold text-left text-[#3B82F6] leading-[0.8] tracking-[-0.02em] font-inter text-[clamp(40px,16vw,256px)]">SPECIALITY</h2>
       <div className="text-[20px] sm:text-[24px] md:text-[36px] text-blue-500 mt-8 font-bold japanese-text">現場でブリコラージュし、領域を跨いでサイ適を描く</div>
 
@@ -44,20 +43,25 @@ export function SpecialitySection() {
         </div>
       </div>
 
-      {/* 仕事の領域は 4 つだけを見せる。細かい内容（事業構想・AI導入設計など）は、会社概要のページ・取り組みのページ・構造化データに書いてある。 */}
-      <ul className="mt-16 grid grid-cols-1 border-t border-blue-500/25 sm:grid-cols-2 lg:grid-cols-4">
-        {SERVICES.map((area) => {
-          const link = projectAreaLink(area.label)
-          return (
-            <li key={area.label} className="border-b border-blue-500/25">
-              <a href={link.href} className="group block h-full py-7 pr-6">
-                <span className="block font-inter text-[14px] font-bold text-blue-700">{area.label}</span>
-                <span className="mt-2 block japanese-text text-[20px] md:text-[22px] leading-[1.5] text-blue-600 [word-break:auto-phrase]">{area.labelJa}</span>
-                <span className="mt-3 block text-[14px] font-medium text-blue-700 underline underline-offset-4 group-hover:text-blue-900">取り組み {link.count}件</span>
-              </a>
-            </li>
-          )
-        })}
+      {/* 頼めることを、相手の言葉で 1 文ずつ言う。下に、実際にした仕事を並べる（それぞれのページへ飛ぶ）。 */}
+      <h3 className="mt-20 japanese-text text-[22px] md:text-[28px] leading-[1.5] text-blue-600">たとえば、こんなことを一緒にできます</h3>
+      <ul role="list" className="mt-8 grid grid-cols-1 gap-x-14 border-t border-blue-500/25 md:grid-cols-2">
+        {SERVICES.map((area) => (
+          <li key={area.label} className="border-b border-blue-500/25 py-8">
+            <p className="font-inter text-[13px] font-bold text-blue-700">{area.label}</p>
+            <h4 className="mt-2 japanese-text text-[20px] md:text-[24px] leading-[1.5] text-blue-600 [word-break:auto-phrase]">{area.ask}</h4>
+            <ul role="list" className="mt-4">
+              {area.examples.map((ex) => (
+                <li key={ex.slug}>
+                  <a href={`/projects/${ex.slug}/`} className="group flex min-h-[44px] flex-wrap items-baseline gap-x-3 py-1.5 font-japanese font-normal text-[15px] md:text-[16px] leading-[1.7] text-slate-800">
+                    <span className="underline decoration-blue-300 underline-offset-4 group-hover:text-blue-700 group-hover:decoration-blue-600">{ex.text}</span>
+                    <span className="text-[13px] text-blue-700">{ex.who}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
       </ul>
     </section>
   )

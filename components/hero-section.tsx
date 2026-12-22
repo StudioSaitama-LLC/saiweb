@@ -8,8 +8,13 @@ const ModelViewer = dynamic(() => import('./model-viewer'), {
   loading: () => <div className="w-full h-full" aria-hidden="true" />
 })
 
-// 会社を一言で言う文。画面の幅が変わっても言葉の途中で折り返さないように、かたまりごとに分けておく。
-const TAGLINE = ["スタジオサイタマは、", "埼玉を拠点に、", "AI×クリエイティブで", "スモールチームの突破口を", "つくる会社です。"]
+// 会社を一言で言う文。大きい 1 文で考え方を、続く 2 文で何の会社かを言う。
+// 画面の幅が変わっても言葉の途中で折り返さないように、かたまりごとに分けておく。続く 2 文は、1 文ずつ行を改める。
+const TAGLINE_LEAD = ["これまでの「仕事」は、", "もうAIに任せればいい。"]
+const TAGLINE_BODY = [
+  ["人は、気のいい仲間と喋って、", "つくる。"],
+  ["スタジオサイタマは、", "そういう会社です。"],
+]
 
 export default function HeroSection() {
   return (
@@ -17,7 +22,7 @@ export default function HeroSection() {
         <div className="max-w-7xl mx-auto px-6 pt-24 pb-16">
           <div className="flex flex-col lg:flex-row gap-12 items-center min-h-[60vh]">
             {/* Left Content */}
-            <div className="space-y-8 w-full pt-0 sm:pt-4 mt-7 lg:mt-0">
+            <div className="space-y-6 md:space-y-8 w-full pt-0 sm:pt-4 mt-4 sm:mt-7 lg:mt-0">
               <div className="space-y-4">
                 <p className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
                   <span className="text-blue-500">Discover the HORN you</span><br />
@@ -32,18 +37,30 @@ export default function HeroSection() {
                   And so are you.
                 </div>
               </div>
-              {/* 最初の画面で、何の会社かと、次に見る所が分かるようにする。3D の表示の範囲が重なるので、前に出して押せるようにする。 */}
+              {/* 最初の画面で、何の会社かと、次に見る所が分かるようにする。3D の表示の範囲が重なるので、前に出して押せるようにする。
+                  スマホでは、文とボタンを詰めて、すぐ下の 3D が最初の画面に入るようにする（幅 360 でもボタンが 1 行に収まる大きさ）。 */}
               <div className="relative z-10">
-                <p className="text-lg md:text-2xl text-blue-700 leading-[1.8] japanese-text">
-                  {TAGLINE.map((phrase) => (
-                    <span key={phrase} className="inline-block">{phrase}</span>
-                  ))}
+                <p className="text-blue-700 japanese-text">
+                  <span className="block text-[21px] md:text-[26px] leading-[1.45] md:leading-[1.4]">
+                    {TAGLINE_LEAD.map((phrase) => (
+                      <span key={phrase} className="inline-block">{phrase}</span>
+                    ))}
+                  </span>
+                  <span className="mt-2 block text-[length:clamp(15px,4.4vw,17px)] md:text-xl leading-[1.7] md:leading-[1.6]">
+                    {TAGLINE_BODY.map((sentence) => (
+                      <span key={sentence[0]} className="block">
+                        {sentence.map((phrase) => (
+                          <span key={phrase} className="inline-block">{phrase}</span>
+                        ))}
+                      </span>
+                    ))}
+                  </span>
                 </p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <a href="/projects/" className="inline-flex min-h-[48px] items-center rounded-full border-2 border-blue-600 bg-blue-600 px-6 text-base text-white shadow-lg transition-colors duration-300 hover:border-blue-700 hover:bg-blue-700 japanese-text">
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <a href="/projects/" className="inline-flex min-h-[48px] items-center rounded-full border-2 border-blue-600 bg-blue-600 px-5 sm:px-6 text-[15px] sm:text-base text-white shadow-lg transition-colors duration-300 hover:border-blue-700 hover:bg-blue-700 japanese-text">
                     取り組み・実績を見る
                   </a>
-                  <a href="#contact" className="inline-flex min-h-[48px] items-center rounded-full border-2 border-blue-600 bg-white/80 px-6 text-base text-blue-700 transition-colors duration-300 hover:bg-blue-50 japanese-text">
+                  <a href="#contact" className="inline-flex min-h-[48px] items-center rounded-full border-2 border-blue-600 bg-white/80 px-5 sm:px-6 text-[15px] sm:text-base text-blue-700 transition-colors duration-300 hover:bg-blue-50 japanese-text">
                     相談する
                   </a>
                 </div>
@@ -61,7 +78,7 @@ export default function HeroSection() {
             </div>
             {/* 3Dモデル - モバイル時はテキスト下に表示し、幅を調整 */}
             <div className="flex justify-center items-center lg:hidden w-full">
-              <div className="w-full max-w-xs sm:max-w-sm h-[300px] mt-7" style={{ transform: 'scale(1.7)' }}>
+              <div className="w-full max-w-xs sm:max-w-sm h-[300px] mt-2 sm:mt-7" style={{ transform: 'scale(1.7)' }}>
                 <ModelViewer />
               </div>
             </div>

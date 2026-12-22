@@ -41,11 +41,45 @@ export const HEAD_OFFICE_LINE = `${COMPANY.headOffice.region}${COMPANY.headOffic
 export const OFFICE_ADDRESS_LINE = `〒${COMPANY.office.postalCode} ${COMPANY.office.region}${COMPANY.office.locality}${COMPANY.office.street}`
 
 // 事業内容。トップの SPECIALITY と会社概要の両方がこの一覧を使う。
+// ask は、頼めることを相手の言葉で言う 1 文。examples は、実際にした仕事（slug のページへ飛ぶ。text は lib/projects.ts の summary の言い換えに留める）。
 export const SERVICES = [
-  { label: "Business Design", labelJa: "事業づくり", items: ["事業構想", "戦略立案", "組織デザイン", "PoC"] },
-  { label: "System & Development", labelJa: "システムと開発", items: ["システム導入", "AI導入設計", "AIエージェント設計", "DX"] },
-  { label: "Brand & Communication", labelJa: "ブランドとコミュニケーション", items: ["ブランド戦略設計", "理念開発", "リサーチ", "クリエイティブ制作"] },
-  { label: "Community & Growth", labelJa: "コミュニティと成長", items: ["コミュニティ運営", "イベント設計", "ナレッジ設計"] },
+  {
+    label: "Business Design", labelJa: "事業づくり", items: ["事業構想", "戦略立案", "組織デザイン", "PoC"],
+    ask: "事業や店を、構想から開業まで一緒につくる",
+    examples: [
+      { slug: "omiya-kadomachi", who: "大宮門街", text: "大宮駅前の再開発で、開業準備の進行を担当" },
+      { slug: "shaba", who: "SHABA", text: "蕎麦屋のコンセプトと店名、お品書きづくりを支援" },
+      { slug: "naigai-publishing", who: "内外出版社", text: "旅のウェブメディアを立ち上げ、広告営業の仕組みをつくる" },
+    ],
+  },
+  {
+    label: "Brand & Communication", labelJa: "ブランドとコミュニケーション", items: ["ブランド戦略設計", "理念開発", "リサーチ", "クリエイティブ制作"],
+    ask: "会社の考えを言葉にして、ブランドとサイトにする",
+    examples: [
+      { slug: "manaka-ma", who: "まなか", text: "聞き取りを重ねて会社の考えを言葉にし、ウェブメディアにする" },
+      { slug: "reality-science", who: "現実科学研究所", text: "大学の研究所の設立趣意書を書き、サイトをつくる" },
+      { slug: "wazao-ippon", who: "WAZAO-IPPON", text: "竹の釣り竿のブランドを、自分たちで立ち上げて続ける" },
+    ],
+  },
+  {
+    label: "System & Development", labelJa: "システムと開発", items: ["システム導入", "AI導入設計", "AIエージェント設計", "DX"],
+    ask: "AIや仕組みを入れて、日々の仕事を軽くする",
+    examples: [
+      { slug: "toei-unyu", who: "東栄運輸", text: "副社長がAIに頼んでサイトを直し、そのまま公開できるようにする" },
+      { slug: "benten", who: "Benten", text: "会話を記録するアプリとデータの基盤を、企画から開発まで支援" },
+      { slug: "infas", who: "INFAS", text: "商談や会議を音声で記録し、AIで整理しながら営業を進める" },
+      { slug: "manaka-ma", who: "まなか", text: "担当者がチャットで頼むと、AIがウェブメディアの更新の案をつくる" },
+    ],
+  },
+  {
+    label: "Community & Growth", labelJa: "コミュニティと成長", items: ["コミュニティ運営", "イベント設計", "ナレッジ設計"],
+    ask: "人が集まる場と企画をつくり、続ける",
+    examples: [
+      { slug: "omiya-art-wall", who: "OMIYA ART WALL", text: "アートの展示スペースを、3社で共同運営する" },
+      { slug: "omiya-kadomachi", who: "大宮門街", text: "駅前の広場の運営計画をつくる" },
+      { slug: "tsukanoma-no-sugoi-sauna", who: "ツカノマノスゴイサウナ", text: "ビルの屋上で、週末だけのサウナを営業する" },
+    ],
+  },
 ] as const
 
 // 「埼玉のAI、略してサイ」の中のページ。メニュー・フッター・ページの頭の並びが、この一覧を使う（tab は並びに出す短い名前、note は幅のある画面で添える説明）。

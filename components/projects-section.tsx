@@ -9,7 +9,7 @@ export default function ProjectsSection() {
         <span aria-hidden="true" className="hilowave-text block text-left text-[clamp(40px,16vw,256px)]">PROJECTS</span>
         <span className="sr-only">スタジオサイタマの取り組み・実績（PROJECTS）</span>
       </h2>
-      <p className="mt-8 text-[20px] sm:text-[24px] md:text-[36px] text-blue-500 font-bold japanese-text">自分たちから始めること、誰かと一緒に進める仕事。</p>
+      <p className="mt-8 text-[20px] sm:text-[24px] md:text-[36px] text-blue-500 font-bold japanese-text">部活のように、仕事をする。</p>
       <p className="mt-8 max-w-[40em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
         {PROJECTS_COPY.topLead}
       </p>
