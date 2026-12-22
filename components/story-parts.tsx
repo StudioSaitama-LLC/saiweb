@@ -5,11 +5,11 @@ export const NOTE_TEXT = "font-japanese font-normal text-[13px] md:text-[14px] l
 
 const TEXT_LINK = "japanese-text text-blue-600 underline underline-offset-4 hover:text-blue-700"
 
-export function Points({ items }: { items: { head: string; text: string; href?: string }[] }) {
+export function Points({ items }: { items: { head: string; text: string; href?: string; id?: string }[] }) {
   return (
     <dl className="max-w-4xl border-t border-blue-500/25">
       {items.map((item) => (
-        <div key={item.head} className={ROW}>
+        <div key={item.head} id={item.id} className={`${ROW}${item.id ? " scroll-mt-28" : ""}`}>
           <dt className="japanese-text text-[16px] md:text-[17px] leading-[1.7] text-blue-600 [word-break:auto-phrase]">
             {item.href ? <a href={item.href} className="underline underline-offset-4 hover:text-blue-700">{item.head}</a> : item.head}
           </dt>

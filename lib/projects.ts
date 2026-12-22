@@ -2174,6 +2174,169 @@ export const PROJECTS: Project[] = [
     }
   },
   {
+    "slug": "nengajo",
+    "name": "年賀状",
+    "start": 2021,
+    "end": null,
+    "ongoing": true,
+    "period": "2021年〜",
+    "periodShort": "2021–",
+    "summary": "2021年の暮れから毎年つくっている、会社の年賀状。ここ数年は、干支とサイと釣り竿の絵をAIで描いている。2027年用からは、送り先の名簿を友達の台帳として育て、裏側の作業をAIに任せる。",
+    "tags": [
+      "クリエイティブ制作"
+    ],
+    "areas": [
+      "Brand & Communication"
+    ],
+    "own": true,
+    "detail": {
+      "title": "出会った人を思い出しながら、会社の年賀状を毎年つくる",
+      "what": "会社の年賀状づくり",
+      "lede": "スタジオサイタマは、2021年の暮れから毎年、会社の年賀状をつくり、仕事や釣りで出会った人たちに送っています。",
+      "body": "スタジオサイタマは、2021年の暮れから毎年、会社の年賀状をつくっています。ここ数年の絵は、その年の干支、サイ、釣り竿、魚をAIで描いたものです。2027年用からは、送り先の名簿を友達の台帳として持ち、名簿の整理や写真選びといった裏側の作業をAIに任せます。",
+      "role": "自社の取り組みとして、絵の企画とAIでの制作、宛名の名簿づくり、印刷の手配と発送",
+      "sections": [
+        {
+          "no": "01",
+          "head": "どんな取り組みか",
+          "paragraphs": [
+            "年賀状は、仕事の役に立つかどうかで言えば、後回しにされがちなことです。それでもスタジオサイタマは、2021年の暮れから毎年つくっています。",
+            "一年に一度、仕事や釣りで出会った人を一人ずつ思い出して、手紙を出す。一見どうでもいいように見えることほど、手間をかける。会社の考え方が、いちばん素直に出る取り組みだと考えています。"
+          ],
+          "more": {
+            "label": "会社の言葉の移り変わり（無駄と言われるものに、光を当てる）",
+            "href": "/company/#words"
+          }
+        },
+        {
+          "no": "02",
+          "head": "毎年の絵",
+          "paragraphs": [
+            "絵には毎年、その年の干支と、会社のしるしのサイを描き込みます。釣り竿と魚も、一緒に描くことが多いです。サイは「サイタマ」のサイ、釣り竿と魚は、和竿のブランド「WAZAO-IPPON」から来ています。",
+            "ここ数年、絵はAIで描いています。同じ題材を毎年AIに描かせるので、並べると、1年ごとにAIの絵がどう変わったかも見えます。ページの頭の絵が2025年の暮れの午年、下が2023年の辰年と2024年の巳年です。"
+          ],
+          "gallery": {
+            "photos": [
+              {
+                "src": "/images/rakugaki/dragon-rods-2.webp",
+                "alt": "竜とサイが竿を持って向かい合い、間に魚が釣り上げられている、版画ふうの絵",
+                "caption": "2023年12月、辰年の案",
+                "width": 960,
+                "height": 540
+              },
+              {
+                "src": "/images/rakugaki/dragon-pop.webp",
+                "alt": "青緑の竜がニジマスと釣り竿に巻きつく絵",
+                "caption": "2023年12月、辰年の案",
+                "width": 900,
+                "height": 600
+              },
+              {
+                "src": "/images/rakugaki/newyear-flat.webp",
+                "alt": "竹の椅子に座って釣りをするサイと、それを見ているヘビ。上に「Happy New Year!」の文字",
+                "caption": "2024年12月、巳年の年賀状",
+                "width": 720,
+                "height": 720
+              },
+              {
+                "src": "/images/rakugaki/newyear-toy.webp",
+                "alt": "夕日の水辺で、金色の服のサイが竿を持ち、魚を釣り上げる。となりでヘビが口を開けている、おもちゃふうの絵",
+                "caption": "2024年12月、巳年の年賀状",
+                "width": 1100,
+                "height": 550
+              }
+            ]
+          },
+          "cards": [
+            "wazao-ippon"
+          ],
+          "more": {
+            "label": "辰年と巳年のほかの案（落書き帳）",
+            "href": "/rakugaki/#rhino"
+          }
+        },
+        {
+          "no": "03",
+          "head": "これまでの年賀状",
+          "paragraphs": [],
+          "timeline": [
+            {
+              "date": "2021.12",
+              "head": "寅年。会社の年賀状と、和竿の職人さんに向けた年賀状の2種類をつくる",
+              "text": "記録に残っている、いちばん古い年賀状です。2枚とも、年表の下に載せています。"
+            },
+            {
+              "date": "2022.12",
+              "head": "卯年。加藤と添野の2人から届く年賀状をつくる"
+            },
+            {
+              "date": "2023.12",
+              "head": "辰年。竜とサイが竿を構える絵の案を、AIで7つつくる"
+            },
+            {
+              "date": "2024.12",
+              "head": "巳年。ヘビとサイが釣りをする年賀状の絵を、AIで2種類つくる"
+            },
+            {
+              "date": "2025.12",
+              "head": "午年。サイが馬より先にゴールする年賀状の絵を、AIで描く"
+            },
+            {
+              "date": "2026.12",
+              "head": "未年。送り先の名簿を、友達の台帳にする準備を始める",
+              "text": "くわしくは、この下の「2027年用から、変えること」に書いています。"
+            }
+          ],
+          "gallery": {
+            "photos": [
+              {
+                "src": "/images/nengajo/2021-company.webp",
+                "alt": "虎の縞を背に正面を向いたサイの写真に、「あけましておめでとうごザイます」の文字と、2周年のあいさつを載せた年賀状",
+                "caption": "2021年12月、会社用の年賀状（寅年）。差出人の住所や連絡先などは伏せています",
+                "width": 1200,
+                "height": 559,
+                "wide": true
+              },
+              {
+                "src": "/images/nengajo/2021-craftsmen.webp",
+                "alt": "暗い岩場に立てかけた和竿とリールの写真に、初めてのあいさつの手紙を載せた年賀状",
+                "caption": "2021年12月、和竿の職人さんに向けた年賀状。差出人の住所や連絡先などは伏せています",
+                "width": 1200,
+                "height": 811,
+                "wide": true
+              }
+            ]
+          }
+        },
+        {
+          "no": "04",
+          "head": "2027年用から、変えること",
+          "paragraphs": [
+            "いま準備している2027年用の年賀状から、つくり方を変えます。"
+          ],
+          "points": [
+            {
+              "head": "名簿を、友達の台帳にする",
+              "text": "送り先の名簿を、仕事の名刺の控えではなく、友達の台帳として持ちます。一人ひとりとの思い出を、少しずつ書き足していきます。"
+            },
+            {
+              "head": "届くのは、紙の年賀状のまま",
+              "text": "事務所のプリンターで刷り、手に取って読める紙で届けます。"
+            },
+            {
+              "head": "裏側の作業は、AIに任せる",
+              "text": "名簿の整理や、載せる写真選びのような裏側の作業を、AIが受け持ちます。人は、一人ひとりを思い出すことに時間を使います。"
+            }
+          ],
+          "more": {
+            "label": "AIについての考え方（埼玉のAI）",
+            "href": "/ai/"
+          }
+        }
+      ]
+    }
+  },
+  {
     "slug": "sugoi-saitama",
     "name": "SUGOI SAITAMA",
     "start": 2019,
@@ -2291,20 +2454,27 @@ export const PROJECTS: Project[] = [
 
 export const DETAIL_PROJECTS = PROJECTS.filter((p) => p.detail)
 
-// トップに大きく出す 3 件。
-const TOP_SLUGS = ["toei-unyu", "manaka-ma", "omiya-kadomachi"]
-// トップの 3 件の下に、横長の写真で出す 3 件と、小さい写真で出す 6 件。
-const TOP_WIDE_SLUGS = ["tsukanoma-no-sugoi-sauna", "wazao-ippon", "omiya-art-wall"]
+// 自分たちから始めた取り組み。会社の考え方がいちばん見えるので、トップでも一覧でも、仕事の実績より先に置く。
+const STANCE_SLUGS = ["wazao-ippon", "nengajo", "tsukanoma-no-sugoi-sauna", "sugoi-saitama", "mizube-quest", "nonstop-silicon-valley"]
+// トップに大きく出す 3 件（自分たちから始めた取り組み）。
+const TOP_SLUGS = ["wazao-ippon", "nengajo", "tsukanoma-no-sugoi-sauna"]
+// トップの 3 件の下に、横長の写真で出す 4 件と、小さい写真で出す 6 件。
+const TOP_WIDE_SLUGS = ["toei-unyu", "manaka-ma", "omiya-kadomachi", "omiya-art-wall"]
 const TOP_MORE_SLUGS = ["benten", "reality-science", "shaba", "infas", "mizube-quest", "nonstop-silicon-valley"]
 const pick = (slugs: string[]) => slugs.map((slug) => PROJECTS.find((p) => p.slug === slug)).filter((p): p is Project => Boolean(p?.detail))
 export const TOP_PROJECTS = pick(TOP_SLUGS)
 export const TOP_WIDE_PROJECTS = pick(TOP_WIDE_SLUGS)
 export const TOP_MORE_PROJECTS = pick(TOP_MORE_SLUGS)
+// 一覧（/projects/）の並び。自分たちから始めた取り組みを STANCE_SLUGS の順で先に、ほかはデータの順。
+export const PROJECTS_IN_LIST_ORDER: Project[] = [
+  ...STANCE_SLUGS.flatMap((slug) => PROJECTS.filter((p) => p.slug === slug)),
+  ...PROJECTS.filter((p) => !STANCE_SLUGS.includes(p.slug)),
+]
 
 // 載せている取り組みに合わせて変わる文（トップと一覧の導入、一覧の説明に挙げる例）。取り組みを足したら、ここも見直す。
 export const PROJECTS_COPY = {
-  "topLead": "岩槻の運送会社、大宮駅前の再開発、竹の釣り竿のブランドから、AIを使った仕組みづくり、イベントや場の企画・運営まで。頼まれて現場に入ることもあれば、面白がって自分たちから始めることもあります。資料で終わらせず、現場に関わり続けている取り組みの一部です。",
-  "listLead": "業種や領域で分けてみると、ばらばらに見えるかもしれません。駅前の再開発、運送会社の社長室、竹の釣り竿のブランドまで、どれも教科書どおりの正解を持ち込まず、その場所の事情から一緒に考えてきました。誰かの現場の内側に入って進める仕事も、自分たちから始めた取り組みも、スタジオサイタマでは地続きです。",
+  "topLead": "竹の釣り竿「和竿」のブランド、毎年の年賀状、渋谷の屋上のサウナ。仕事の実績より先に、自分たちから始めたことを並べました。頼まれていないことや、一見どうでもいいように見えることにも、会社の考え方が出ると思っているからです。その後に、岩槻の運送会社や大宮駅前の再開発、AIを使った仕組みづくりなど、頼まれて現場に入った仕事が続きます。",
+  "listLead": "業種や領域で分けてみると、ばらばらに見えるかもしれません。駅前の再開発、運送会社の社長室、竹の釣り竿のブランドまで、どれも教科書どおりの正解を持ち込まず、その場所の事情から一緒に考えてきました。誰かの現場の内側に入って進める仕事も、自分たちから始めた取り組みも、スタジオサイタマでは地続きです。一覧は、自分たちから始めた取り組みから並べています。",
   "listExamples": "大宮駅東口の再開発「大宮門街」の開業準備、さいたま市岩槻区の運送会社「東栄運輸」のDXとAIによるサイト更新、竹の釣り竿「和竿」の自社ブランド「WAZAO-IPPON」"
 }
 

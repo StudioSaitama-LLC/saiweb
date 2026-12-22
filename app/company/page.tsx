@@ -4,6 +4,7 @@ import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
 import SubpageHeader from "@/components/subpage-header"
+import WordHistory from "@/components/word-history"
 import { COMPANY, HEAD_OFFICE_LINE, OFFICE_ADDRESS_LINE, OFFICIAL_PROFILES, SERVICES } from "@/lib/site"
 import { breadcrumbNode, faqNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
 
@@ -134,6 +135,8 @@ export default function CompanyPage() {
             </p>
           </div>
         </section>
+
+        <WordHistory />
 
         <section className="max-w-7xl mx-auto px-6 mt-16">
           <h2 className="text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text">会社情報</h2>

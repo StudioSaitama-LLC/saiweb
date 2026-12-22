@@ -7,7 +7,7 @@ import SubpageHeader from "@/components/subpage-header"
 import ProjectList, { type ProjectListItem } from "@/components/project-list"
 import ContactCta from "@/components/contact-cta"
 import { COMPANY, SERVICES } from "@/lib/site"
-import { PROJECTS, PROJECTS_COPY, projectVisual } from "@/lib/projects"
+import { PROJECTS_COPY, PROJECTS_IN_LIST_ORDER, projectVisual } from "@/lib/projects"
 import { PROJECTS_PATH, PROJECT_LIST_ID, breadcrumbNode, organizationNode, pageMetadata, projectListNode, webPageNode, websiteNode } from "@/lib/seo"
 
 const NAME = "取り組み・実績"
@@ -26,7 +26,7 @@ const GUIDE = [
 ]
 
 export default function ProjectsPage() {
-  const items: ProjectListItem[] = PROJECTS.map((p) => ({
+  const items: ProjectListItem[] = PROJECTS_IN_LIST_ORDER.map((p) => ({
     slug: p.slug,
     name: p.name,
     start: p.start,
@@ -52,7 +52,7 @@ export default function ProjectsPage() {
           websiteNode(),
           { ...webPageNode({ path: PROJECTS_PATH, name: TITLE, description: DESCRIPTION, type: "CollectionPage" }), mainEntity: { "@id": PROJECT_LIST_ID } },
           breadcrumbNode({ path: PROJECTS_PATH, name: NAME }),
-          projectListNode(PROJECTS),
+          projectListNode(PROJECTS_IN_LIST_ORDER),
         ]}
       />
       <Navbar current="projects" />

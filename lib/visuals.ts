@@ -21,6 +21,7 @@ export const PROJECT_VISUALS: Record<string, ProjectVisual> = {
   "soka-kenko-center": art("soka-kenko-center", "湯気の立つ温浴施設の上を、カメラを付けたドローンが飛んでいる絵"),
   kakunoshin: art("kakunoshin", "木の板にのった、霜降りの肉の絵"),
   "local-shops": art("local-shops", "色のちがう3軒の店が並ぶ通りの絵"),
+  nengajo: card("nengajo", "photo", "競馬場で、釣り竿を持った騎手を乗せたサイが、馬より先にゴールする、浮世絵ふうの年賀状の絵"),
   "sugoi-saitama": card("sugoi-saitama", "photo", "サウナの木の段に並んだ、ツノと耳のあるサイのサウナハット"),
   nappalm: art("nappalm", "胸にポケットが2つ付いた、深い緑色の上着の絵"),
 }

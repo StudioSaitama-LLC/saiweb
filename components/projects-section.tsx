@@ -1,7 +1,7 @@
 import ProjectCard, { ProjectMiniCard, ProjectWideCard } from "./project-card"
 import { PROJECTS, PROJECTS_COPY, TOP_MORE_PROJECTS, TOP_PROJECTS, TOP_WIDE_PROJECTS } from "@/lib/projects"
 
-// トップの PROJECTS の節。主な 3 件、横長の 3 件、小さい 6 件と、取り組みの一覧（/projects/）への入口。
+// トップの PROJECTS の節。自分たちから始めた 3 件、横長の 4 件、小さい 6 件と、取り組みの一覧（/projects/）への入口。
 export default function ProjectsSection() {
   return (
     <section id="projects" aria-labelledby="projects-heading" className="w-full max-w-7xl mx-auto px-6 mt-20 md:mt-24">
@@ -9,7 +9,7 @@ export default function ProjectsSection() {
         <span aria-hidden="true" className="hilowave-text block text-left text-[clamp(40px,16vw,256px)]">PROJECTS</span>
         <span className="sr-only">スタジオサイタマの取り組み・実績（PROJECTS）</span>
       </h2>
-      <p className="mt-8 text-[20px] sm:text-[24px] md:text-[36px] text-blue-500 font-bold japanese-text">誰かと一緒に進める仕事、自分たちから始めること。</p>
+      <p className="mt-8 text-[20px] sm:text-[24px] md:text-[36px] text-blue-500 font-bold japanese-text">自分たちから始めること、誰かと一緒に進める仕事。</p>
       <p className="mt-8 max-w-[40em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
         {PROJECTS_COPY.topLead}
       </p>

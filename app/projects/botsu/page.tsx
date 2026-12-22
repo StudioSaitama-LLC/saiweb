@@ -53,9 +53,9 @@ export default function BotsuPage() {
                     {y.stories.map((story) => (
                       <li key={story.id}><a href={`#${story.id}`} className={`inline-flex min-h-[44px] items-center text-[16px] leading-[1.5] sm:min-h-[36px] ${LINK}`}>{story.name}</a></li>
                     ))}
-                    {y.small.length > 0 ? (
-                      <li><a href={`#small-${y.year}`} className={`inline-flex min-h-[44px] items-center text-[16px] leading-[1.5] sm:min-h-[36px] ${LINK}`}>{y.stories.length > 0 ? `ほか${y.small.length}件` : y.small[0].head}</a></li>
-                    ) : null}
+                    {y.small.map((seed, i) => (
+                      <li key={seed.head}><a href={`#small-${y.year}-${i + 1}`} className={`inline-flex min-h-[44px] items-center text-[16px] leading-[1.5] sm:min-h-[36px] ${LINK}`}>{seed.head}</a></li>
+                    ))}
                   </ul>
                 </li>
               ))}
@@ -83,7 +83,7 @@ export default function BotsuPage() {
             ))}
             {y.small.length > 0 ? (
               <StorySection id={`small-${y.year}`} as="h3" no="＋" head={y.stories.length > 0 ? "この年の、小さな没" : "つくり始めた所で止まっているもの"} gap={y.stories.length > 0 ? undefined : "mt-10 md:mt-12"}>
-                <Points items={y.small.map((seed) => ({ head: seed.head, text: `${seed.since}。${seed.text}` }))} />
+                <Points items={y.small.map((seed, i) => ({ head: seed.head, text: `${seed.since}。${seed.text}`, id: `small-${y.year}-${i + 1}` }))} />
               </StorySection>
             ) : null}
           </div>

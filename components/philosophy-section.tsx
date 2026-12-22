@@ -62,6 +62,9 @@ export default function PhilosophySection() {
         どっちかじゃなくて、どっちも大事だと思っている。
       </p>
       <p className="mt-6 font-japanese font-normal text-sm text-blue-700">代表 加藤千晃の、日々の言葉から</p>
+      <p className="mt-4">
+        <a href="/company/#words" className="inline-flex min-h-[44px] items-center japanese-text text-[15px] text-blue-600 underline underline-offset-4 hover:text-blue-700">この考え方に至るまでの、会社の言葉の移り変わり</a>
+      </p>
     </section>
   )
 }
