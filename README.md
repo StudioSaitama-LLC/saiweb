@@ -11,6 +11,7 @@
 | トップ | <https://studiosaitama.com/> |
 | 取り組み・実績の一覧 | <https://studiosaitama.com/projects/> |
 | 主な取り組みの個別のページ | `https://studiosaitama.com/projects/<名前>/` |
+| お知らせの一覧 | <https://studiosaitama.com/news/> |
 | 会社概要・よくある質問 | <https://studiosaitama.com/company/> |
 | 埼玉のAI、略してサイ | <https://studiosaitama.com/ai/>（`/aix/` から転送します） |
 | 声の記録（話したことをAIの手がかりにするまで） | <https://studiosaitama.com/ai/voice/> |
@@ -32,7 +33,8 @@
 | `components/` | 各節の部品（ナビ・フッター・3D の表示など） |
 | `lib/site.ts` | サイトに載せる会社の事実の正本。題名・説明・構造化データ・会社概要はここから読みます |
 | `lib/projects.ts` | 取り組みのデータの正本。トップの PROJECTS、一覧、個別のページ、構造化データはここから読みます |
-| `lib/news.ts` | トップの NEWS に出すお知らせ |
+| `lib/news.ts` | お知らせのデータの型と、配信済みのプレスリリース。トップの NEWS・`/news/`・フィード（`/feed.json`・`/feed.xml`）はここから読みます |
+| `lib/posts/` | お知らせの記事と、日々の記録（1〜2 文）。1 件 1 ファイルの JSON で、ファイル名が `slug` になります。足したら `node scripts/posts.mjs sync` でサイトマップをそろえ、`node scripts/posts.mjs check` で形・画像・リンク先を確かめます（`pnpm build` も最初に確かめ、誤りがあれば止まります） |
 | `lib/seo.ts` | 題名・説明と構造化データ（JSON-LD）の組み立て |
 | `public/` | 画像・3D モデル・`robots.txt`・`sitemap.xml`・IndexNow の鍵のファイル |
 | `assets/fonts/` | 和文の書体の元のファイルと許諾（SIL Open Font License） |
@@ -41,7 +43,7 @@
 
 ## 検索エンジンと AI に向けたファイル
 
-- `public/sitemap.xml` は手で書いています。ページを足したら URL を足し、ページを直したらそのページの `lastmod` を直します。
+- `public/sitemap.xml` は手で書いています。ページを足したら URL を足し、ページを直したらそのページの `lastmod` を直します。`lib/posts/` の記事の分は `node scripts/posts.mjs sync` が足します。
 - `llms.txt`（AI に向けたサイトの案内）は、`pnpm build` の最後に `scripts/build-llms.mjs` が `out/` に作ります。`sitemap.xml` にあるページの題名・説明と、トップの構造化データにある会社の事実を並べるだけなので、手で直すものはありません。
 - 公開のたびに、`sitemap.xml` の `lastmod` が直近 2 日のうちの URL を、`scripts/indexnow.mjs` が IndexNow（Bing などが受け取る更新の知らせ）へ送ります。送れなくても公開は成功のままです。
 

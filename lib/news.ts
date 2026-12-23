@@ -1,20 +1,26 @@
 // お知らせ（NEWS）の正本。トップの NEWS の節と、お知らせのページ /news/<slug>/ がここから読む。新しい順に並べる。
 // PR TIMES で配信したプレスリリースは、題名を配信した時のまま（変えない）リンクで載せる。
-// サイトの中にページを持つお知らせは ARTICLES に書く。slug は URL になる（一度公開したら変えない）。
+// サイトの中にページを持つお知らせと、日々の記録（1〜2 文）は、lib/posts/ に 1 件 1 ファイルで足す。slug は URL になる（一度公開したら変えない）。
 
 import type { GalleryPhoto, GalleryShape } from "@/components/photo-gallery"
+import { POST_ARTICLES, POST_NOTES } from "./posts"
 
 export type NewsBlock =
   | { type: "photos"; photos: GalleryPhoto[]; columns?: 2 | 3; shape?: GalleryShape }
   | { type: "p"; text: string }
   | { type: "quote"; text: string }
   | { type: "ul"; items: string[] }
+  | { type: "ol"; items: string[] }
   | { type: "dl"; caption: string; rows: [string, string][] }
+
+// SNS で紹介する時の短い題と文。画面には出さず、フィード（/feed.json）に入れる。
+export type NewsShare = { title: string; say: string }
 
 export type NewsArticle = {
   slug: string
   date: string // YYYY-MM-DD。公開日が決まるまでは空
   dateLabel?: string // date が空の間に画面へ出す札
+  updated?: string // YYYY-MM-DD。公開した後に直した日
   event?: string // 過去のできごとを、あとから書いたページ。date はできごとの日、ここは日付に添える一言（構造化データに公開日として出さない）
   kind: string
   title: string
@@ -28,6 +34,17 @@ export type NewsArticle = {
   contact?: string[]
   links?: { label: string; href: string }[] // 文の終わりに並べる、関係するページ
   image?: { src: string; alt: string; width: number; height: number } // お知らせの一覧に小さく添える写真
+  x?: NewsShare
+}
+
+// 日々の記録。自分のページは持たず、お知らせの一覧（/news/#<slug>）に置く。
+export type NewsNote = {
+  slug: string
+  date: string // YYYY-MM-DD
+  kind: string
+  text: string
+  href?: string // くわしく書いてあるページ
+  x?: NewsShare
 }
 
 export type NewsItem = {
@@ -41,6 +58,7 @@ export type NewsItem = {
 }
 
 export const ARTICLES: NewsArticle[] = [
+  ...POST_ARTICLES,
   {
     "slug": "suigetsu-ritz-carlton-tokyo",
     "date": "2024-11-11",
@@ -160,5 +178,8 @@ const ITEMS: NewsItem[] = [
 
 // 新しい順。日付が決まっていないものは、いちばん上。
 export const NEWS = [...ITEMS].sort((a, b) => (b.date || "9999").localeCompare(a.date || "9999"))
+
+// 日々の記録。新しい順。
+export const NOTES = POST_NOTES
 
 export const NEWS_ARCHIVE = { label: "プレスリリースの一覧（PR TIMES）", href: "https://prtimes.jp/main/html/searchrlp/company_id/56466" }

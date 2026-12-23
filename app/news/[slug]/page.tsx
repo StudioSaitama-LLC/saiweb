@@ -7,7 +7,7 @@ import ContactCta from "@/components/contact-cta"
 import PhotoGallery from "@/components/photo-gallery"
 import { COMPANY, SITE_URL } from "@/lib/site"
 import { ARTICLES, NEWS_ARCHIVE, articleBySlug, type NewsBlock } from "@/lib/news"
-import { breadcrumbNode, newsArticleNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
+import { NEWS_PATH, breadcrumbNode, newsArticleNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
 
 // サイトの中にページを持つお知らせ（lib/news.ts の ARTICLES）。静的書き出しなので、ここに無い slug は 404。
 export const dynamicParams = false
@@ -52,6 +52,15 @@ function Block({ block }: { block: NewsBlock }) {
       </ul>
     )
   }
+  if (block.type === "ol") {
+    return (
+      <ol className={`mt-6 list-decimal pl-7 space-y-2 ${bodyClass}`}>
+        {block.items.map((item) => (
+          <li key={item} className="pl-1">{item}</li>
+        ))}
+      </ol>
+    )
+  }
   return (
     <div className="mt-8">
       <h3 className="japanese-text text-[17px] text-blue-700">{block.caption}</h3>
@@ -81,7 +90,7 @@ export default async function NewsArticlePage({ params }: Params) {
           organizationNode(),
           websiteNode(),
           { ...webPageNode({ path, name: title, description: `${article.title}。${article.sub}` }), mainEntity: { "@id": `${SITE_URL}${path}#article` } },
-          breadcrumbNode({ path, name: article.title }),
+          breadcrumbNode({ path, name: article.title, parents: [{ path: NEWS_PATH, name: "お知らせ" }] }),
           newsArticleNode(article),
         ]}
       />
@@ -98,7 +107,7 @@ export default async function NewsArticlePage({ params }: Params) {
                 </li>
                 <li aria-hidden="true">›</li>
                 <li>
-                  <a href="/#news" className="underline underline-offset-4 hover:text-blue-800">
+                  <a href={NEWS_PATH} className="underline underline-offset-4 hover:text-blue-800">
                     お知らせ
                   </a>
                 </li>
@@ -113,6 +122,11 @@ export default async function NewsArticlePage({ params }: Params) {
               ) : (
                 <span className="font-bold text-blue-700 text-[15px]">{article.dateLabel}</span>
               )}
+              {article.updated && article.updated !== article.date ? (
+                <span className="font-bold text-blue-700 text-[14px]">
+                  <span className="japanese-text">更新</span> <time dateTime={article.updated}>{dateLabel(article.updated)}</time>
+                </span>
+              ) : null}
               <span className="japanese-text text-[15px] text-blue-700">{article.event ?? COMPANY.legalName}</span>
             </p>
             <h1 className="mt-4 text-[28px] sm:text-[34px] md:text-[44px] leading-[1.45] text-blue-500 font-bold japanese-text [font-feature-settings:'palt']">{article.title}</h1>
@@ -172,11 +186,18 @@ export default async function NewsArticlePage({ params }: Params) {
           ) : null}
 
           <p className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
-            {article.links?.map((link) => (
-              <a key={link.href} href={link.href} className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">
-                {link.label}
-              </a>
-            ))}
+            {article.links?.map((link) => {
+              const external = link.href.startsWith("http")
+              return (
+                <a key={link.href} href={link.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">
+                  {link.label}
+                  {external ? <span aria-hidden="true"> ↗</span> : null}
+                </a>
+              )
+            })}
+            <a href={NEWS_PATH} className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">
+              お知らせの一覧へ
+            </a>
             <a href="/projects/" className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">
               取り組み・実績の一覧へ
             </a>

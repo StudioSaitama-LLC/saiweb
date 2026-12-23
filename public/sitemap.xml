@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://studiosaitama.com/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://studiosaitama.com/company/</loc>
@@ -121,7 +121,11 @@
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
+    <loc>https://studiosaitama.com/news/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
     <loc>https://studiosaitama.com/news/suigetsu-ritz-carlton-tokyo/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>
