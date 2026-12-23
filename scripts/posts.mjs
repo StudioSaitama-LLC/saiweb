@@ -29,15 +29,15 @@ const isObject = (v) => typeof v === "object" && v !== null && !Array.isArray(v)
 const isText = (v) => typeof v === "string" && v.trim() !== ""
 const lengthOf = (s) => [...s].length
 
-// 画面に出ないか、フィードを壊すか、文の向きを変える文字。
-const BAD_CHAR = /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff\ufffe\uffff]|\p{Cs}/u
+// 画面に出ないか、フィードを壊すか、文の向きを変える文字。字の形を選ぶ印（異体字・絵文字の後ろに付く物）だけは通す。
+const BAD_CHAR = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]|(?![\ufe00-\ufe0f\u{e0100}-\u{e01ef}])\p{Default_Ignorable_Code_Point}|\p{Noncharacter_Code_Point}|\p{Cs}/u
 function badChar(s) {
   const char = s.match(BAD_CHAR)?.[0]
   return char === undefined ? "" : `使えない文字（制御文字・見えない文字など）があります: U+${char.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")}`
 }
 
-// HTML のタグや Markdown の記号。書いた記号がそのまま画面に出る。
-const MARKUP = [/<[a-z/!]/i, /\*\*/, /\]\(/, /`/, /^\s*(#+|>|[-*])\s/]
+// HTML のタグ・文字参照（&amp; など）や Markdown の記号。書いた記号がそのまま画面に出る。
+const MARKUP = [/<[a-z/!]/i, /&(#\d+|#x[\da-f]+|[a-z][a-z\d]*);/i, /\*\*/, /\]\(/, /`/, /^\s*(#+|>|[-*])\s/]
 function markup(s) {
   const found = MARKUP.map((pattern) => s.match(pattern)?.[0]).find(Boolean)
   return found ? `HTML や Markdown の記号は使えません: ${found}` : ""
