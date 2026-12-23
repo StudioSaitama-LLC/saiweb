@@ -72,6 +72,7 @@ export type Project = {
     role: string
     place?: string
     image?: { src: string; alt: string; width: number; height: number } // この取り組みの写真（無い取り組みは lib/visuals.ts に書く）
+    share?: { src: string; alt: string; width: number; height: number } // リンクを共有したときの画像（無ければ image）
     notes?: string[] // 但し書き（決まった文をそのまま載せる）
     facts?: { label: string; value: string }[] // 概要の表の先頭に足す行（主導など）
     sections?: ProjectSection[]
@@ -380,6 +381,16 @@ export const PROJECTS: Project[] = [
     ],
     "own": true,
     "family": "WAZAO-IPPONから生まれた取り組み",
+    "links": [
+      {
+        "label": "ミズベクエストの紹介ページ（体験デモつき）",
+        "url": "/mizube-quest/"
+      },
+      {
+        "label": "和竿のブランドが、時計のアプリをつくる理由（WAZAO-IPPON公式サイト）",
+        "url": "https://wazao-ippon.com/editorials/mizube-quest"
+      }
+    ],
     "detail": {
       "title": "水辺の水温を、その日の場所や空の様子と一緒に持ち帰る探検アプリ",
       "what": "水辺の水温を記録する探検アプリの試作",
@@ -392,6 +403,12 @@ export const PROJECTS: Project[] = [
         "width": 1513,
         "height": 1039
       },
+      "share": {
+        "src": "/images/mizube-quest/river.webp",
+        "alt": "川の中で身をかがめ、和竿を持ったまま、時計を着けた手を水に入れる人",
+        "width": 1600,
+        "height": 1068
+      },
       "sections": [
         {
           "no": "01",
@@ -400,7 +417,11 @@ export const PROJECTS: Project[] = [
             "釣りをしていると、水の冷たさのように、体ではたしかに感じているのに、どこにも残らないものがたくさんあります。それを小さな記録として持ち帰るために、竹の釣り竿「和竿」の自社ブランド「WAZAO-IPPON」を育てる中から始めた試みです。",
             "根っこにあるのは、WAZAO-IPPONと同じ「なんなら釣れなくてもいい。」という考え方です。釣果の予測には使わず、人が水辺に出かけるきっかけになることを目指しています。"
           ],
-          "note": "※画面の画像はデザイン案です。数値と地図は見本で、地図やクエストの機能はこれからつくります。"
+          "more": {
+            "label": "ミズベクエストの紹介ページで、体験デモを試す",
+            "href": "/mizube-quest/#play"
+          },
+          "note": "※時計の画面を8つ並べた図は、デザイン案です。数値と地図は見本で、まだつくっていない機能も描いています。"
         },
         {
           "no": "02",
@@ -409,27 +430,78 @@ export const PROJECTS: Project[] = [
           "points": [
             {
               "head": "測る",
-              "text": "Apple Watchを水に入れて、水温と時刻を記録します。"
+              "text": "対応するApple Watchを水に入れて、水温と時刻を記録します。"
             },
             {
               "head": "思い出と一緒に残す",
-              "text": "訪れた場所と、そのときの空の様子をあわせて残します。"
+              "text": "訪れた場所と、そのときの空の様子をあわせて残します。空の様子は、公開されている気象データで補います。"
             },
             {
               "head": "わからないことは空白に",
-              "text": "測った値と、後から補った情報を分けて扱い、取れなかった情報は空白のままにします。"
+              "text": "測った値と、あとから補う情報は、分けて残す。取れなかった情報は、空白のままにする。そういう考えでつくっています。"
             },
             {
               "head": "水辺で確かめる",
-              "text": "実際に川へ持って行き、使いながら直しています。"
+              "text": "実際に川や海へ持って行き、使いながら直しています。"
             }
-          ]
+          ],
+          "gallery": {
+            "photos": [
+              {
+                "src": "/images/mizube-quest/river.webp",
+                "alt": "川の中で身をかがめ、和竿を持ったまま、時計を着けた手を水に入れる人",
+                "caption": "流れに手を入れて、水温を測る（北海道・2026年9月）",
+                "width": 1600,
+                "height": 1068,
+                "wide": true
+              },
+              {
+                "src": "/images/mizube-quest/screen.webp",
+                "alt": "腕に着けたApple Watch。明るい緑の画面に、魚の絵と「水温を測る」のボタンが出ている",
+                "caption": "2026年9月の試作の画面",
+                "width": 1200,
+                "height": 801
+              },
+              {
+                "src": "/images/mizube-quest/trout.webp",
+                "alt": "浅瀬に並んだニジマスと青いルアー、和竿、ケースに入れたApple Watch",
+                "caption": "ニジマスと、和竿と、黒いケースに入れた時計（2026年9月の試作）",
+                "width": 1200,
+                "height": 801
+              }
+            ]
+          }
         },
         {
           "no": "03",
           "head": "いまの動き",
           "paragraphs": [
-            "まだ試作の段階です。水辺でのフィールドテストを重ねています。"
+            "まだ試作の段階で、公開の時期は決まっていません。水辺で使いながら、直し続けています。"
+          ],
+          "timeline": [
+            {
+              "date": "2026.9",
+              "kind": "試作",
+              "head": "北海道の川と海で試す",
+              "text": "釣りの旅に試作を持って行き、川と海で使ってみました。",
+              "place": "北海道"
+            },
+            {
+              "date": "2026.11",
+              "kind": "発信",
+              "head": "ニューヨークの展示に合わせて、Instagramで紹介",
+              "text": "WAZAO-IPPONの展示「THE LONG WAY AROUND」に合わせて、試作中のミズベクエストをInstagramの投稿で紹介しました。",
+              "links": [
+                {
+                  "label": "ニューヨークの展示の報告",
+                  "href": "/news/wazao-ippon-new-york/"
+                },
+                {
+                  "label": "WAZAO-IPPONのInstagram",
+                  "href": "https://www.instagram.com/wazaoippon/"
+                }
+              ]
+            }
           ],
           "more": {
             "label": "道具の想像図と、怪獣や魚の絵（落書き帳）",
@@ -1831,7 +1903,7 @@ export const PROJECTS: Project[] = [
       "title": "「なんなら釣れなくてもいい。」和竿のブランドを、自分たちで育てる",
       "what": "竹の釣り竿「和竿」の自社ブランド",
       "lede": "WAZAO-IPPONは、スタジオサイタマが2020年に始めた、和竿（わざお）の自社ブランドです。和竿は、竹でつくる日本の伝統的な釣り竿のこと。埼玉県川口市の和竿職人との出会いをきっかけに、企画から職人との開発、釣り文化の探訪、発信、販売までを一貫して手がけています。",
-      "body": "竹でつくる日本の伝統的な釣り竿「和竿（わざお）」の自社ブランドです。2020年に、埼玉県川口市の和竿職人と出会ったことから始めました。数十年前に作られて倉庫に眠っていた和竿を職人が直す「リビルド」や、北海道でのテストを重ね、4年かけて開発した渓流ルアー用の和竿「Inheritor」（月3本限定の受注生産）を手がけています。商品より読み物を前面に置くサイトを運営し、各地の釣り文化を訪ね歩いています。",
+      "body": "竹でつくる日本の伝統的な釣り竿「和竿（わざお）」の自社ブランドです。2020年に、埼玉県川口市の和竿職人と出会ったことから始めました。数十年前に作られて倉庫に眠っていた和竿を職人が直す「リビルド」や、北海道でのテストを重ね、4年かけて開発した渓流ルアー用の和竿「Inheritor」（月3本限定の受注生産）を手がけています。商品より読み物を前面に置くサイトを運営し、各地の釣り文化を訪ね歩いています。2026年11月には、ニューヨークで展示「THE LONG WAY AROUND」を開きました。",
       "role": "自社ブランドとして、企画から職人との開発、釣り文化の探訪、発信、販売まで一貫して担当",
       "place": "埼玉県川口市ほか",
       "image": {
@@ -1927,7 +1999,54 @@ export const PROJECTS: Project[] = [
           "no": "03",
           "head": "いまの動き",
           "paragraphs": [
-            "2026年11月には、ニューヨークで和竿と道具の展示を開きました。水辺での体験を記録するアプリ「ミズベクエスト」の試作も進めています。"
+            "2026年は、水温を測るアプリの試作を始め、11月にはニューヨークで展示を開きました。"
+          ],
+          "timeline": [
+            {
+              "date": "2026年〜",
+              "kind": "開発",
+              "head": "水温を測るアプリ「ミズベクエスト」を試作",
+              "text": "Apple Watchで水辺の水温を測り、訪れた場所や空の様子と一緒に残すアプリの試作です。9月には、北海道の川と海で試しました。",
+              "links": [
+                {
+                  "label": "ミズベクエストの取り組み",
+                  "href": "/projects/mizube-quest/"
+                },
+                {
+                  "label": "和竿のブランドが、時計のアプリをつくる理由（WAZAO-IPPON公式サイト）",
+                  "href": "https://wazao-ippon.com/editorials/mizube-quest"
+                }
+              ],
+              "image": {
+                "src": "/images/wazao-log/2026-mizube.webp",
+                "alt": "川の中で身をかがめ、和竿を持ったまま、時計を着けた手を水に入れる人",
+                "width": 640,
+                "height": 480
+              }
+            },
+            {
+              "date": "2026.11.12–14",
+              "kind": "展示",
+              "head": "ニューヨークで「THE LONG WAY AROUND」を開く",
+              "text": "旅の写真のプリントを天井から吊るし、旅で使ってきた和竿と、エギ（イカ釣りの道具）などの釣り道具、上下2巻の写真集を並べました。",
+              "place": "ニューヨーク",
+              "links": [
+                {
+                  "label": "展示の報告と写真",
+                  "href": "/news/wazao-ippon-new-york/"
+                },
+                {
+                  "label": "展示を終えて、代表が書いた記事（WAZAO-IPPON公式サイト）",
+                  "href": "https://wazao-ippon.com/editorials/the-long-way-around-new-york"
+                }
+              ],
+              "image": {
+                "src": "/images/wazao-log/2026-ny.webp",
+                "alt": "ニューヨークの会場に吊るした、木の古いエギ",
+                "width": 640,
+                "height": 480
+              }
+            }
           ],
           "more": {
             "label": "寿司屋のカウンターのような、和竿の店の構想（没企画シリーズ）",

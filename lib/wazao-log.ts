@@ -137,9 +137,9 @@ export const WAZAO_LOG: WazaoYear[] = [
       { id: "2026-kifune", date: "2026.5.30", kind: "展示", head: "貴船の川床に、2年目の席", place: "京都市・貴船", links: site("editorials/hasu-kawadoko"), image: ph("2026-kifune", "貴船の川床に置いたガラスの箱と和竿。うしろに滝") },
       { id: "2026-kaga", date: "2026.7.4", kind: "訪問", head: "金沢で、鮎の毛鉤釣りと加賀竿に出会う", text: "「ドブ釣り」という古い釣りを教わり、加賀竿の工房を訪ねました。", place: "石川県金沢市", links: site("editorials/kaga-ayu-dobuzuri"), image: ph("2026-kaga", "赤い漆で塗り分けた、加賀竿") },
       { id: "2026-koyomi2", date: "2026.8.18", kind: "発信", head: "「釣暦」の12か月がそろう", text: "1月のワカサギから12月のハゼまで、各月の読み物を公開しました。", links: site("editorials/tsurigoyomi") },
-      { id: "2026-mizube", date: "2026", kind: "開発", head: "探検アプリ「ミズベクエスト」の試作", text: "水辺で一人ひとりが感じたことを記録する、アプリの試作です。", links: [{ label: "ミズベクエスト", href: "/projects/mizube-quest/" }] },
-      { id: "2026-book", date: "2026.11", kind: "商品", head: "写真集『THE LONG WAY AROUND』", text: "旅で撮りためた写真を、上下2巻にまとめました。文は代表が書いています。", image: ph("2026-book", "会場の机に並べた写真集と道具") },
-      { id: "2026-ny", date: "2026.11", kind: "展示", head: "ニューヨークのポップアップ「THE LONG WAY AROUND」", text: "写真のプリントと、旅をともにした和竿と道具を並べ、写真集を先行して販売しました。", place: "ニューヨーク", image: ph("2026-ny", "ニューヨークの会場に吊るした、木の古いエギ") },
+      { id: "2026-mizube", date: "2026", kind: "開発", head: "探検アプリ「ミズベクエスト」の試作", text: "Apple Watchで水温を測り、訪れた場所や空の様子と一緒に残すアプリです。9月には、北海道の川と海で試しました。", links: [{ label: "ミズベクエスト", href: "/projects/mizube-quest/" }, ...site("editorials/mizube-quest")], image: ph("2026-mizube", "川の中で身をかがめ、和竿を持ったまま、時計を着けた手を水に入れる人") },
+      { id: "2026-book", date: "2026.11", kind: "発信", head: "写真集『THE LONG WAY AROUND』", text: "旅で撮りためた写真を、上下2巻にまとめました。文は代表が書いています。", links: [{ label: "写真集を並べた展示", href: "/news/wazao-ippon-new-york/" }], image: ph("2026-book", "会場の机に並べた写真集と道具") },
+      { id: "2026-ny", date: "2026.11.12–14", kind: "展示", head: "ニューヨークのポップアップ「THE LONG WAY AROUND」", text: "写真のプリントと、旅をともにした和竿、釣り道具を並べ、写真集を手に取って見てもらいました。", place: "ニューヨーク", links: [{ label: "展示の報告と写真", href: "/news/wazao-ippon-new-york/" }, ...site("editorials/the-long-way-around-new-york")], image: ph("2026-ny", "ニューヨークの会場に吊るした、木の古いエギ") },
     ],
   },
 ]

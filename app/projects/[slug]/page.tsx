@@ -37,9 +37,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params
   const project = projectBySlug(slug)
   if (!project?.detail) return {}
-  // 共有の画像に使えるのは写真だけ（絵の svg は、SNS が読めない）。
+  // 共有の画像に使えるのは写真だけ（絵の svg は、SNS が読めない）。共有のための写真（share）があれば、それを使う。
   const visual = projectVisual(project)
-  const image = visual && visual.kind !== "art" ? visual : undefined
+  const image = project.detail.share ?? (visual && visual.kind !== "art" ? visual : undefined)
   return pageMetadata({
     title: titleOf(project),
     description: project.detail.lede,
@@ -111,14 +111,17 @@ export default async function ProjectPage({ params }: Params) {
       label: "関連リンク",
       value: (
         <ul className="space-y-1">
-          {links.map((link) => (
-            <li key={link.url}>
-              <a href={link.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                {link.label}
-                <span aria-hidden="true"> ↗</span>
-              </a>
-            </li>
-          ))}
+          {links.map((link) => {
+            const outside = link.url.startsWith("http")
+            return (
+              <li key={link.url}>
+                <a href={link.url} {...(outside ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={linkClass}>
+                  {link.label}
+                  {outside ? <span aria-hidden="true"> ↗</span> : null}
+                </a>
+              </li>
+            )
+          })}
         </ul>
       ),
     })

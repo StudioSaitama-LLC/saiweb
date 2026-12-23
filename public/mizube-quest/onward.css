@@ -1,0 +1,21 @@
+/* つづきのページへの案内（会社サイトに置くときに足した） */
+.onward{border-top:1px solid var(--line);padding-top:52px;padding-bottom:64px}
+.onward h2{font-size:22px;margin-bottom:22px}
+.onward ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.onward a{display:block;height:100%;padding:22px 24px 24px;border:1px solid var(--line);border-radius:6px 24px 6px 24px;text-decoration:none;color:var(--ink)}
+.onward a:hover{background:#e7ebcf;border-color:var(--ink)}
+.onward strong{display:block;font-size:15px;line-height:1.8}
+.onward i{font-style:normal}
+.onward b{font-weight:inherit;white-space:nowrap}
+.onward a span{display:block;margin-top:8px;font-size:12px;line-height:1.9;color:var(--muted)}
+.culture-copy .text-link{margin-top:18px}
+.site-footer p a{color:inherit;text-underline-offset:3px}
+/* 小さすぎる字を、読める大きさに（いちばん小さい字で 11px。頭の名前と、相棒の札だけ 10px） */
+.maker-note{font-size:12px;margin-top:10px}.maker-note a{display:inline-flex;align-items:center;min-height:32px;text-underline-offset:5px}
+.brand small,.companion-stamp small{font-size:10px}.companion-stamp>span,.demo-top,.demo-pill,.demo-bottom{font-size:11px}
+.quiet-note,.source-note,.demo-guidance,.making details p{font-size:12px}
+.hero-art figcaption,.field-photo-hero figcaption,.eyebrow,.photo-number,.experiment-note,.demo-caption,.demo-value small,.records-visual figcaption,.screen-hint,.external-note,.culture-photo figcaption,.site-footer p,.site-footer>span{font-size:11px}
+.demo-cancel,.text-link{font-size:12px}.experience-steps p,.data-sources dd,.making summary{font-size:13px}
+@media(max-width:1050px){.companion-stamp>span{font-size:10px;letter-spacing:0}}
+@media(max-width:760px){.site-header nav,.site-header .nav-play{font-size:12px}.companion-stamp>span{font-size:10px}.product-line,.outlook-intro{font-size:12px}.field-heading>p,.field-photo-grid figcaption p,.culture-copy>p:not(.eyebrow),.making-heading>p,.making-columns p,.closing p{font-size:13px}.making details p{font-size:12px}.demo-label,.text-link,.dialog-bar h2,.dialog-bar button{font-size:12px}}
+@media(max-width:760px){.onward{padding-top:38px;padding-bottom:46px}.onward h2{font-size:20px;margin-bottom:16px}.onward ul{grid-template-columns:1fr;gap:12px}.onward a{padding:17px 20px 19px}.onward strong{font-size:14px}}

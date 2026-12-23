@@ -12,6 +12,7 @@
 | 取り組み・実績の一覧 | <https://studiosaitama.com/projects/> |
 | 主な取り組みの個別のページ | `https://studiosaitama.com/projects/<名前>/` |
 | お知らせの一覧 | <https://studiosaitama.com/news/> |
+| ミズベクエストの紹介ページ（体験デモつき） | <https://studiosaitama.com/mizube-quest/> |
 | 会社概要・よくある質問 | <https://studiosaitama.com/company/> |
 | 埼玉のAI、略してサイ | <https://studiosaitama.com/ai/>（`/aix/` から転送します） |
 | 声の記録（話したことをAIの手がかりにするまで） | <https://studiosaitama.com/ai/voice/> |
@@ -37,6 +38,7 @@
 | `lib/posts/` | お知らせの記事と、日々の記録（1〜2 文）。1 件 1 ファイルの JSON で、ファイル名が `slug` になります。足したら `node scripts/posts.mjs sync` でサイトマップをそろえ、`node scripts/posts.mjs check` で形・画像・リンク先を確かめます（`pnpm build` も最初に確かめ、誤りがあれば止まります） |
 | `lib/seo.ts` | 題名・説明と構造化データ（JSON-LD）の組み立て |
 | `public/` | 画像・3D モデル・`robots.txt`・`sitemap.xml`・IndexNow の鍵のファイル |
+| `public/mizube-quest/` | ミズベクエストの紹介ページ。ほかのページと違い、HTML をそのまま置いています（文・題名・説明・構造化データは `index.html` を直します） |
 | `assets/fonts/` | 和文の書体の元のファイルと許諾（SIL Open Font License） |
 | `scripts/` | 和文の書体づくり、AI 向けの案内（`llms.txt`）づくり、IndexNow への知らせ、画像の最適化、OG 画像の生成、検索順位の見張り（説明は `docs/seo-rank-watch.md`） |
 | `data/seo/` | 検索順位の見張りの公開の設定と、空のひな形（実測の数字はこのリポに入れません） |
