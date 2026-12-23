@@ -1,6 +1,6 @@
 // サイ坊が育ってきた刻み（/ai/saibo/ の「小さな刻み」）。日付は、プログラムの変更の記録による。
 // changes は、その月にプログラムを変えた回数。サイ坊を動かしている 2 つのプログラム（考える側と、チャットにつなぐ側）の
-// 変更の記録（コミット）を足した数で、枝を取り込んだだけの記録（マージ）は数えない。12月は21日まで。
+// 変更の記録（コミット）を足した数で、枝を取り込んだだけの記録（マージ）は数えない。最後の月は SAIBO_CHANGES_UNTIL の日まで。
 // 取引先の名前、守りの仕組み、サーバーの構成、費用の話は書かない。
 import type { Step, StepGroup } from "@/components/step-log"
 
@@ -88,5 +88,5 @@ export const SAIBO_STEPS: StepGroup[] = SAIBO_MONTHS.map((m) => ({
   label: m.month,
   title: m.title,
   steps: m.steps,
-  bar: { text: `プログラムの変更 ${count(m.changes)}回${m.month === "12月" ? "（21日まで）" : ""}`, percent: Math.round((m.changes / MAX) * 100) },
+  bar: { text: `プログラムの変更 ${count(m.changes)}回${SAIBO_CHANGES_UNTIL.startsWith(m.month) ? `（${SAIBO_CHANGES_UNTIL.slice(m.month.length)}まで）` : ""}`, percent: Math.round((m.changes / MAX) * 100) },
 }))

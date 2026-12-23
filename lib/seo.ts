@@ -15,6 +15,13 @@ export const SITE_DESCRIPTION = `${COMPANY.name}（${COMPANY.nameEn}／${COMPANY
 
 export const OG_IMAGE = { url: "/og-image.png", width: 1200, height: 630, alt: `${COMPANY.name}（${COMPANY.nameEn}）` }
 
+// 記事と日々の記録のフィード。どのページの head からも案内する。
+export const FEEDS = { title: `${COMPANY.name}のお知らせ`, rss: "/feed.xml", json: "/feed.json" }
+const FEED_TYPES = {
+  "application/rss+xml": [{ url: FEEDS.rss, title: FEEDS.title }],
+  "application/feed+json": [{ url: FEEDS.json, title: FEEDS.title }],
+}
+
 type ShareImage = { url: string; width?: number; height?: number; alt: string }
 
 // ページごとの題名・説明・canonical・OGP をまとめて返す（Next は openGraph を親から足し合わせないので毎回すべて渡す）。
@@ -24,7 +31,7 @@ export function pageMetadata({ title, description, path, image = OG_IMAGE, artic
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, types: FEED_TYPES },
     openGraph: {
       title,
       description,
@@ -200,7 +207,23 @@ export function projectListNode(projects: Project[]) {
   }
 }
 
+export const NEWS_PATH = "/news/"
+export const NEWS_LIST_ID = `${SITE_URL}${NEWS_PATH}#list`
+
+// お知らせの一覧（新しい順）。サイトの中にページを持つ記事だけを並べる。
+export function newsListNode(articles: NewsArticle[]) {
+  return {
+    "@type": "ItemList",
+    "@id": NEWS_LIST_ID,
+    name: `${COMPANY.name}のお知らせ`,
+    numberOfItems: articles.length,
+    itemListOrder: "https://schema.org/ItemListOrderDescending",
+    itemListElement: articles.map((a, index) => ({ "@type": "ListItem", position: index + 1, item: newsArticleNode(a) })),
+  }
+}
+
 // お知らせ 1 件（サイトの中にページを持つもの）。発行者は会社の項目を @id で指す。公開日が決まるまでは日付を書かない。
+// event のある記事の date はできごとの日なので、公開日にも更新日にも使わない（更新日は updated があるときだけ書く）。
 export function newsArticleNode(a: NewsArticle) {
   const path = `/news/${a.slug}/`
   return {
@@ -211,7 +234,7 @@ export function newsArticleNode(a: NewsArticle) {
     description: a.sub,
     url: `${SITE_URL}${path}`,
     inLanguage: "ja",
-    ...(a.date && !a.event ? { datePublished: a.date, dateModified: a.date } : {}),
+    ...(a.date && !a.event ? { datePublished: a.date, dateModified: a.updated ?? a.date } : a.updated ? { dateModified: a.updated } : {}),
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     image: `${SITE_URL}${a.image?.src ?? OG_IMAGE.url}`,

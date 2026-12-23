@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/build-fonts.mjs && next dev",
-    "build": "node scripts/build-fonts.mjs && next build && node scripts/build-llms.mjs",
+    "build": "node scripts/posts.mjs check && node scripts/build-fonts.mjs && next build && node scripts/build-llms.mjs",
     "start": "next start",
     "lint": "next lint",
     "optimize-images": "node scripts/optimize-images.mjs"
