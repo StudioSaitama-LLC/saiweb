@@ -40,10 +40,10 @@ const monthLabel = (month: string) => `${month.slice(0, 4)}年${Number(month.sli
 function NoteRow({ note }: { note: NewsNote }) {
   const external = note.href?.startsWith("http")
   return (
-    <li id={note.slug} className="scroll-mt-28 grid grid-cols-1 gap-x-6 gap-y-1 border-b border-blue-500/25 py-4 items-baseline md:grid-cols-[130px_150px_1fr]">
+    <li id={note.slug} className="scroll-mt-28 grid grid-cols-1 gap-x-6 gap-y-1 border-b border-blue-500/25 py-4 items-baseline md:grid-cols-[130px_150px_minmax(0,1fr)]">
       <time dateTime={note.date} className="font-bold text-blue-700 text-[13px]">{dateLabel(note.date)}</time>
       <span className="text-[11px] font-extrabold tracking-[0.08em] text-blue-600">{note.kind}</span>
-      <p className="max-w-[60em] font-japanese font-normal text-[14px] md:text-[15px] leading-[1.8] text-slate-800">
+      <p className="max-w-[60em] [overflow-wrap:anywhere] font-japanese font-normal text-[14px] md:text-[15px] leading-[1.8] text-slate-800">
         {note.text}
         {note.href ? (
           <a href={note.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="ml-3 inline-block japanese-text text-blue-600 underline underline-offset-4 hover:text-blue-700">

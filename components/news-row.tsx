@@ -11,7 +11,7 @@ export default function NewsRow({ item }: { item: NewsItem }) {
       <a
         href={item.href}
         {...(internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-        className={`group grid grid-cols-1 gap-x-6 gap-y-2 py-6 items-baseline ${item.image ? "md:grid-cols-[130px_150px_1fr_200px]" : "md:grid-cols-[130px_150px_1fr]"}`}
+        className={`group grid grid-cols-1 gap-x-6 gap-y-2 py-6 items-baseline ${item.image ? "md:grid-cols-[130px_150px_minmax(0,1fr)_200px]" : "md:grid-cols-[130px_150px_minmax(0,1fr)]"}`}
       >
         {item.date ? (
           <time dateTime={item.date} className="font-bold text-blue-700 text-[15px]">{dateLabel(item.date)}</time>
@@ -19,7 +19,7 @@ export default function NewsRow({ item }: { item: NewsItem }) {
           <span className="font-bold text-blue-700 text-[15px]">{item.dateLabel}</span>
         )}
         <span className="text-[12px] font-extrabold tracking-[0.08em] text-blue-600">{item.kind}</span>
-        <span className="japanese-text text-[17px] md:text-[19px] leading-[1.7] text-blue-600">
+        <span className="[overflow-wrap:anywhere] japanese-text text-[17px] md:text-[19px] leading-[1.7] text-blue-600">
           <span className="group-hover:underline underline-offset-4">{item.title}</span>
           {item.sub ? <span className="block mt-1 font-japanese font-normal text-[14px] leading-[1.8] text-slate-800">{item.sub}</span> : null}
           {internal ? null : <span className="sr-only">（PR TIMES・別のタブで開きます）</span>}

@@ -25,9 +25,9 @@ export default function NewsSection() {
       {notes.length > 0 ? (
         <ul aria-label="日々の記録" className="mt-8 space-y-3">
           {notes.map((note) => (
-            <li key={note.slug} className="grid grid-cols-1 gap-x-6 gap-y-0.5 items-baseline md:grid-cols-[130px_1fr]">
+            <li key={note.slug} className="grid grid-cols-1 gap-x-6 gap-y-0.5 items-baseline md:grid-cols-[130px_minmax(0,1fr)]">
               <time dateTime={note.date} className="font-bold text-blue-700 text-[13px]">{dateLabel(note.date)}</time>
-              <span className="max-w-[60em] font-japanese font-normal text-[14px] leading-[1.8] text-slate-800">{note.text}</span>
+              <span className="max-w-[60em] [overflow-wrap:anywhere] font-japanese font-normal text-[14px] leading-[1.8] text-slate-800">{note.text}</span>
             </li>
           ))}
         </ul>

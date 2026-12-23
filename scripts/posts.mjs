@@ -1,6 +1,7 @@
 // lib/posts/ の記事と日々の記録（1 件 1 ファイルの JSON）の検査と、サイトマップの更新。
 //   node scripts/posts.mjs check  形・字数・日付・画像・リンク先・サイトマップを確かめる。誤りがあれば 1 で終わる（`pnpm build` が最初に動かす）
 //   node scripts/posts.mjs sync   public/sitemap.xml に記事の URL を足し、/news/ と記事の lastmod をそろえる。何度動かしても同じ結果になる
+import { spawnSync } from "node:child_process"
 import { readFileSync, readdirSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -9,16 +10,38 @@ const ROOT = join(fileURLToPath(import.meta.url), "..", "..")
 const POSTS_DIR = join(ROOT, "lib", "posts")
 const SITEMAP = join(ROOT, "public", "sitemap.xml")
 const SITE = "https://studiosaitama.com"
+const SITE_HOST = new URL(SITE).hostname
 
 // PRESS RELEASE は配信済みのプレスリリースだけに使う札なので、ここには入れない（lib/news.ts に手で書く）。
 const KINDS = ["AI", "WAZAO-IPPON", "MIZUBE QUEST", "EVENT", "EXHIBITION", "WORKS", "COMPANY"]
-const MAX = { noteText: 120, xTitle: 24, xSay: 90 }
+// 長さの上限（字）
+const MAX = {
+  noteText: 120, xTitle: 24, xSay: 90,
+  title: 60, sub: 60, lead: 240, event: 40, head: 40, linkLabel: 50,
+  paragraph: 500, item: 200, dlCaption: 60, dlName: 40, dlValue: 300, photoCaption: 80, alt: 160,
+}
+// 並びの数の上限
+const MAX_COUNT = { sections: 12, blocks: 20, items: 30, rows: 30, photos: 12, links: 8 }
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/
 
 const read = (...path) => readFileSync(join(ROOT, ...path), "utf8")
 const isObject = (v) => typeof v === "object" && v !== null && !Array.isArray(v)
 const isText = (v) => typeof v === "string" && v.trim() !== ""
 const lengthOf = (s) => [...s].length
+
+// 画面に出ないか、フィードを壊すか、文の向きを変える文字。
+const BAD_CHAR = /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff\ufffe\uffff]|\p{Cs}/u
+function badChar(s) {
+  const char = s.match(BAD_CHAR)?.[0]
+  return char === undefined ? "" : `使えない文字（制御文字・見えない文字など）があります: U+${char.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")}`
+}
+
+// HTML のタグや Markdown の記号。書いた記号がそのまま画面に出る。
+const MARKUP = [/<[a-z/!]/i, /\*\*/, /\]\(/, /`/, /^\s*(#+|>|[-*])\s/]
+function markup(s) {
+  const found = MARKUP.map((pattern) => s.match(pattern)?.[0]).find(Boolean)
+  return found ? `HTML や Markdown の記号は使えません: ${found}` : ""
+}
 
 // 日本時間の今日（YYYY-MM-DD）
 const today = () => new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10)
@@ -36,10 +59,10 @@ function loadPosts() {
   const posts = []
   const errors = []
   for (const file of readdirSync(POSTS_DIR).sort()) {
-    if (file.startsWith(".")) continue
+    if (file === ".gitkeep") continue
     const where = `lib/posts/${file}`
-    if (!file.endsWith(".json")) {
-      errors.push(`${where}: JSON のファイルだけを置きます`)
+    if (file.startsWith(".") || !file.endsWith(".json")) {
+      errors.push(`${where}: 「.」で始まらない JSON のファイルだけを置きます`)
       continue
     }
     try {
@@ -56,30 +79,34 @@ function loadPosts() {
 // lib/news.ts に手で書いた記事の slug。
 const handwrittenSlugs = () => [...read("lib", "news.ts").matchAll(/^\s*"?slug"?:\s*"([^"]+)"/gm)].map((m) => m[1])
 
-// lib/projects.ts のうち、個別のページを持つ（detail のある）取り組みの slug。
-function projectSlugs() {
+// lib/projects.ts の取り組み。{ slug, detail }。detail は、個別のページを持つかどうか。
+function projects() {
   const list = read("lib", "projects.ts").split(/^export const PROJECTS\b.*$/m)[1]?.split(/^\]/m)[0] ?? ""
   return list
     .split(/^ {2}\{$/m)
-    .filter((block) => /^ {4}"?detail"?:/m.test(block))
-    .map((block) => block.match(/^ {4}"?slug"?:\s*"([^"]+)"/m)?.[1])
-    .filter(Boolean)
+    .map((block) => ({ slug: block.match(/^ {4}"?slug"?:\s*"([^"]+)"/m)?.[1], detail: /^ {4}"?detail"?:/m.test(block) }))
+    .filter(({ slug }) => slug)
 }
 
-// サイトの中の道筋。app/ の固定のページ（/company/ など）と、slug のあるページ、フィード。
-function sitePaths(articleSlugs) {
-  const paths = new Set()
+// サイトの中のページの道筋 → そのページの中で、「#」の先に書ける id かを見る関数。
+// app/ の固定のページ（/company/ など）と、slug のあるページ。フィードは読み物ではないので入れない。
+function sitePaths(articleSlugs, noteSlugs) {
+  const paths = new Map()
+  const none = () => false
   const walk = (dir, path) => {
     for (const entry of readdirSync(join(ROOT, "app", dir), { withFileTypes: true })) {
       if (entry.isDirectory()) {
         if (!entry.name.startsWith("[")) walk(join(dir, entry.name), `${path}${entry.name}/`)
-      } else if (entry.name === "page.tsx") paths.add(path)
-      else if (entry.name === "route.ts") paths.add(path.slice(0, -1))
+      } else if (entry.name === "page.tsx") paths.set(path, (id) => read("app", dir, "page.tsx").includes(` id="${id}"`))
     }
   }
   walk("", "/")
-  for (const slug of projectSlugs()) paths.add(`/projects/${slug}/`)
-  for (const slug of articleSlugs) paths.add(`/news/${slug}/`)
+  const all = projects()
+  for (const { slug, detail } of all) if (detail) paths.set(`/projects/${slug}/`, none)
+  for (const slug of articleSlugs) paths.set(`/news/${slug}/`, none)
+  // この 2 つは、データの slug を id にして並べている（/projects/ は components/project-list.tsx）。
+  paths.set("/projects/", (id) => all.some(({ slug }) => slug === id))
+  paths.set("/news/", (id) => noteSlugs.includes(id))
   return paths
 }
 
@@ -127,12 +154,18 @@ function checkPost(post, { error, images, site }) {
   const text = (value, where, max) => {
     if (value === undefined) return // 無いことは fields が伝える
     if (!isText(value)) error(where, "空でない文字にします")
-    else if (max && lengthOf(value) > max) error(where, `${max} 字までです（いま ${lengthOf(value)} 字）`)
+    else {
+      for (const problem of [badChar(value), markup(value)]) if (problem) error(where, problem)
+      if (lengthOf(value) > max) error(where, `${max} 字までです（いま ${lengthOf(value)} 字）`)
+    }
   }
-  const list = (value, where, each) => {
+  const list = (value, where, max, each) => {
     if (value === undefined) return
     if (!Array.isArray(value) || value.length === 0) error(where, "1 つ以上の並び [ ] にします")
-    else value.forEach((item, index) => each(item, `${where}[${index}]`))
+    else {
+      if (value.length > max) error(where, `${max} 件までです（いま ${value.length} 件）`)
+      value.forEach((item, index) => each(item, `${where}[${index}]`))
+    }
   }
   const date = (value, where) => {
     if (value === undefined) return
@@ -142,13 +175,13 @@ function checkPost(post, { error, images, site }) {
   const href = (value, where) => {
     if (value === undefined) return
     if (!isText(value)) return error(where, "空でない文字にします")
-    const problem = linkProblem(value, site)
-    if (problem) error(where, `${problem}: ${value}`)
+    const problem = badChar(value) || linkProblem(value, site)
+    if (problem) error(where, `${problem}: ${JSON.stringify(value)}`)
   }
   const image = (value, where, optional) => {
     if (!fields(value, where, { required: ["src", "alt", "width", "height"], optional })) return
-    text(value.alt, `${where}.alt`)
-    if ("caption" in value) text(value.caption, `${where}.caption`)
+    text(value.alt, `${where}.alt`, MAX.alt)
+    if ("caption" in value) text(value.caption, `${where}.caption`, MAX.photoCaption)
     if ("wide" in value && typeof value.wide !== "boolean") error(`${where}.wide`, "true か false にします")
     if (value.src === undefined) return
     if (typeof value.src !== "string" || !value.src.startsWith("/images/")) error(`${where}.src`, "/images/ から始めます")
@@ -171,28 +204,30 @@ function checkPost(post, { error, images, site }) {
     return
   }
 
-  for (const key of ["title", "sub", "lead", "event"]) text(post[key], key)
+  for (const key of ["title", "sub", "lead", "event"]) text(post[key], key, MAX[key])
   date(post.updated, "updated")
   if (isDate(post.date) && isDate(post.updated) && post.updated < post.date) error("updated", "date より前の日付です")
   if ("image" in post) image(post.image, "image")
-  list(post.links, "links", (link, where) => {
+  list(post.links, "links", MAX_COUNT.links, (link, where) => {
     if (!fields(link, where, { required: ["label", "href"] })) return
-    text(link.label, `${where}.label`)
+    text(link.label, `${where}.label`, MAX.linkLabel)
     href(link.href, `${where}.href`)
   })
-  list(post.sections, "sections", (section, where) => {
+  list(post.sections, "sections", MAX_COUNT.sections, (section, where) => {
     if (!fields(section, where, { required: ["head", "blocks"] })) return
-    text(section.head, `${where}.head`)
-    list(section.blocks, `${where}.blocks`, (block, at) => {
+    text(section.head, `${where}.head`, MAX.head)
+    list(section.blocks, `${where}.blocks`, MAX_COUNT.blocks, (block, at) => {
       if (!isObject(block) || !Object.hasOwn(BLOCKS, block.type)) return error(at, `type は ${Object.keys(BLOCKS).join("・")} のどれかにします`)
       fields(block, at, BLOCKS[block.type])
-      if ("text" in block) text(block.text, `${at}.text`)
-      if ("caption" in block) text(block.caption, `${at}.caption`)
-      list(block.items, `${at}.items`, (item, i) => text(item ?? null, i))
-      list(block.rows, `${at}.rows`, (row, i) => {
-        if (!Array.isArray(row) || row.length !== 2 || !row.every(isText)) error(i, '["項目", "中身"] の 2 つ組にします')
+      if ("text" in block) text(block.text, `${at}.text`, MAX.paragraph)
+      if ("caption" in block) text(block.caption, `${at}.caption`, MAX.dlCaption)
+      list(block.items, `${at}.items`, MAX_COUNT.items, (item, i) => text(item ?? null, i, MAX.item))
+      list(block.rows, `${at}.rows`, MAX_COUNT.rows, (row, i) => {
+        if (!Array.isArray(row) || row.length !== 2 || !row.every(isText)) return error(i, '["項目", "中身"] の 2 つ組にします')
+        text(row[0], `${i}[0]`, MAX.dlName)
+        text(row[1], `${i}[1]`, MAX.dlValue)
       })
-      list(block.photos, `${at}.photos`, (photo, i) => image(photo, i, ["caption", "wide"]))
+      list(block.photos, `${at}.photos`, MAX_COUNT.photos, (photo, i) => image(photo, i, ["caption", "wide"]))
       if ("columns" in block && ![2, 3].includes(block.columns)) error(`${at}.columns`, "2 か 3 にします")
       if ("shape" in block && !["tall", "phone"].includes(block.shape)) error(`${at}.shape`, "tall か phone にします")
     })
@@ -200,15 +235,27 @@ function checkPost(post, { error, images, site }) {
 }
 
 // リンク先の誤り。無ければ空。外のページは、開けるかどうかまでは見ない。
-function linkProblem(href, { paths, noteSlugs }) {
+function linkProblem(href, { paths }) {
+  if (/\s/.test(href)) return "リンク先に空白や改行は入れられません"
   if (!href.startsWith("/") || href.startsWith("//")) {
     const url = URL.canParse(href) ? new URL(href) : null
-    if (url?.protocol !== "https:") return "リンク先は、サイトの中なら / から、外なら https:// から書きます"
-    return url.origin === SITE ? "サイトの中のページは / から書きます" : ""
+    if (!href.startsWith("https://") || !url) return "リンク先は、サイトの中なら / から、外なら https:// から書きます"
+    if (url.username || url.password) return "リンク先に、利用者名やパスワードは書けません"
+    const host = url.hostname.replace(/\.$/, "")
+    if (host === SITE_HOST) return "サイトの中のページは / から書きます"
+    // 「.」の無い名前（localhost など）と [ ] で囲む IPv6 も、外からは開けない。
+    const closed = !host.includes(".") || /^[\d.]+$/.test(host) || /\.(localhost|local|internal|ts\.net)$/.test(host) || host.endsWith(`.${SITE_HOST}`)
+    return closed ? "外の人が開けるページだけを書きます（社内の名前・IP アドレス・自社のサブドメインは書けません）" : ""
   }
   const [, path, hash] = href.match(/^([^?#]*)(?:\?[^#]*)?(?:#(.*))?$/)
-  if (!paths.has(path) && !inPublic(path)) return paths.has(`${path}/`) ? "リンク先の終わりに / を付けます" : "リンク先のページがありません"
-  if (path === "/news/" && hash && !noteSlugs.includes(hash)) return "リンク先の日々の記録がありません"
+  const page = paths.get(path)
+  if (!page) {
+    if (paths.has(`${path}/`)) return "リンク先の終わりに / を付けます"
+    // public/ のうち、人に見せるのは画像と PDF だけ（robots.txt などへはつながない）。
+    const file = (path.startsWith("/images/") || path.endsWith(".pdf")) && inPublic(path)
+    if (!file) return "リンク先のページがありません"
+  }
+  if (hash !== undefined && !(page && /^[\w-]+$/.test(hash) && page(hash))) return "リンク先のページに、「#」の先の場所がありません"
   return ""
 }
 
@@ -243,9 +290,20 @@ const sitemapEntries = (xml) =>
     lastmod: raw.match(/<lastmod>\s*([^<\s]+)\s*<\/lastmod>/)?.[1] ?? "",
   }))
 
-// 記事のページの更新日。過去のできごとの記事（event）は date ができごとの日なので使わず、updated が無ければ空を返す。
+// 記事に書いてある、ページの更新日。過去のできごとの記事（event）は date ができごとの日なので使わず、updated が無ければ空を返す。
+// 後から足した記事もあるので、サイトマップの lastmod（ページが世に出た日）は、これより新しくてよい。
 const lastmodOf = (post) => post.updated ?? (post.event ? "" : post.date)
 const latestOf = (posts) => posts.map(({ post }) => lastmodOf(post) || post.date).sort().at(-1) ?? ""
+
+// lib/posts/ の記事と記録が、公開中のもの（origin/main。無ければ HEAD）から変わっているか。git が使えなければ false。
+function postsChanged() {
+  const git = (...args) => spawnSync("git", ["-C", ROOT, ...args], { encoding: "utf8" })
+  const files = ":(glob)lib/posts/*.json"
+  const base = ["origin/main", "HEAD"].find((ref) => git("rev-parse", "--verify", "--quiet", `${ref}^{commit}`).status === 0)
+  if (!base) return false
+  // 足したばかりのファイルは diff に出ないので、別に見る。
+  return git("diff", "--quiet", base, "--", files).status === 1 || Boolean(git("ls-files", "--others", "--", files).stdout)
+}
 
 function checkSitemap(posts, handwritten) {
   const errors = []
@@ -255,14 +313,18 @@ function checkSitemap(posts, handwritten) {
   for (const { url } of entries.filter((e, index) => entries.findIndex((other) => other.url === e.url) !== index)) errors.push(`public/sitemap.xml: 同じ URL が 2 つあります: ${url}`)
 
   const articles = posts.filter(({ post }) => post.type === "article")
+  const checkLastmod = (path, { lastmod }, oldest) => {
+    if (!isDate(lastmod)) errors.push(`public/sitemap.xml: ${path} の lastmod を YYYY-MM-DD の日付にします（いま「${lastmod}」）`)
+    else if (lastmod > today()) errors.push(`public/sitemap.xml: ${path} の lastmod（${lastmod}）が未来の日付です（日本時間の今日は ${today()}）`)
+    else if (lastmod < oldest) error(`${path} の lastmod（${lastmod}）が、記事や記録の日付（${oldest}）より前です`)
+  }
   const news = byUrl.get(NEWS_URL)
   if (!news) error("/news/ がありません")
-  else if (news.lastmod < latestOf(posts)) error(`/news/ の lastmod（${news.lastmod}）が、いちばん新しい記事や記録（${latestOf(posts)}）より前です`)
+  else checkLastmod("/news/", news, latestOf(posts))
   for (const { post } of articles) {
     const entry = byUrl.get(urlOf(post.slug))
-    const want = lastmodOf(post)
     if (!entry) error(`/news/${post.slug}/ がありません`)
-    else if (want && entry.lastmod !== want) error(`/news/${post.slug}/ の lastmod（${entry.lastmod}）が、記事の日付（${want}）と違います`)
+    else checkLastmod(`/news/${post.slug}/`, entry, lastmodOf(post))
   }
   for (const slug of handwritten) if (!byUrl.has(urlOf(slug))) error(`/news/${slug}/ がありません`)
   const known = new Set([NEWS_URL, ...handwritten.map(urlOf), ...articles.map(({ post }) => urlOf(post.slug))])
@@ -271,6 +333,8 @@ function checkSitemap(posts, handwritten) {
 }
 
 // 変える所だけを書き換える。ほかの行と並びは触らない。新しい記事は /news/ のすぐ下に、新しい順で入れる。
+// lastmod は新しい日付へ進めるだけで、古い日付へは戻さない。
+// トップ（/）の lastmod は変えない（お知らせの並びが入れ替わるだけで、本文は変わらないため）。
 function sync() {
   const { posts, errors } = loadPosts()
   for (const { file, name, post } of posts) {
@@ -292,21 +356,20 @@ function sync() {
   const known = new Set([NEWS_URL, ...handwritten.map(urlOf), ...articles.map(({ post }) => urlOf(post.slug))])
   for (const entry of sitemapEntries(xml)) if (entry.url.startsWith(NEWS_URL) && !known.has(entry.url)) xml = xml.replace(entry.raw, "")
 
-  const latest = latestOf(posts) || today()
+  // 一覧は、記事や記録が変わった時に今日へ進める。日付の古いものを足した時も、中身は今日変わっているため。
+  const latest = postsChanged() ? today() : latestOf(posts)
   const news = find(NEWS_URL)
-  if (!news) xml = xml.replace("</urlset>", () => `${blockOf(NEWS_URL, latest)}</urlset>`)
-  else if (posts.length > 0 && news.lastmod < latest) setLastmod(news, latest)
+  if (!news) xml = xml.replace("</urlset>", () => `${blockOf(NEWS_URL, today())}</urlset>`)
+  else if (news.lastmod < latest) setLastmod(news, latest)
 
   for (const { post } of articles) {
     const entry = find(urlOf(post.slug))
-    const want = lastmodOf(post)
     // 日付の順に /news/ のすぐ下へ入れていくので、最後に入れたいちばん新しい記事が先頭になる。
+    // 足す記事の lastmod は今日にする。前の日付の記事でも、ページが世に出るのは今日のため。
     if (!entry) {
-      // 更新日の分からない記事（event だけがある）を足した日は、/news/ も今日にする。
-      if (!want && find(NEWS_URL).lastmod < today()) setLastmod(find(NEWS_URL), today())
       const { raw } = find(NEWS_URL)
-      xml = xml.replace(raw, () => `${raw}${blockOf(urlOf(post.slug), want || today())}`)
-    } else if (want && entry.lastmod !== want) setLastmod(entry, want)
+      xml = xml.replace(raw, () => `${raw}${blockOf(urlOf(post.slug), today())}`)
+    } else if (entry.lastmod < lastmodOf(post)) setLastmod(entry, lastmodOf(post))
   }
 
   if (xml === before) return console.log("sitemap.xml: 変わりありません")
@@ -323,7 +386,7 @@ async function check() {
   const { posts, errors } = loadPosts()
   const handwritten = handwrittenSlugs()
   const ofType = (type) => posts.filter(({ post }) => post.type === type).map(({ name }) => name)
-  const site = { paths: sitePaths([...handwritten, ...ofType("article")]), noteSlugs: ofType("note") }
+  const site = { paths: sitePaths([...handwritten, ...ofType("article")], ofType("note")) }
   const images = []
   const seen = new Map()
   for (const { file, name, post } of posts) {
