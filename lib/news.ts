@@ -12,6 +12,9 @@ export type NewsBlock =
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
   | { type: "dl"; caption: string; rows: [string, string][] }
+  | { type: "links"; links: NewsLink[] } // 文のすぐ下に置く、続きのページ
+
+export type NewsLink = { label: string; href: string }
 
 // SNS で紹介する時の短い題と文。画面には出さず、フィード（/feed.json）に入れる。
 export type NewsShare = { title: string; say: string }
@@ -32,8 +35,9 @@ export type NewsArticle = {
   company?: [string, string][]
   contactHead?: string
   contact?: string[]
-  links?: { label: string; href: string }[] // 文の終わりに並べる、関係するページ
+  links?: NewsLink[] // 文の終わりに並べる、関係するページ
   image?: { src: string; alt: string; width: number; height: number } // お知らせの一覧に小さく添える写真
+  share?: boolean // image（横長の写真）を、リンクを共有した時の画像にも使う。無ければ会社の画像
   x?: NewsShare
 }
 

@@ -104,6 +104,11 @@ function sitePaths(articleSlugs, noteSlugs) {
   const all = projects()
   for (const { slug, detail } of all) if (detail) paths.set(`/projects/${slug}/`, none)
   for (const slug of articleSlugs) paths.set(`/news/${slug}/`, none)
+  // public/ に HTML をそのまま置いたページ。転送するだけのページ（/aix/ など）は、サイトマップに無いので入れない。
+  for (const { url } of sitemapEntries(readFileSync(SITEMAP, "utf8"))) {
+    const path = url.slice(SITE.length)
+    if (/^(\/[a-z0-9-]+)+\/$/.test(path) && inPublic(`${path}index.html`)) paths.set(path, (id) => read("public", path, "index.html").includes(` id="${id}"`))
+  }
   // この 2 つは、データの slug を id にして並べている（/projects/ は components/project-list.tsx）。
   paths.set("/projects/", (id) => all.some(({ slug }) => slug === id))
   paths.set("/news/", (id) => noteSlugs.includes(id))
@@ -128,7 +133,7 @@ function inPublic(path) {
 // ---- 1 件の検査 ----
 
 const FIELDS = {
-  article: { required: ["type", "slug", "date", "kind", "title", "sub", "lead", "sections"], optional: ["updated", "event", "links", "image", "x"] },
+  article: { required: ["type", "slug", "date", "kind", "title", "sub", "lead", "sections"], optional: ["updated", "event", "links", "image", "share", "x"] },
   note: { required: ["type", "slug", "date", "kind", "text"], optional: ["href", "x"] },
 }
 const BLOCKS = {
@@ -138,6 +143,7 @@ const BLOCKS = {
   ol: { required: ["type", "items"] },
   dl: { required: ["type", "caption", "rows"] },
   photos: { required: ["type", "photos"], optional: ["columns", "shape"] },
+  links: { required: ["type", "links"] },
 }
 
 // 誤りを error(どこ, 何が) で伝える。画像は寸法を後で確かめるため images に集める。
@@ -178,6 +184,12 @@ function checkPost(post, { error, images, site }) {
     const problem = badChar(value) || linkProblem(value, site)
     if (problem) error(where, `${problem}: ${JSON.stringify(value)}`)
   }
+  const links = (value, where) =>
+    list(value, where, MAX_COUNT.links, (link, at) => {
+      if (!fields(link, at, { required: ["label", "href"] })) return
+      text(link.label, `${at}.label`, MAX.linkLabel)
+      href(link.href, `${at}.href`)
+    })
   const image = (value, where, optional) => {
     if (!fields(value, where, { required: ["src", "alt", "width", "height"], optional })) return
     text(value.alt, `${where}.alt`, MAX.alt)
@@ -208,11 +220,9 @@ function checkPost(post, { error, images, site }) {
   date(post.updated, "updated")
   if (isDate(post.date) && isDate(post.updated) && post.updated < post.date) error("updated", "date より前の日付です")
   if ("image" in post) image(post.image, "image")
-  list(post.links, "links", MAX_COUNT.links, (link, where) => {
-    if (!fields(link, where, { required: ["label", "href"] })) return
-    text(link.label, `${where}.label`, MAX.linkLabel)
-    href(link.href, `${where}.href`)
-  })
+  // リンクを共有した時の画像は横長で出るので、縦長の写真は使えない。
+  if ("share" in post && !(post.share === true && isObject(post.image) && post.image.width > post.image.height)) error("share", "true だけを書けます。横長の image が要ります")
+  links(post.links, "links")
   list(post.sections, "sections", MAX_COUNT.sections, (section, where) => {
     if (!fields(section, where, { required: ["head", "blocks"] })) return
     text(section.head, `${where}.head`, MAX.head)
@@ -227,6 +237,7 @@ function checkPost(post, { error, images, site }) {
         text(row[0], `${i}[0]`, MAX.dlName)
         text(row[1], `${i}[1]`, MAX.dlValue)
       })
+      links(block.links, `${at}.links`)
       list(block.photos, `${at}.photos`, MAX_COUNT.photos, (photo, i) => image(photo, i, ["caption", "wide"]))
       if ("columns" in block && ![2, 3].includes(block.columns)) error(`${at}.columns`, "2 か 3 にします")
       if ("shape" in block && !["tall", "phone"].includes(block.shape)) error(`${at}.shape`, "tall か phone にします")

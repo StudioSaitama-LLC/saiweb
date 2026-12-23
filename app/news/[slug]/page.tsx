@@ -6,7 +6,7 @@ import JsonLd from "@/components/json-ld"
 import ContactCta from "@/components/contact-cta"
 import PhotoGallery from "@/components/photo-gallery"
 import { COMPANY, SITE_URL } from "@/lib/site"
-import { ARTICLES, NEWS_ARCHIVE, articleBySlug, type NewsBlock } from "@/lib/news"
+import { ARTICLES, NEWS_ARCHIVE, articleBySlug, type NewsBlock, type NewsLink } from "@/lib/news"
 import { NEWS_PATH, breadcrumbNode, newsArticleNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
 
 // サイトの中にページを持つお知らせ（lib/news.ts の ARTICLES）。静的書き出しなので、ここに無い slug は 404。
@@ -32,7 +32,19 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     path: pathOf(article.slug),
     // 公開日の扱いは構造化データ（newsArticleNode）と同じ。催しの日付は公開日として書かない。
     article: article.date && !article.event ? { publishedTime: article.date } : {},
+    ...(article.share && article.image ? { image: { url: article.image.src, width: article.image.width, height: article.image.height, alt: article.image.alt } } : {}),
   })
+}
+
+// 関係するページへのリンク。外のサイトは、別のタブで開く。
+function PageLink({ link }: { link: NewsLink }) {
+  const external = link.href.startsWith("http")
+  return (
+    <a href={link.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">
+      {link.label}
+      {external ? <span aria-hidden="true"> ↗</span> : null}
+    </a>
+  )
 }
 
 const bodyClass = "font-japanese font-normal text-[16px] md:text-[18px] leading-[1.8] text-slate-800"
@@ -40,6 +52,17 @@ const bodyClass = "font-japanese font-normal text-[16px] md:text-[18px] leading-
 function Block({ block }: { block: NewsBlock }) {
   if (block.type === "p") return <p className={`mt-6 ${bodyClass}`}>{block.text}</p>
   if (block.type === "photos") return <PhotoGallery photos={block.photos} columns={block.columns} shape={block.shape} className="mt-8" />
+  if (block.type === "links") {
+    return (
+      <ul className="mt-6 space-y-3">
+        {block.links.map((link) => (
+          <li key={link.href}>
+            <PageLink link={link} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
   if (block.type === "quote") {
     return <blockquote className={`mt-6 border-l-4 border-blue-400 pl-6 ${bodyClass}`}>{block.text}</blockquote>
   }
@@ -187,15 +210,9 @@ export default async function NewsArticlePage({ params }: Params) {
           ) : null}
 
           <p className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
-            {article.links?.map((link) => {
-              const external = link.href.startsWith("http")
-              return (
-                <a key={link.href} href={link.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">
-                  {link.label}
-                  {external ? <span aria-hidden="true"> ↗</span> : null}
-                </a>
-              )
-            })}
+            {article.links?.map((link) => (
+              <PageLink key={link.href} link={link} />
+            ))}
             <a href={NEWS_PATH} className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">
               お知らせの一覧へ
             </a>
