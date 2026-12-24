@@ -138,7 +138,7 @@ export const WAZAO_LOG: WazaoYear[] = [
       { id: "2026-kaga", date: "2026.7.4", kind: "訪問", head: "金沢で、鮎の毛鉤釣りと加賀竿に出会う", text: "「ドブ釣り」という古い釣りを教わり、加賀竿の工房を訪ねました。", place: "石川県金沢市", links: site("editorials/kaga-ayu-dobuzuri"), image: ph("2026-kaga", "赤い漆で塗り分けた、加賀竿") },
       { id: "2026-koyomi2", date: "2026.8.18", kind: "発信", head: "「釣暦」の12か月がそろう", text: "1月のワカサギから12月のハゼまで、各月の読み物を公開しました。", links: site("editorials/tsurigoyomi") },
       { id: "2026-mizube", date: "2026", kind: "開発", head: "探検アプリ「ミズベクエスト」の試作", text: "水辺で一人ひとりが感じたことを記録する、アプリの試作です。", links: [{ label: "ミズベクエスト", href: "/projects/mizube-quest/" }] },
-      { id: "2026-book", date: "2026.11", kind: "商品", head: "写真集『THE LONG WAY AROUND』", text: "旅で撮りためた写真を、上下2巻にまとめました。文は代表が書いています。", image: ph("2026-book", "会場の机に並べた写真集と道具") },
+      { id: "2026-book", date: "2026.11", kind: "発信", head: "写真集『THE LONG WAY AROUND』", text: "旅で撮りためた写真を、上下2巻にまとめました。文は代表が書いています。", image: ph("2026-book", "会場の机に並べた写真集と道具") },
       { id: "2026-ny", date: "2026.11", kind: "展示", head: "ニューヨークのポップアップ「THE LONG WAY AROUND」", text: "写真のプリントと、旅をともにした和竿と道具を並べ、写真集を手に取って見てもらいました。", place: "ニューヨーク", image: ph("2026-ny", "ニューヨークの会場に吊るした、木の古いエギ") },
     ],
   },
