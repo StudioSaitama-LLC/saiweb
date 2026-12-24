@@ -37,7 +37,7 @@
 | `lib/news.ts` | お知らせのデータの型と、配信済みのプレスリリース。トップの NEWS・`/news/`・フィード（`/feed.json`・`/feed.xml`）はここから読みます |
 | `lib/posts/` | お知らせの記事と、日々の記録（1〜2 文）。1 件 1 ファイルの JSON で、ファイル名が `slug` になります。足したら `node scripts/posts.mjs sync` でサイトマップをそろえ、`node scripts/posts.mjs check` で形・画像・リンク先を確かめます（`pnpm build` も最初に確かめ、誤りがあれば止まります） |
 | `lib/seo.ts` | 題名・説明と構造化データ（JSON-LD）の組み立て |
-| `public/` | 画像・3D モデル・`robots.txt`・`sitemap.xml`・IndexNow の鍵のファイル |
+| `public/` | 画像・`robots.txt`・`sitemap.xml`・IndexNow の鍵のファイル。トップの 3D は `3d/`（3D のデータ・先に出す静止画・3D を映すプログラムと、その許諾の `THIRD-PARTY-LICENSES.txt`）と、読み込みに失敗したときの予備の `suigetsu-rhino.glb`。3D の原本はこのリポに置かず、社内の素材置き場にあります |
 | `public/mizube-quest/` | ミズベクエストの紹介ページ。ほかのページと違い、HTML をそのまま置いています（文・題名・説明・構造化データは `index.html` を直します） |
 | `assets/fonts/` | 和文の書体の元のファイルと許諾（SIL Open Font License） |
 | `scripts/` | 和文の書体づくり、AI 向けの案内（`llms.txt`）づくり、IndexNow への知らせ、画像の最適化、OG 画像の生成、検索順位の見張り（説明は `docs/seo-rank-watch.md`） |
