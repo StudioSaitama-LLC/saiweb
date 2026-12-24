@@ -1,12 +1,4 @@
-"use client"
-
-import dynamic from 'next/dynamic'
-
-const ModelViewer = dynamic(() => import('./model-viewer'), {
-  ssr: false,
-  // 読み込み中は何も描かない（灰色の枠を出すと、拡大された枠が標語に重なる）。3D が出るまで、この場所は背景のまま。
-  loading: () => <div className="w-full h-full" aria-hidden="true" />
-})
+import ModelViewer from "./model-viewer"
 
 // 会社を一言で言う文。大きい 1 文で考え方を、続く 1 文で何の会社かを言う。
 // 画面の幅が変わっても言葉の途中で折り返さないように、かたまりごとに分けておく（文が増えたら、1 文ずつ行を改める）。
@@ -68,17 +60,19 @@ export default function HeroSection() {
             {/* 3D Model - PC時は右カラムに表示 */}
             <div className="hidden lg:flex justify-center items-center w-full mt-56">
               <div className="relative flex justify-center items-center w-[350px] h-[450px]">
-                <div className="absolute inset-0 scale-[2.625] origin-center pointer-events-none">
-                  <div className="w-full h-full flex justify-center items-center pointer-events-auto">
-                    <ModelViewer />
-                  </div>
+                {/* 枠の約 2.6 倍の大きさで見せる。scale() で引き伸ばすと粗くなるので、実寸を広げて、まん中に置く。 */}
+                <div className="absolute -left-[284px] -top-[366px] w-[918px] h-[1182px]">
+                  <ModelViewer size="pc" />
                 </div>
               </div>
             </div>
             {/* 3Dモデル - モバイル時はテキスト下に表示し、幅を調整 */}
             <div className="flex justify-center items-center lg:hidden w-full">
-              <div className="w-full max-w-xs sm:max-w-sm h-[300px] mt-2 sm:mt-7" style={{ transform: 'scale(1.7)' }}>
-                <ModelViewer />
+              <div className="relative w-full max-w-xs sm:max-w-sm h-[300px] mt-2 sm:mt-7">
+                {/* 枠の 1.7 倍の大きさで見せる（引き伸ばさず、実寸を広げて置く）。 */}
+                <div className="absolute -inset-[35%]">
+                  <ModelViewer size="sp" />
+                </div>
               </div>
             </div>
           </div>
