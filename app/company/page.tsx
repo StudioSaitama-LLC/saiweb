@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import AutoPhrases from "@/components/auto-phrases"
 import ContactCta from "@/components/contact-cta"
 import ExternalLink from "@/components/external-link"
 import Navbar from "@/components/navbar"
@@ -174,7 +175,7 @@ export default function CompanyPage() {
           <div className="mt-6 space-y-6">
             {FAQ.map((item) => (
               <div key={item.q} className="nav-pill rounded-3xl p-6 md:p-8 lg:grid lg:grid-cols-[22rem_1fr] lg:items-baseline lg:gap-12">
-                <h3 className="text-lg leading-[1.6] text-blue-700 font-bold japanese-text">{item.q}</h3>
+                <h3 className="text-lg leading-[1.6] text-blue-700 font-bold japanese-text"><AutoPhrases text={item.q} max={13.5} /></h3>
                 <p className="mt-3 max-w-[40em] lg:mt-0 font-japanese font-normal text-[16px] leading-[1.8] text-slate-800">{item.a}</p>
               </div>
             ))}

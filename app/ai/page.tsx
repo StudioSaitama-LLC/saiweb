@@ -1,6 +1,8 @@
 import { CardMore } from "@/components/card-more"
 import type { Metadata } from "next"
 import { AiMore, AiPageCards } from "@/components/ai-pages"
+import AutoPhrases from "@/components/auto-phrases"
+import { AI_MESSAGE, AiMessageLines } from "@/components/ai-section"
 import { TrialCard } from "@/components/ai-trials"
 import { ContactActions } from "@/components/contact-cta"
 import { KeepWords } from "@/components/project-card"
@@ -102,8 +104,7 @@ export default function AiPage() {
 
         <section aria-label="大切にしている考え" className="max-w-7xl mx-auto px-6">
           <div className="mt-16 max-w-5xl space-y-[0.6em] text-blue-500 text-[20px] sm:text-[24px] md:text-[32px] leading-[1.6] japanese-text [word-break:auto-phrase]" style={{ fontWeight: 900 }}>
-            <p>AIを使って、新しいリテラシーで人が生きていく時代になる。</p>
-            <p>だから、これまでの「仕事」は、とにかく潰しましょう。</p>
+            <AiMessageLines lines={AI_MESSAGE.slice(0, 2)} />
           </div>
         </section>
 
@@ -178,7 +179,8 @@ export default function AiPage() {
                   </p>
                   <h3 className={`mt-3 japanese-text text-blue-600 leading-[1.5] [text-wrap:balance] [word-break:auto-phrase] ${index === 0 ? "text-[22px] md:text-[30px]" : "text-[20px] md:text-[22px]"}`}>
                     <a href={projectHref(project)} className="after:absolute after:inset-0 hover:underline underline-offset-4">
-                      <KeepWords text={head} />
+                      {/* 題の欄は、いちばん狭い時（画面の幅 375px）で 12 字ほど。 */}
+                      <KeepWords text={head} max={11} />
                     </a>
                   </h3>
                   <p className={`mt-4 font-japanese font-normal leading-[1.75] text-slate-800 ${index === 0 ? "max-w-[40em] text-[16px] md:text-[17px]" : "text-[15px]"}`}>{text}</p>
@@ -219,7 +221,7 @@ export default function AiPage() {
                   {/* 狭い箱の中で語の途中で折れないように、短い行に分けて出す。 */}
                   <span className="mt-1.5 block font-japanese font-normal text-[13px] md:text-[14px] leading-[1.6] text-slate-700">
                     {item.notes.map((line) => (
-                      <span key={line} className="block">{line}</span>
+                      <span key={line} className="block"><AutoPhrases text={line} max={8.5} /></span>
                     ))}
                   </span>
                 </dd>

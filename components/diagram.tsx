@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react"
+import AutoPhrases from "@/components/auto-phrases"
 
 // 仕組みの図。広い画面用と狭い画面用の 2 つの配置を持ち、どちらも SVG で描く（文字は画像にしない）。
 // 色の決まり: 人＝白に青い線、AI＝淡い青の面、自動の仕組みと置き場＝白に薄い線、行き先＝青い面。
@@ -95,7 +96,7 @@ function Layout({ layout, id, className }: { layout: DiagramLayout; id: string; 
 export default function Diagram({ spec, alt }: { spec: DiagramSpec; alt: string }) {
   return (
     <figure className="mt-12 max-w-4xl">
-      <figcaption className="japanese-text text-[17px] md:text-[18px] text-slate-800">{spec.title}</figcaption>
+      <figcaption className="japanese-text text-[17px] md:text-[18px] text-slate-800 [word-break:auto-phrase]"><AutoPhrases text={spec.title} max={17} /></figcaption>
       <div role="img" aria-label={alt} className="mt-5">
         <Layout layout={spec.wide} id={`${spec.id}-wide`} className="hidden lg:block" />
         <Layout layout={spec.narrow} id={`${spec.id}-narrow`} className="max-w-[26rem] lg:hidden" />

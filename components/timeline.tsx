@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import AutoPhrases from "@/components/auto-phrases"
 import CornerMark from "@/components/corner-mark"
 import ExternalLink from "@/components/external-link"
 import { ZoomGroup, ZoomTile } from "@/components/image-dialog"
@@ -13,7 +14,7 @@ export type TimelineItem = {
   image?: { src: string; alt: string; width: number; height: number }
 }
 
-const LINK_CLASS = "inline-flex min-h-[32px] items-center japanese-text text-[14px] text-blue-600 underline underline-offset-4 hover:text-blue-700"
+const LINK_CLASS = "inline-flex min-h-[32px] items-center japanese-text text-[14px] text-blue-600 underline underline-offset-4 hover:text-blue-700 [word-break:auto-phrase]"
 
 // 写真を押した時に移る先。写真があり、サイトの中に行き先がある件の、最初のリンク。
 const rowHrefOf = (item: TimelineItem) => (item.image ? item.links?.find((link) => !link.href.startsWith("http"))?.href : undefined)
@@ -41,7 +42,8 @@ export default function Timeline<T extends TimelineItem>({ items, className = "m
                 {item.kind ? <span className="rounded-full bg-blue-100 px-2.5 text-[12px]">{item.kind}</span> : null}
                 {item.place ? <span className="text-[13px] text-slate-600">{item.place}</span> : null}
               </p>
-              <h3 className="mt-1 japanese-text text-[16px] md:text-[17px] leading-[1.65] text-slate-800 [word-break:auto-phrase] [text-wrap:balance]">{item.head}</h3>
+              {/* 題の欄は、いちばん狭い時（画面の幅 375px）で 18 字半ほど。言葉のまとまりの途中では折らない。 */}
+              <h3 className="mt-1 japanese-text text-[16px] md:text-[17px] leading-[1.65] text-slate-800 [word-break:auto-phrase] [text-wrap:balance]"><AutoPhrases text={item.head} max={16} /></h3>
               {item.text ? <p className="mt-1.5 font-japanese font-normal text-[15px] leading-[1.8] text-slate-700">{item.text}</p> : null}
               {item.links ? (
                 <ul className="mt-1.5 flex flex-wrap gap-x-6">
@@ -49,7 +51,8 @@ export default function Timeline<T extends TimelineItem>({ items, className = "m
                     // 「公式サイトの記事」のように同じ名前のリンクが件ごとに並ぶので、読み上げには件の題を添える（見える文字は変えない）。
                     const label = (
                       <>
-                        {link.label}
+                        {/* リンクは横並びの箱（inline-flex）なので、分けた言葉が 1 つずつ並ばないように、文字を 1 つの箱に入れる。 */}
+                        <span><AutoPhrases text={link.label} max={17} /></span>
                         <span className="sr-only">：{item.head}</span>
                       </>
                     )

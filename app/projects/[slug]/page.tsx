@@ -6,13 +6,14 @@ import ProjectDiagram from "@/components/project-diagrams"
 import PhotoGallery from "@/components/photo-gallery"
 import ZoomImage from "@/components/zoom-image"
 import Timeline from "@/components/timeline"
+import AutoPhrases from "@/components/auto-phrases"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
 import ContactCta from "@/components/contact-cta"
 import Breadcrumb from "@/components/breadcrumb"
 import ExternalLink from "@/components/external-link"
-import { KeepWords, ProjectMiniCard, TagList, breaksFit } from "@/components/project-card"
+import { KeepWords, NameText, ProjectMiniCard, TagList, breaksFit } from "@/components/project-card"
 import ProjectVisual, { ImageNote } from "@/components/project-visual"
 import { WazaoYearCards } from "@/components/wazao-log-parts"
 import { StoryIndex } from "@/components/story-parts"
@@ -54,10 +55,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 const linkClass = "text-blue-700 underline underline-offset-4 hover:text-blue-800"
+// 概要の表の値のまとまりの長さの上限（全角の字数）。幅 375px の画面で、16px の字が 1 行に入る数（17 字）より、1 割ほど小さくする。
+const FACT_MAX = 15.5
 // 上下の余白で押せる高さ（1 行で 44px）を取る。2 行に折れるリンクが続いても、リンクどうしの間が空いて見分けられる。
-const MORE_CLASS = "inline-block py-2.5 text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text"
+const MORE_CLASS = "inline-block py-2.5 text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text [word-break:auto-phrase]"
 // 実物（公式サイト・番組・体験デモ）への入口。ページの終わりの「一覧へ」と同じ、枠のボタン。
-const ENTRY_CLASS = "inline-flex min-h-[44px] items-center rounded-full border-2 border-blue-500 bg-white/70 px-6 py-2 japanese-text text-[15px] leading-[1.5] text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
+const ENTRY_CLASS = "inline-flex min-h-[44px] items-center rounded-full border-2 border-blue-500 bg-white/70 px-6 py-2 japanese-text text-[15px] leading-[1.5] text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700 [word-break:auto-phrase]"
 
 // 行き先が外のサイト（http で始まる）なら別のタブで開き、サイトの中（/ や # で始まる）ならそのまま移る。
 function SiteLink({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
@@ -120,21 +123,26 @@ export default async function ProjectPage({ params }: Params) {
   // 頭に出す、実物への入口（2 本まで）。entry が無ければ、関連リンクの先頭（url と urlLabel）を使う。
   const entries = (project.entry ?? (project.url && project.urlLabel ? [{ label: project.urlLabel, href: project.url }] : [])).slice(0, 2)
 
+  // 概要の表の値は、短い言葉の並びなので、言葉のまとまりに分けて出す（切れ目が分からないブラウザーで、「大宮門街5／階）」のように折れないように）。
+  const fact = (text: string) => <AutoPhrases text={text} max={FACT_MAX} />
   const rows: { label: string; value: React.ReactNode }[] = [
-    { label: "取り組み", value: project.name },
-    ...(detail.facts ?? []),
-    { label: "期間", value: project.ongoing ? `${project.period}（続いています）` : project.period },
-    ...(detail.place ? [{ label: "場所", value: detail.place }] : []),
-    { label: `${COMPANY.name}の役割`, value: detail.role },
+    { label: "取り組み", value: fact(project.name) },
+    ...(detail.facts ?? []).map((row) => ({ label: row.label, value: fact(row.value) })),
+    { label: "期間", value: fact(project.ongoing ? `${project.period}（続いています）` : project.period) },
+    ...(detail.place ? [{ label: "場所", value: fact(detail.place) }] : []),
+    { label: `${COMPANY.name}の役割`, value: fact(detail.role) },
     {
       label: "領域",
       value: (
         <ul className="space-y-1">
-          {SERVICES.filter((s) => project.areas.includes(s.label)).map((s) => (
-            <li key={s.label}>
-              <span className="font-bold">{s.labelJa}</span>：{project.tags.filter((tag) => (s.items as readonly string[]).includes(tag)).join("・")}
-            </li>
-          ))}
+          {SERVICES.filter((s) => project.areas.includes(s.label)).map((s) => {
+            const tags = project.tags.filter((tag) => (s.items as readonly string[]).includes(tag))
+            return (
+              <li key={s.label}>
+                <span className="font-bold">{s.labelJa}</span>：{tags.map((tag, i) => <span key={tag} className="phrase">{i < tags.length - 1 ? `${tag}・` : tag}</span>)}
+              </li>
+            )
+          })}
         </ul>
       ),
     },
@@ -148,7 +156,7 @@ export default async function ProjectPage({ params }: Params) {
           {links.map((link) => {
             return (
               <li key={link.url}>
-                <SiteLink href={link.url} className={linkClass}>{link.label}</SiteLink>
+                <SiteLink href={link.url} className={linkClass}>{fact(link.label)}</SiteLink>
               </li>
             )
           })}
@@ -164,9 +172,9 @@ export default async function ProjectPage({ params }: Params) {
           {parents.map((p) => (
             <li key={p.slug}>
               <a href={projectHref(p)} className={linkClass}>
-                {p.name}
+                {fact(p.name)}
               </a>
-              {project.family ? `（${project.family}）` : null}
+              {project.family ? fact(`（${project.family}）`) : null}
             </li>
           ))}
         </ul>
@@ -198,7 +206,7 @@ export default async function ProjectPage({ params }: Params) {
             <Breadcrumb current={project.name} parents={[{ path: PROJECTS_PATH, name: LIST_NAME }]} />
             {/* 見出し（h1）は説明の文なので、その上に、取り組みの名前を大きく出す。期間は、名前と分けて小さく添える。 */}
             <p className="mt-12 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <span className="japanese-text text-[24px] md:text-[28px] leading-[1.4] text-blue-700 [word-break:auto-phrase]">{project.name}</span>
+              <span className="japanese-text text-[24px] md:text-[28px] leading-[1.4] text-blue-700 [word-break:auto-phrase]"><NameText text={project.name} /></span>
               <span className="font-japanese font-normal text-[15px] md:text-base text-slate-600">{project.period}</span>
             </p>
             <h1 className="mt-4 max-w-5xl text-[28px] sm:text-[34px] md:text-[48px] leading-[1.45] text-blue-500 font-bold japanese-text [font-feature-settings:'palt'] [text-wrap:balance] [word-break:auto-phrase]"><KeepWords text={detail.title} breaks={detail.titleBreak} /></h1>
@@ -208,7 +216,7 @@ export default async function ProjectPage({ params }: Params) {
               <ul role="list" className="mt-8 flex flex-wrap gap-3">
                 {entries.map((entry) => (
                   <li key={entry.href}>
-                    <SiteLink href={entry.href} className={ENTRY_CLASS}>{entry.label}</SiteLink>
+                    <SiteLink href={entry.href} className={ENTRY_CLASS}><span><AutoPhrases text={entry.label} max={15} /></span></SiteLink>
                   </li>
                 ))}
               </ul>
@@ -262,7 +270,7 @@ export default async function ProjectPage({ params }: Params) {
               ))}
               {section.flow ? (
                 <figure className="mt-12 max-w-4xl">
-                  <figcaption className="japanese-text text-[17px] md:text-[18px] text-slate-800">{section.flow.caption}</figcaption>
+                  <figcaption className="japanese-text text-[17px] md:text-[18px] text-slate-800 [word-break:auto-phrase]"><AutoPhrases text={section.flow.caption} max={17} /></figcaption>
                   <ol role="list" className="mt-4 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
                     {section.flow.steps.map((step, i) => (
                       <li key={step.head} className="border-t border-blue-500/25 py-5">
@@ -284,7 +292,7 @@ export default async function ProjectPage({ params }: Params) {
                   {section.points.map((point) => (
                     <div key={point.head} className="grid grid-cols-1 md:grid-cols-[15rem_1fr] md:items-baseline gap-1 md:gap-8 py-5 border-b border-blue-500/25">
                       {/* 押せない小見出しは、リンクの青と分けて、濃い灰色にする */}
-                      <dt className="japanese-text text-[16px] md:text-[17px] leading-[1.7] text-slate-800 [word-break:auto-phrase] [text-wrap:balance]">{point.head}</dt>
+                      <dt className="japanese-text text-[16px] md:text-[17px] leading-[1.7] text-slate-800 [word-break:auto-phrase] [text-wrap:balance]"><AutoPhrases text={point.head} max={12.5} /></dt>
                       <dd className="font-japanese font-normal text-[15px] md:text-[16px] leading-[1.75] text-slate-800">
                         {point.text}
                         {/* 文に出てくる自社の取り組みへ、その場から移れるようにする */}
@@ -301,7 +309,7 @@ export default async function ProjectPage({ params }: Params) {
               ) : null}
               {section.quote ? (
                 <figure className="mt-10 max-w-3xl border-l-4 border-blue-300 pl-5 md:pl-6">
-                  <blockquote cite={section.quote.href} className="japanese-text text-[17px] md:text-[20px] leading-[1.8] text-blue-600 [word-break:auto-phrase]">{section.quote.text}</blockquote>
+                  <blockquote cite={section.quote.href} className="japanese-text text-[17px] md:text-[20px] leading-[1.8] text-blue-600 [word-break:auto-phrase]"><AutoPhrases text={section.quote.text} max={16} /></blockquote>
                   <figcaption className="mt-2 font-japanese font-normal text-[13px] leading-[1.7] text-slate-600">
                     <ExternalLink href={section.quote.href} className="underline underline-offset-4 hover:text-blue-700">{section.quote.source}</ExternalLink>
                   </figcaption>
@@ -314,7 +322,7 @@ export default async function ProjectPage({ params }: Params) {
                 <ul role="list" className="mt-6">
                   {moreLinks(section).map((more) => (
                     <li key={more.href}>
-                      <SiteLink href={more.href} className={MORE_CLASS}>{more.label}</SiteLink>
+                      <SiteLink href={more.href} className={MORE_CLASS}><AutoPhrases text={more.label} max={17} /></SiteLink>
                     </li>
                   ))}
                 </ul>
@@ -397,7 +405,7 @@ export default async function ProjectPage({ params }: Params) {
 
         {project.slug === "wazao-ippon" ? (
           <section aria-labelledby="log-heading" className="max-w-7xl mx-auto px-6 mt-16">
-            <h2 id="log-heading" className="text-[21px] md:text-[26px] xl:text-[24px] text-blue-600 font-bold japanese-text">これまでの活動（{WAZAO_LOG_COUNT}件）</h2>
+            <h2 id="log-heading" className="text-[21px] md:text-[26px] xl:text-[24px] text-blue-600 font-bold japanese-text">これまでの活動<span className="whitespace-nowrap">（{WAZAO_LOG_COUNT}件）</span></h2>
             <p className="mt-4 max-w-4xl font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
               2020年から、何をしてきたか。教室と展示、北海道での竿のテスト、各地のつくり手を訪ねた旅を、日付の順に記録しています。写真を押すと、その年の記録が開きます。
             </p>
@@ -409,7 +417,7 @@ export default async function ProjectPage({ params }: Params) {
         ) : showsActivities && project.activities ? (
           <section aria-labelledby="activities-heading" className="max-w-7xl mx-auto px-6 mt-16">
             <h2 id="activities-heading" className="scroll-mt-28 text-[21px] md:text-[26px] xl:text-[24px] text-blue-600 font-bold japanese-text">
-              {project.activitiesHead}（{project.activities.length}件）
+              {project.activitiesHead}<span className="whitespace-nowrap">（{project.activities.length}件）</span>
             </h2>
             <ol className="mt-6 border-t border-blue-500/25">
               {project.activities.map((activity) => {

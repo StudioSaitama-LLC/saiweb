@@ -1,4 +1,5 @@
 import { Fragment } from "react"
+import AutoPhrases from "@/components/auto-phrases"
 
 // 文を、行を折ってよい所で分けて出す（相談の一文、ページの頭の題、年や月のまとまりの題のような、短い文に使う）。
 // まとまりを 1 つずつ箱（inline-block）にして、どのブラウザーでも、まとまりの途中では折らない
@@ -10,9 +11,9 @@ import { Fragment } from "react"
 // fallback: 箱を、言葉の切れ目が分からないブラウザー（Safari・Firefox）でだけ効かせる（app/globals.css の .phrase-box）。
 //   分かるブラウザーでは、ブラウザーの折り方のまま。一覧の題のように、数が多くて、長さがまちまちな文に使う。
 // max: まとまりの長さの上限（全角の字数）。欄がいちばん狭い時に、1 行に入る字数を渡す。
-//   これより長いまとまりのある文と、切れ目が 1 つも無い文は、分けずにそのまま出す
+//   これより長いまとまりのある文と、大きな切れ目が 1 つも無い文は、箱にせず、小さな言葉のまとまりで分ける（components/auto-phrases.tsx）
 //   （箱は、欄に入らないと中で折れて、後ろのまとまりが次の行へ送られ、行が増えるため）。
-//   かぎかっこのすぐ後ろがひらがなの文も、分けない（「…」をつくる の「を」が、行の頭に来るため）。
+//   かぎかっこのすぐ後ろがひらがなの文も、同じ（「…」をつくる の「を」が、行の頭に来るため）。
 const BIG = /「[^」]*」[、。｜・！？!?）』…]*|[^、。｜「]+[、。｜]*/g
 const escape = (word: string) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 // 全角を 1、半角（英字・数字・空白）を 0.6 と数えた、おおよその幅。
@@ -22,7 +23,7 @@ export default function Phrases({ text, after = [], fallback = false, max }: { t
   const big = text.match(BIG) ?? []
   // 分けた物をつなげても元の文に戻らない時（考えていない並びの文）は、分けずにそのまま出す。
   if (big.join("") !== text) return <>{text}</>
-  if (max !== undefined && (big.length < 2 || /」[ぁ-ん]/.test(text) || big.some((chunk) => width(chunk.trim()) > max))) return <>{text}</>
+  if (max !== undefined && (big.length < 2 || /」[ぁ-ん]/.test(text) || big.some((chunk) => width(chunk.trim()) > max))) return <AutoPhrases text={text} max={max * 0.9} />
   // 長い言葉を先に当てる（「〜の」まで渡した時に、「の」の前で切れないように）。
   const words = [...after].sort((a, b) => b.length - a.length).map(escape)
   const small = words.length ? new RegExp(`(${words.join("|")})`) : null

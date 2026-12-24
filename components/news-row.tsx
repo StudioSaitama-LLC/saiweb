@@ -1,3 +1,4 @@
+import AutoPhrases from "@/components/auto-phrases"
 import type { NewsItem } from "@/lib/news"
 
 export const dateLabel = (date: string) => date.replaceAll("-", ".")
@@ -7,6 +8,9 @@ export default function NewsRow({ item }: { item: NewsItem }) {
   // サイトの中のお知らせ（/news/<slug>/）は同じタブで、PR TIMES は別のタブで開く。
   // 行の全体が 1 本のリンクなので、移る印は題のすぐ後ろに置く（サイトの中は「→」、外は「↗」。改行しない空白でつなぎ、印だけが次の行に落ちないようにする）。
   const internal = item.href.startsWith("/")
+  // 題と副題のまとまりの長さの上限（全角の字数）。写真のある行は、4 列に並びはじめる幅 768px の時に、題の欄がいちばん狭い（題で 9 字、副題で 12 字ほど）。
+  // 写真の無い行がいちばん狭いのは、幅 375px の画面（題で 19 字、副題で 23 字ほど）。どちらも、それより 1 割ほど小さくする。
+  const max = item.image ? { title: 8, sub: 10.5 } : { title: 17, sub: 20 }
   return (
     <li className="border-b border-blue-500/25">
       <a
@@ -21,9 +25,9 @@ export default function NewsRow({ item }: { item: NewsItem }) {
         )}
         <span className="text-[12px] font-extrabold tracking-[0.08em] text-blue-600">{item.kind}</span>
         <span className="[overflow-wrap:anywhere] japanese-text text-[17px] md:text-[19px] leading-[1.7] text-blue-600 [word-break:auto-phrase]">
-          <span className="group-hover:underline underline-offset-4">{item.title}</span>
+          <span className="group-hover:underline underline-offset-4"><AutoPhrases text={item.title} max={max.title} /></span>
           <span aria-hidden="true">{"\u00a0"}{internal ? "→" : "↗"}</span>
-          {item.sub ? <span className="block mt-1 font-japanese font-normal text-[14px] leading-[1.8] text-slate-800">{item.sub}</span> : null}
+          {item.sub ? <span className="block mt-1 font-japanese font-normal text-[14px] leading-[1.8] text-slate-800"><AutoPhrases text={item.sub} max={max.sub} /></span> : null}
           {internal ? null : <span className="sr-only">（PR TIMES・別のタブで開きます）</span>}
         </span>
         {item.image ? (

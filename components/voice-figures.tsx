@@ -1,6 +1,8 @@
 import { ArrowRight, Check, Mic, Play } from "lucide-react"
+import AutoPhrases from "@/components/auto-phrases"
 import { ArrowHead } from "@/components/diagram"
 import PlayInView from "@/components/play-in-view"
+import { KeepWords } from "@/components/project-card"
 
 // 「声の記録」のページ（/ai/voice/）の図。色は、ほかの図（components/diagram.tsx）にそろえる。
 const BLUE = "#2563eb"
@@ -12,6 +14,11 @@ const SUB = "#475569"
 const LINE = "#5b7fc7"
 
 const CAPTION = "japanese-text text-[17px] md:text-[18px] text-slate-800"
+// 図の中の、欄の狭い短い文。どのブラウザーでも、言葉のまとまりで折り、行の長さをそろえる
+// （言葉の切れ目が分からないブラウザーでは、まとまりを app/globals.css の .phrase が守る）。
+// 欄より長いまとまりを、その中で折れるのは（overflow-wrap: anywhere）、Chrome の仲間と、幅 375px に満たない画面だけ。
+// Safari・Firefox の .phrase は途中で折れず、欄のほうが広がって、図の並びがずれる。breaks の 1 つのまとまりは、その図の欄より短く書く（欄の幅は図ごとに違い、いちばん狭い所で 9 字半ほど）。
+const SHORT = "[word-break:auto-phrase] [overflow-wrap:anywhere] [text-wrap:balance]"
 const NOTE = "mt-4 font-japanese font-normal text-[13px] md:text-[14px] leading-[1.7] text-slate-600"
 
 // 音の波の 15 本。頭の図では、この 15 本が、文字の行 → 話題の札 → つながった点 → 印の付いた仕事へと形を変える。
@@ -97,12 +104,14 @@ export function VoiceStages() {
   )
 }
 
-const SPOKEN: { text: string; tag?: string }[] = [
+// breaks: 文を、言葉の切れ目ごとに「/」で区切った物。図の中の欄は狭いので、言葉の切れ目が分からないブラウザー（Safari・Firefox）でも、
+// まとまりの途中で折れないようにする（components/project-card.tsx の KeepWords。切れ目が元の文と合わない時は、使われない）。
+const SPOKEN: { text: string; breaks?: string; tag?: string }[] = [
   { text: "あのチラシ、" },
-  { text: "地図が小さくて、駅から迷う人がいるらしいんだよね。", tag: "理由" },
-  { text: "色も変えたほうがいいのかなあ。", tag: "迷い" },
-  { text: "前に頼んだ人がいちばん分かってるから、", tag: "頼む相手" },
-  { text: "金曜までに直せるか、聞いてみようかな。" },
+  { text: "地図が小さくて、駅から迷う人がいるらしいんだよね。", breaks: "地図が/小さくて、/駅から/迷う/人が/いるらしいんだよね。", tag: "理由" },
+  { text: "色も変えたほうがいいのかなあ。", breaks: "色も/変えたほうが/いいのかなあ。", tag: "迷い" },
+  { text: "前に頼んだ人がいちばん分かってるから、", breaks: "前に/頼んだ人が/いちばん/分かってるから、", tag: "頼む相手" },
+  { text: "金曜までに直せるか、聞いてみようかな。", breaks: "金曜までに/直せるか、/聞いてみようかな。" },
 ]
 
 // 同じ用件を、打った場合と、話した場合。
@@ -121,10 +130,10 @@ export function TypedAndSpoken() {
           <p className="japanese-text text-[14px] text-blue-700">話すと</p>
           {/* 1 文ごとに並べ、打つと消える所に、右で札を付ける。 */}
           <div className="mt-2 space-y-1.5 rounded-2xl rounded-tl-sm border-[1.5px] border-blue-600 bg-white px-5 py-4 font-japanese text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
-            {SPOKEN.map(({ text, tag }) => (
+            {SPOKEN.map(({ text, breaks, tag }) => (
               <p key={text} className="grid grid-cols-[1fr_4.75rem] items-start gap-x-3">
-                <span>
-                  <span className={tag ? "bg-[linear-gradient(transparent_62%,#c7d9ff_62%)]" : ""}>{text}</span>
+                <span className={SHORT}>
+                  <span className={tag ? "bg-[linear-gradient(transparent_62%,#c7d9ff_62%)]" : ""}><KeepWords text={text} breaks={breaks} soft /></span>
                 </span>
                 {tag ? <span className="mt-[0.4em] justify-self-start whitespace-nowrap rounded-full bg-blue-600 px-2.5 py-[2px] text-[12px] font-bold leading-[1.5] text-white">{tag}</span> : null}
               </p>
@@ -172,7 +181,9 @@ const TRACE = [
         <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center text-blue-600">
           <Play aria-hidden="true" className="h-5 w-5" strokeWidth={1.8} />
         </span>
-        <p className="font-japanese text-[15px] leading-[1.8] text-slate-700">「あのチラシ、地図が小さくて、駅から迷う人がいるらしいんだよね。色も変えたほうが…」</p>
+        <p className={`font-japanese text-[15px] leading-[1.8] text-slate-700 ${SHORT}`}>
+          <KeepWords text="「あのチラシ、地図が小さくて、駅から迷う人がいるらしいんだよね。色も変えたほうが…」" breaks="「あのチラシ、/地図が/小さくて、/駅から/迷う/人が/いるらしいんだよね。/色も/変えたほうが…」" soft />
+        </p>
       </div>
     ),
   },
@@ -183,10 +194,10 @@ const TRACE = [
       <div className="rounded-xl border-[1.5px] border-blue-600 bg-white px-4 py-3">
         <p className="japanese-text text-[15px] text-blue-700">チラシの直し</p>
         <dl className="mt-1.5 grid grid-cols-[4.5em_1fr] gap-x-3 gap-y-0.5 font-japanese text-[14px] leading-[1.7] text-slate-800">
-          {[["理由", "地図が小さく、駅から迷う人がいる"], ["迷い", "色も変えるか"], ["頼む相手", "前に頼んだ人"], ["期限", "金曜"]].map(([label, value]) => (
+          {[["理由", "地図が小さく、駅から迷う人がいる", "地図が/小さく、/駅から/迷う/人がいる"], ["迷い", "色も変えるか"], ["頼む相手", "前に頼んだ人"], ["期限", "金曜"]].map(([label, value, breaks]) => (
             <div key={label} className="contents">
               <dt className="text-slate-500">{label}</dt>
-              <dd>{value}</dd>
+              <dd className={SHORT}><KeepWords text={value} breaks={breaks} soft /></dd>
             </div>
           ))}
         </dl>
@@ -246,7 +257,8 @@ export function VoiceTrace() {
             </span>
             <div className="pt-1.5 md:pt-[11px]">
               <h3 className="japanese-text text-[19px] md:text-[21px] leading-[1.5] text-blue-600">{step.head}</h3>
-              <p className="mt-1 font-japanese text-[15px] leading-[1.75] text-slate-800">{step.text}</p>
+              {/* 広い幅では、欄が 14 字ほどと狭い。言葉のまとまりで折り、行の長さをそろえる。 */}
+              <p className={`mt-1 font-japanese text-[15px] leading-[1.75] text-slate-800 ${SHORT}`}><AutoPhrases text={step.text} max={13} /></p>
             </div>
             <div className="col-start-2 mt-4 md:col-start-3 md:mt-0 md:pt-2">{step.example}</div>
           </li>
@@ -483,9 +495,9 @@ export function DrawnOut() {
 }
 
 const TALKS = [
-  { head: "ひとつの会話", text: "話すなかで、気づいていなかったことが言葉になる。", d: 88 },
-  { head: "次の会話", text: "記録とAIの支えがあるので、前の気づきから話が深まる。", d: 66 },
-  { head: "その次の会話", text: "思いがけない発見や、次の仕事が生まれていく。", d: 45 },
+  { head: "ひとつの会話", text: "話すなかで、気づいていなかったことが言葉になる。", breaks: "話すなかで、/気づいて/いなかった/ことが/言葉になる。", d: 88 },
+  { head: "次の会話", text: "記録とAIの支えがあるので、前の気づきから話が深まる。", breaks: "記録と/AIの/支えが/あるので、/前の/気づきから/話が/深まる。", d: 66 },
+  { head: "その次の会話", text: "思いがけない発見や、次の仕事が生まれていく。", breaks: "思いがけない/発見や、/次の/仕事が/生まれていく。", d: 45 },
 ] as const
 
 // 2 つの円は自分と仲間。会話を重ねるほど、言葉になったこと（重なり）が大きくなる。
@@ -496,7 +508,7 @@ export function GrowingTalk() {
     <figure className="pt-4">
       <figcaption className={CAPTION}>いい会話が、いい会話を生む</figcaption>
       <ol role="list" className="mt-5 grid grid-cols-1 gap-y-5 md:grid-cols-3 md:gap-x-8">
-        {TALKS.map(({ head, text, d }, i) => {
+        {TALKS.map(({ head, text, breaks, d }, i) => {
           const left = 100 - d / 2
           const right = 100 + d / 2
           return (
@@ -525,7 +537,7 @@ export function GrowingTalk() {
               ) : null}
               <p className="md:mt-3">
                 <span className="block japanese-text text-[16px] md:text-[17px] leading-[1.5] text-blue-600">{head}</span>
-                <span className="mt-0.5 block font-japanese text-[14px] md:text-[15px] leading-[1.7] text-slate-700">{text}</span>
+                <span className={`mt-0.5 block font-japanese text-[14px] md:text-[15px] leading-[1.7] text-slate-700 ${SHORT}`}><KeepWords text={text} breaks={breaks} soft /></span>
               </p>
             </li>
           )

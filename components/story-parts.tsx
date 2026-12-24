@@ -1,3 +1,4 @@
+import AutoPhrases from "@/components/auto-phrases"
 import CornerMark from "@/components/corner-mark"
 import ExternalLink from "@/components/external-link"
 import ZoomImage from "@/components/zoom-image"
@@ -12,12 +13,14 @@ const TEXT_LINK = "japanese-text text-blue-600 underline underline-offset-4 hove
 // 行き先のある行と無い行が混ざる並びでは、無い行の見出しを本文の色にする（押せないものを、押せそうに見せない）。
 // id を渡すと、その行へ # で移れる。
 export function Points({ items }: { items: { head: string; text: string; href?: string; id?: string }[] }) {
+  // 見出しの欄は、広い画面で 16 字ほど。
+  const head = (text: string) => <AutoPhrases text={text} max={14} />
   return (
     <dl className="max-w-4xl border-t border-blue-500/25">
       {items.map((item) => (
         <div key={item.head} id={item.id} className={`${ROW}${item.id ? " scroll-mt-28" : ""}${item.href ? " relative transition-colors hover:bg-blue-50/60" : ""}`}>
           <dt className={`japanese-text text-[16px] md:text-[17px] leading-[1.7] [word-break:auto-phrase] ${item.href ? "text-blue-600" : "text-slate-800"}`}>
-            {item.href ? <a href={item.href} className="underline underline-offset-4 after:absolute after:inset-0 hover:text-blue-700">{item.head}</a> : item.head}
+            {item.href ? <a href={item.href} className="underline underline-offset-4 after:absolute after:inset-0 hover:text-blue-700">{head(item.head)}</a> : head(item.head)}
           </dt>
           <dd className="font-japanese font-normal text-[15px] md:text-[16px] leading-[1.75] text-slate-800">{item.text}</dd>
         </div>
@@ -83,6 +86,7 @@ export function OutLinks({ links }: { links: { label: string; href: string }[] }
 // numbered: 節に番号があるページでは、同じ番号を左に出す。state・since は、右に添える短い説明（いまの状態・時期・件数など）。
 // compact: 幅の狭い所（横に並べた列）に置く時に、説明を名前の下に回す。
 // 右端の「↓」は、同じページの下へ移る印（ほかのページへ移るリンクと見分けるため）。
+// 名前の欄は、いちばん狭い時（画面の幅 375px）で 16 字ほど。言葉のまとまりの途中では折らない。
 export type IndexItem = { id: string; name: string; state?: string; since?: string }
 
 export function StoryIndex({ items, numbered = true, compact = false, label = "このページの目次", className = "mt-10 max-w-4xl" }: { items: readonly IndexItem[]; numbered?: boolean; compact?: boolean; label?: string; className?: string }) {
@@ -94,7 +98,7 @@ export function StoryIndex({ items, numbered = true, compact = false, label = "�
             <a href={`#${item.id}`} className="group flex min-h-[48px] items-baseline gap-x-3 py-3.5">
               {numbered ? <span aria-hidden="true" className="w-7 shrink-0 text-[15px] font-bold text-blue-400">{String(i + 1).padStart(2, "0")}</span> : null}
               <span className={`flex min-w-0 flex-1 flex-col gap-x-6 gap-y-0.5 ${compact ? "" : "sm:flex-row sm:items-baseline"}`}>
-                <span className={`flex-1 japanese-text text-[16px] leading-[1.6] text-blue-600 underline-offset-4 group-hover:underline [word-break:auto-phrase] ${compact ? "" : "md:text-[18px]"}`}>{item.name}</span>
+                <span className={`flex-1 japanese-text text-[16px] leading-[1.6] text-blue-600 underline-offset-4 group-hover:underline [word-break:auto-phrase] ${compact ? "" : "md:text-[18px]"}`}><AutoPhrases text={item.name} max={14.5} /></span>
                 {item.state || item.since ? (
                   <span className={`shrink-0 font-japanese text-[13px] text-slate-700 ${compact ? "" : "sm:text-[14px]"}`}>
                     {item.state ? <span className="font-bold text-blue-700">{item.state}</span> : null}

@@ -1,4 +1,5 @@
 import { Fragment } from "react"
+import AutoPhrases from "@/components/auto-phrases"
 import ProjectVisual from "./project-visual"
 import { CardArrow, CardMore } from "./card-more"
 import { projectHref, projectVisual, type Project } from "@/lib/projects"
@@ -13,33 +14,49 @@ export const breaksFit = (text: string, breaks?: string): breaks is string => Bo
 // 言葉の切れ目が分からないブラウザー（Safari・Firefox）で、まとまりの途中では折らないようにする（app/globals.css の .phrase）。
 // 分かるブラウザーでは、ブラウザーの折り方のまま（KEEP の言葉を含むまとまりだけは、どのブラウザーでも、どの画面の幅でも折らない）。
 // 「──」で終わるまとまりの後ろは、どのブラウザーでも折れるようにする（言葉の切れ目で折るブラウザーは、「──」の前後をひと続きの言葉として扱うため）。
-export function KeepWords({ text, breaks }: { text: string; breaks?: string }) {
+// soft: どのまとまりの後ろも、どのブラウザーでも折れるようにする（図の中の狭い欄で使う。言葉の切れ目で折るブラウザーが、
+//   いくつかのまとまりをひと続きの言葉として扱うと、欄に入らずに、欄のほうが広がるため）。
+// wide: 切れ目のデータの「//」（「…」の後ろのような、大きな切れ目）で、文を箱に分ける。画面の幅 1280px から上だけ
+//   （それより狭いと、「//」の前が 1 行に入らず、かえって行が増える）。トップの横長のカードの題で使う
+//   （1 行に入るかぎかっこの中が、行の長さをそろえる指定のために、途中で折られるのを防ぐ）。渡さない時の「//」は「/」と同じ。
+// max: 切れ目のデータが無い文を、決まった規則で見つけた切れ目で分ける時の、まとまりの長さの上限（全角の字数。components/auto-phrases.tsx）。
+export function KeepWords({ text, breaks, soft = false, wide = false, max }: { text: string; breaks?: string; soft?: boolean; wide?: boolean; max?: number }) {
   if (breaksFit(text, breaks)) {
+    const words = (group: string) => {
+      const parts = group.split("/").filter(Boolean)
+      return parts.map((part, i) => (
+        <Fragment key={i}>
+          <span className={KEEP.test(part) ? "whitespace-nowrap" : "phrase"}>{part}</span>
+          {part.endsWith("──") || (soft && i < parts.length - 1) ? <wbr /> : null}
+        </Fragment>
+      ))
+    }
+    const groups = breaks.split("//")
+    if (!wide || groups.length < 2) return <>{words(breaks)}</>
     return (
       <>
-        {breaks.split("/").map((part, i) => (
-          <Fragment key={i}>
-            <span className={KEEP.test(part) ? "whitespace-nowrap" : "phrase"}>{part}</span>
-            {part.endsWith("──") ? <wbr /> : null}
-          </Fragment>
+        {groups.map((group, i) => (
+          <span key={i} className="xl:inline-block xl:[text-decoration:inherit]">{words(group)}</span>
         ))}
       </>
     )
   }
   return (
     <>
-      {text.split(KEEP).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))}
+      {text.split(KEEP).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : max ? <AutoPhrases key={i} text={part} max={max} /> : part))}
     </>
   )
 }
 
-// 小さいカードの、取り組みの名前。「・」の後ろの言葉は、行に入らない時に、まとめて次の行へ送る（「シリコンバ／レー」のように、語の途中で割れないように）。
-function NameText({ text }: { text: string }) {
+// カードと、個別のページの頭に出す、取り組みの名前。「・」の後ろの言葉は、行に入らない時に、まとめて次の行へ送る（「シリコンバ／レー」のように、語の途中で割れないように）。
+// 名前の欄は、いちばん狭い時（幅 375px の画面の、小さいカード）で 12 字ほど。
+const NAME_MAX = 10.5
+export function NameText({ text }: { text: string }) {
   const parts = text.split("・")
   return (
     <>
       {parts.map((part, i) => {
-        const words = <KeepWords key={i} text={i < parts.length - 1 ? `${part}・` : part} />
+        const words = <KeepWords key={i} text={i < parts.length - 1 ? `${part}・` : part} max={NAME_MAX} />
         return i === 0 ? words : <span key={i} className="inline-block">{words}</span>
       })}
     </>
@@ -72,9 +89,10 @@ export default function ProjectCard({ project, eager = false }: { project: Proje
         {visual ? <ProjectVisual visual={visual} eager={eager} zoom /> : null}
       </div>
       <div className="p-6 flex flex-col gap-4 flex-1">
-        <p className="japanese-text text-sm text-blue-700">
+        {/* 1 行に入らない時は、名前をまとめて次の行へ送る（名前の終わりの 2 字だけが、次の行に落ちないように）。 */}
+        <p className="flex flex-wrap items-baseline gap-x-4 japanese-text text-sm text-blue-700">
           <span>{project.period}</span>
-          <span className="ml-4">{project.name}</span>
+          <span><NameText text={project.name} /></span>
         </p>
         <h3 className="japanese-text text-[22px] leading-[1.5] text-blue-600 [word-break:auto-phrase] [text-wrap:balance]">
           <a href={projectHref(project)} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline">
@@ -128,12 +146,13 @@ export function ProjectWideCard({ project, flip = false }: { project: Project; f
     <article className={`group nav-pill relative grid overflow-hidden rounded-3xl transition-shadow hover:shadow-xl ${flip ? "md:grid-cols-[1fr_1.35fr]" : "md:grid-cols-[1.35fr_1fr]"}`}>
       <div className={`relative aspect-[16/10] overflow-hidden bg-blue-100 md:aspect-auto md:min-h-[380px] ${flip ? "md:order-2" : ""}`}>{visual ? <ProjectVisual visual={visual} zoom /> : null}</div>
       <div className="flex flex-col justify-center gap-4 p-6 md:p-9">
-        <p className="japanese-text text-sm text-blue-700">
+        {/* 1 行に入らない時は、名前をまとめて次の行へ送る（名前の終わりの 2 字だけが、次の行に落ちないように）。 */}
+        <p className="flex flex-wrap items-baseline gap-x-4 japanese-text text-sm text-blue-700">
           <span>{project.period}</span>
-          <span className="ml-4">{project.name}</span>
+          <span><NameText text={project.name} /></span>
         </p>
         <h3 className="japanese-text text-[22px] md:text-[28px] leading-[1.5] text-blue-600 [word-break:auto-phrase] [text-wrap:balance]">
-          <a href={projectHref(project)} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"><KeepWords text={project.detail.title} breaks={project.detail.titleBreak} /></a>
+          <a href={projectHref(project)} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"><KeepWords text={project.detail.title} breaks={project.detail.titleBreak} wide /></a>
         </h3>
         <p className="font-japanese font-normal text-[15px] leading-[1.75] text-slate-800">{project.detail.body}</p>
         <TagList tags={project.tags} />

@@ -1,3 +1,6 @@
+import AutoPhrases from "@/components/auto-phrases"
+import Phrases from "@/components/phrases"
+
 // PHILOSOPHY（考え方）。代表 加藤千晃の日々の言葉から組んだ 7 本の柱。
 const ITEMS = [
   {
@@ -52,7 +55,7 @@ export default function PhilosophySection() {
         <span aria-hidden="true" className="hilowave-text block text-left text-[clamp(40px,14vw,200px)]">PHILOSOPHY</span>
         <span className="sr-only">スタジオサイタマの考え方（PHILOSOPHY）</span>
       </h2>
-      <p className="mt-10 text-[24px] sm:text-[28px] md:text-[36px] text-blue-500 japanese-text">最大公約数の外に、サイタマがある。</p>
+      <p className="mt-10 text-[24px] sm:text-[28px] md:text-[36px] text-blue-500 japanese-text"><Phrases text="最大公約数の外に、サイタマがある。" /></p>
       <p className="mt-8 max-w-[40em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
         世の中にある解決策は、どうしても最大公約数になる。東京で正解とされるやり方が、ほかの街でも正解とは限らない。社名に「サイタマ」と入れているのは、主流のやり方ではない、その場所ならではのやり方があるはずだと思っているからだ。
       </p>
@@ -63,19 +66,19 @@ export default function PhilosophySection() {
               <span aria-hidden="true" className="block font-extrabold text-[44px] leading-none tracking-[-0.02em] text-blue-500">{item.no}</span>
               <span className="mt-3 block text-[12px] font-extrabold tracking-[0.08em] text-blue-600">{item.en}</span>
             </div>
-            <h3 className="japanese-text text-[21px] md:text-[24px] leading-[1.6] text-blue-600 md:col-start-2">{item.title}</h3>
+            <h3 className="japanese-text text-[21px] md:text-[24px] leading-[1.6] text-blue-600 md:col-start-2"><AutoPhrases text={item.title} max={14} /></h3>
             <p className="font-japanese font-normal text-[16px] leading-[1.8] text-slate-800 md:col-start-2 lg:col-start-3">{item.text}</p>
           </li>
         ))}
       </ol>
-      <p className="mt-12 max-w-4xl japanese-text text-[19px] md:text-[24px] leading-[1.9] text-blue-600">
-        からだを使うことと、高度に効率化した仕組みをつくること。
+      <p className="mt-12 max-w-4xl japanese-text text-[19px] md:text-[24px] leading-[1.9] text-blue-600 [word-break:auto-phrase]">
+        <AutoPhrases text="からだを使うことと、高度に効率化した仕組みをつくること。" max={15.5} />
         <br className="hidden md:inline" />
-        どっちかじゃなくて、どっちも大事だと思っている。
+        <AutoPhrases text="どっちかじゃなくて、どっちも大事だと思っている。" max={15.5} />
       </p>
       <p className="mt-6 font-japanese font-normal text-sm text-blue-700">代表 加藤千晃の、日々の言葉から</p>
       <p className="mt-4">
-        <a href="/company/#words" className="inline-flex min-h-[44px] items-center japanese-text text-[15px] text-blue-600 underline underline-offset-4 hover:text-blue-700">この考え方に至るまでの、会社の言葉の移り変わり</a>
+        <a href="/company/#words" className="inline-flex min-h-[44px] items-center japanese-text text-[15px] text-blue-600 underline underline-offset-4 hover:text-blue-700"><span className="[word-break:auto-phrase]"><AutoPhrases text="この考え方に至るまでの、会社の言葉の移り変わり" max={19} /></span></a>
       </p>
     </section>
   )

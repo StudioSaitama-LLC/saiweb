@@ -1,3 +1,4 @@
+import AutoPhrases from "@/components/auto-phrases"
 import Phrases from "@/components/phrases"
 
 export type Step = { day: string; head: string; text: string; href?: string }
@@ -31,7 +32,7 @@ export default function StepLog({ groups, narrow = false, underStrip = false }: 
             </h3>
             {g.bar ? (
               <>
-                <p className="mt-3 font-japanese font-normal text-[13px] leading-[1.6] text-slate-700">{g.bar.text}</p>
+                <p className="mt-3 font-japanese font-normal text-[13px] leading-[1.6] text-slate-700 [word-break:auto-phrase]"><AutoPhrases text={g.bar.text} max={8} /></p>
                 <div aria-hidden="true" className="mt-1.5 h-2 w-full max-w-[13rem] rounded-full bg-blue-100">
                   <div className="h-2 rounded-full bg-blue-500" style={{ width: `${g.bar.percent}%` }} />
                 </div>

@@ -40,11 +40,18 @@ body {
 }
 
 /* 言葉の切れ目が分からないブラウザー（Safari・Firefox）のための指定。分かるブラウザーでは何もしない（ブラウザーに任せる）。
-   .phrase: 題の言葉の切れ目をデータで持つ所（lib/projects.ts の titleBreak・nameBreak）。まとまりの途中で折らない。
+   .phrase: 題の言葉の切れ目をデータで持つ所（lib/projects.ts の titleBreak・nameBreak）と、決まった規則で切れ目を見つける所
+   （components/auto-phrases.tsx。年表の題、図の中の言葉、絵の下の説明、概要の表の値など）。まとまりの途中で折らない。
    .phrase-box: 読点などで分けたまとまり（components/phrases.tsx の fallback）。箱にして、まとまりの途中で折らない。
    箱には親の下線が引かれないので、親の下線を受け継ぐ。
-   画面の幅が 375px に満たない時は、まとまりが欄に入らないことがあるので、効かせない（iPhone の Safari は 375px から）。 */
+   この 2 つは、画面の幅が 375px に満たない時は、まとまりが欄に入らないことがあるので、効かせない（iPhone の Safari は 375px から）。
+   .caption-balance: 絵の下の説明のような、欄の狭い短い文。行の長さをそろえて、終わりの行に 1〜2 文字だけ残るのを減らす
+   （言葉のまとまりは .phrase が守る。分かるブラウザーでは、上の p と dd の指定が同じ役をする）。
+   行の長さをそろえるだけで、欄からはみ出すことは無いので、どの幅でも効かせる。 */
 @supports not (word-break: auto-phrase) {
+  .caption-balance {
+    text-wrap: balance;
+  }
   @media (min-width: 375px) {
     .phrase {
       white-space: nowrap;

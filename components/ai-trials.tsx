@@ -1,7 +1,10 @@
+import AutoPhrases from "@/components/auto-phrases"
 import { AI_TRIALS, trialYear, type AiTrial } from "@/lib/ai-trials"
 
 // 年表の中の、1 件ごとの場所（/ai/trials/#t-saibo など）。lib/ai-trials.ts の id で決める（並びの番号にすると、件を足した時に、前からあるリンクが別の件を指す）。
 const trialId = (trial: AiTrial) => `t-${trial.id}`
+// 題のまとまりの長さの上限（全角の字数）。題の欄がいちばん狭い時（3 列に並べた、幅 1024px の画面）に 1 行に入る数（15 字）より、1 割ほど小さくする。
+const NAME_MAX = 13.5
 
 // 年表の 1 件。くわしい話のページがあるものは、箱全体がそのページへのリンクになる（題に下線）。
 // 無いものはリンクにせず、題を本文の色にする（押せないものを、押せそうに見せない）。
@@ -16,7 +19,7 @@ export function TrialCard({ trial, compact = false }: { trial: AiTrial; compact?
         <span>{trial.when}</span>
         <span className={`font-bold ${trial.going ? "text-blue-700" : "text-slate-600"}`}>{trial.state}</span>
       </span>
-      <span className={`mt-1 block japanese-text text-[16px] md:text-[18px] leading-[1.6] [word-break:auto-phrase] [text-wrap:balance] ${href ? "text-blue-600 underline decoration-blue-300 underline-offset-4 group-hover:decoration-blue-600" : "text-slate-800"}`}>{trial.name}</span>
+      <span className={`mt-1 block japanese-text text-[16px] md:text-[18px] leading-[1.6] [word-break:auto-phrase] [text-wrap:balance] ${href ? "text-blue-600 underline decoration-blue-300 underline-offset-4 group-hover:decoration-blue-600" : "text-slate-800"}`}><AutoPhrases text={trial.name} max={NAME_MAX} /></span>
       <span className={`mt-1 font-japanese font-normal text-[14px] md:text-[15px] leading-[1.7] text-slate-800 ${compact ? "hidden sm:block" : "block"}`}>{trial.text}</span>
     </>
   )

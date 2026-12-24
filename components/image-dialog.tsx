@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight, X } from "lucide-react"
 import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react"
+import AutoPhrases from "@/components/auto-phrases"
 import CornerMark from "@/components/corner-mark"
 
 // 大きく見る窓に出す 1 枚ぶん。title は強い 1 行、note はその下の細い 1 行（どちらも無くてよい）。
@@ -114,8 +115,10 @@ export function ImageDialog({ images, index, onIndex, opener, tall = false, wide
           )}
           <div className="flex items-center gap-1 px-2 py-2 md:px-4">
             {many ? <button type="button" aria-label="前の絵" onClick={(e) => step(-1, e)} className={ICON_BUTTON}><ChevronLeft size={24} aria-hidden="true" /></button> : null}
-            <div className="min-w-0 flex-1 px-2 text-center" aria-live="polite">
-              {current.title ? <p className="japanese-text text-[16px] md:text-[18px] leading-[1.5] text-blue-700 [word-break:auto-phrase]">{current.title}</p> : null}
+            {/* 題は、言葉のまとまりごとの箱に分かれている。送った時に、変わった箱だけでなく、題と説明の全体を読ませる（aria-atomic）。 */}
+            <div className="min-w-0 flex-1 px-2 text-center" aria-live="polite" aria-atomic="true">
+              {/* 題の欄は、いちばん狭い時（画面の幅 375px）で 11 字ほど。言葉のまとまりの途中では折らない。 */}
+              {current.title ? <p className="japanese-text text-[16px] md:text-[18px] leading-[1.5] text-blue-700 [word-break:auto-phrase]"><AutoPhrases text={current.title} max={9.5} /></p> : null}
               {current.note ? <p className={`font-japanese text-[13px] leading-[1.6] text-slate-600 ${current.title ? "mt-0.5" : ""}`}>{current.note}</p> : null}
               {/* 題も説明も無い並び（絵だけを前後に送る窓）では、送った時に、何枚目のどの絵かを、読み上げにだけ伝える。 */}
               {many && !current.title && !current.note ? <p className="sr-only">{`${images.length}枚のうち${(index ?? 0) + 1}枚目。${current.alt}`}</p> : null}

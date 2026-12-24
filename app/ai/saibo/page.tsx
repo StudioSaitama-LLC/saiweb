@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import AutoPhrases from "@/components/auto-phrases"
 import { AiMore } from "@/components/ai-pages"
 import Breadcrumb from "@/components/breadcrumb"
 import ContactCta from "@/components/contact-cta"
@@ -23,6 +24,9 @@ const TITLE = `${NAME}｜${COMPANY.name}のAIエージェント`
 const DESCRIPTION = `${NAME}は、${COMPANY.name}が自分たちでつくり、育てているAIエージェントです。SlackやLINEのグループで人の話を読み、頼まれた仕事を進め、知ったことを会社の記憶に残します。2019年に生まれたサイのキャラクターが、2026年にAIになるまでの経緯と、いまやっていることを紹介します。`
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
+
+// 小見出しのまとまりの長さの上限（全角の字数）。幅 375px の画面で、絵の横に回り込む行に入る数（13 字と少し）より、1 割ほど小さくする。
+const HEAD_MAX = 12
 
 const saiboNode = {
   "@type": "CreativeWork",
@@ -146,7 +150,8 @@ export default function SaiboPage() {
               {PROFILE.map(([label, value]) => (
                 <div key={label}>
                   <dt className="japanese-text text-[13px] text-blue-700">{label}</dt>
-                  <dd className="mt-1 font-japanese font-normal text-[15px] leading-[1.6] text-slate-800 [word-break:auto-phrase]">{value}</dd>
+                  {/* 値は、短い言葉 1 つ（長くて 8 字）なので、折らない。5 列に並ぶ幅（768px から）では、欄が 8 字にわずかに足りない時がある。 */}
+                  <dd className="mt-1 whitespace-nowrap font-japanese font-normal text-[15px] leading-[1.6] text-slate-800">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -170,7 +175,7 @@ export default function SaiboPage() {
                   ) : item.look === "now" ? (
                     <SaiboPose pose="jump" className="float-right mb-2 ml-4 w-20 md:ml-8 md:w-28" />
                   ) : null}
-                  <h3 className="japanese-text text-[17px] md:text-[18px] leading-[1.6] text-slate-800">{item.head}</h3>
+                  <h3 className="japanese-text text-[17px] md:text-[18px] leading-[1.6] text-slate-800"><AutoPhrases text={item.head} max={HEAD_MAX} /></h3>
                   <p className="mt-2 font-japanese font-normal text-[15px] md:text-[16px] leading-[1.8] text-slate-800">{item.text}</p>
                   {item.more ? (
                     <p className="mt-2">
@@ -206,7 +211,7 @@ export default function SaiboPage() {
               <li key={item.head} className="flex items-center gap-5 border-b border-blue-500/25 py-5 md:gap-8">
                 <SaiboPose pose={item.pose} className="w-16 shrink-0 md:w-20" />
                 <div>
-                  <h3 className="japanese-text text-[17px] md:text-[18px] leading-[1.6] text-slate-800">{item.head}</h3>
+                  <h3 className="japanese-text text-[17px] md:text-[18px] leading-[1.6] text-slate-800"><AutoPhrases text={item.head} max={HEAD_MAX} /></h3>
                   <p className="mt-1 max-w-[40em] font-japanese font-normal text-[15px] md:text-[16px] leading-[1.8] text-slate-800">{item.text}</p>
                 </div>
               </li>

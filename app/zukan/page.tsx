@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react"
 import type { Metadata } from "next"
+import AutoPhrases from "@/components/auto-phrases"
 import { BSideMore } from "@/components/b-side"
 import ContactCta from "@/components/contact-cta"
 import Footer from "@/components/footer"
@@ -22,6 +23,11 @@ const DESCRIPTION = `${COMPANY.name}が、看板、シール、マット、窓�
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
 
+// 図鑑の「とくせい・すがた・すみか」のまとまりの長さの上限（全角の字数）。欄がいちばん狭くなるのは、カードが 2 列に並びはじめる幅 640px の時
+// （14px の字が 11 字と少し）。それより 1 割ほど小さくする。
+const ZUKAN_FACT_MAX = 10.5
+// 図鑑の名前（同じ幅で、19px の字が 12 字と少し）。
+const ZUKAN_NAME_MAX = 12
 const H2 = "scroll-mt-28 japanese-text text-[24px] md:text-[32px] leading-[1.4] text-blue-600"
 const JUMP = "inline-flex min-h-[44px] items-center japanese-text text-[15px] md:text-[16px] text-blue-600 underline underline-offset-4 hover:text-blue-700"
 
@@ -87,12 +93,12 @@ export default function ZukanPage() {
                       <span className="text-[17px] font-bold leading-none">{zukanNo(no)}</span>
                       <span className="japanese-text text-[14px] leading-none">{entry.kind}</span>
                     </p>
-                    <h3 className="mt-3 japanese-text text-[19px] md:text-[20px] leading-[1.45] text-slate-900 [word-break:auto-phrase]">{entry.name}</h3>
+                    <h3 className="mt-3 japanese-text text-[19px] md:text-[20px] leading-[1.45] text-slate-900 [word-break:auto-phrase]"><AutoPhrases text={entry.name} max={ZUKAN_NAME_MAX} /></h3>
                     <p className="mt-2.5 font-japanese font-normal text-[15px] leading-[1.8] text-slate-800">{entry.text}</p>
                     <dl className="mt-4 grid grid-cols-[5.5em_1fr] gap-y-1.5 border-t border-blue-500/20 pt-4 font-japanese text-[14px] leading-[1.65] text-slate-800">
-                      <dt className="text-blue-700">とくせい</dt><dd className="font-bold">{entry.trait}</dd>
-                      <dt className="text-blue-700">すがた</dt><dd>{entry.look}</dd>
-                      <dt className="text-blue-700">すみか</dt><dd>{entry.place}</dd>
+                      <dt className="text-blue-700">とくせい</dt><dd className="font-bold caption-balance"><AutoPhrases text={entry.trait} max={ZUKAN_FACT_MAX} /></dd>
+                      <dt className="text-blue-700">すがた</dt><dd className="caption-balance"><AutoPhrases text={entry.look} max={ZUKAN_FACT_MAX} /></dd>
+                      <dt className="text-blue-700">すみか</dt><dd className="caption-balance"><AutoPhrases text={entry.place} max={ZUKAN_FACT_MAX} /></dd>
                       <dt className="text-blue-700">見つけた日</dt><dd>{entry.found}</dd>
                     </dl>
                   </div>
@@ -143,7 +149,8 @@ export default function ZukanPage() {
                       <ZoomTile index={step.at} label={`${step.alt}を大きく見る`}>
                         <img src={step.src} alt={step.alt} loading="lazy" decoding="async" />
                       </ZoomTile>
-                      <p className="mt-2 font-japanese text-[13px] md:text-[14px] leading-[1.6] text-slate-800 [word-break:auto-phrase]"><span className="mr-2 font-bold text-blue-700">{step.when}</span>{step.text}</p>
+                      {/* 説明の欄は、いちばん狭い時で 9 字半ほど（app/globals.css の .sai-rows）。言葉のまとまりの途中では折らない。 */}
+                      <p className="mt-2 font-japanese text-[13px] md:text-[14px] leading-[1.6] text-slate-800 [word-break:auto-phrase] caption-balance"><span className="mr-2 font-bold text-blue-700">{step.when}</span><AutoPhrases text={step.text} max={8.5} /></p>
                     </li>
                   ))}
                 </ol>

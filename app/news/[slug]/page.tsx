@@ -10,6 +10,7 @@ import NewsRow, { dateLabel } from "@/components/news-row"
 import { ProjectMiniCard } from "@/components/project-card"
 import PhotoGallery from "@/components/photo-gallery"
 import Phrases from "@/components/phrases"
+import AutoPhrases from "@/components/auto-phrases"
 import { COMPANY, SITE_URL } from "@/lib/site"
 import { ARTICLES, NEWS, articleBySlug, type NewsBlock, type NewsLink } from "@/lib/news"
 import { DETAIL_PROJECTS, projectHref } from "@/lib/projects"
@@ -33,6 +34,11 @@ const COLUMN = "max-w-[61rem]"
 const h2Class = "text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text"
 // 題が 1 行に入らない時に、後ろで折ってよい言葉（「ザ・リッツ・カールトン／東京で展示」のように折る）。
 const TITLE_BREAK_AFTER = ["ザ・リッツ・カールトン"]
+// 副題のまとまりの長さの上限（全角の字数）。幅 375px の画面で、17px の字が 1 行に入る数（19 字）より、1 割ほど小さくする。
+const SUB_MAX = 17
+// 記事の中の見出し（20px）と、関係するページへのリンク（16px）も同じ。1 行に入る数は、16 字と 20 字。
+const HEAD_MAX = 14.5
+const LINK_MAX = 17
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params
@@ -51,9 +57,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 // 関係するページへのリンク。外のサイトは、別のタブで開く。
 function PageLink({ link }: { link: NewsLink }) {
-  const className = "inline-block py-2.5 text-base japanese-text text-blue-600 underline underline-offset-4 hover:text-blue-700"
-  if (link.href.startsWith("http")) return <ExternalLink href={link.href} className={className}>{link.label}</ExternalLink>
-  return <a href={link.href} className={className}>{link.label}</a>
+  const className = "inline-block py-2.5 text-base japanese-text text-blue-600 underline underline-offset-4 hover:text-blue-700 [word-break:auto-phrase]"
+  const label = <AutoPhrases text={link.label} max={LINK_MAX} />
+  if (link.href.startsWith("http")) return <ExternalLink href={link.href} className={className}>{label}</ExternalLink>
+  return <a href={link.href} className={className}>{label}</a>
 }
 
 // 記事の終わりの「この話の続き」。取り組みの個別のページは写真つきの小さなカードで、ほかのページは縦の一覧で出す。
@@ -124,11 +131,12 @@ function Block({ block }: { block: NewsBlock }) {
   }
   return (
     <div className="mt-8">
-      <h3 className="japanese-text text-[17px] text-blue-700">{block.caption}</h3>
+      <h3 className="japanese-text text-[17px] text-blue-700"><AutoPhrases text={block.caption} max={17} /></h3>
       <dl className="mt-3 nav-pill rounded-3xl px-6 md:px-10 py-3">
         {block.rows.map(([label, value]) => (
           <div key={label} className="grid grid-cols-1 md:grid-cols-[14rem_minmax(0,1fr)] gap-1 md:gap-8 py-4 border-b border-blue-100 last:border-b-0">
-            <dt className="text-blue-700 font-bold japanese-text">{label}</dt>
+            {/* 左の欄は、広い画面で 14 字。 */}
+            <dt className="text-blue-700 font-bold japanese-text [word-break:auto-phrase]"><AutoPhrases text={label} max={12.5} /></dt>
             <dd className="font-japanese font-normal text-slate-800 leading-relaxed">{value}</dd>
           </div>
         ))}
@@ -182,8 +190,9 @@ export default async function NewsArticlePage({ params }: Params) {
             {/* 題は、読点・句点とかぎかっこの切れ目で折る（ほかのページの題と同じ）。360px より狭い画面では、まとまりの箱をやめて流す
                 （箱のままだと、1 行に入らないまとまりが続いて、行が増える）。 */}
             <h1 className={`${COLUMN} mt-4 text-[28px] sm:text-[34px] md:text-[44px] leading-[1.45] text-blue-500 font-bold japanese-text [font-feature-settings:'palt'] max-[359px]:[&_span]:inline`}><Phrases text={article.title} after={TITLE_BREAK_AFTER} /></h1>
-            {/* 副題は文が長いので、まとまりの箱にはせず、言葉の切れ目で折る指定だけを付ける（効くブラウザーでだけ、語の途中で折れなくなる）。 */}
-            <p className={`${COLUMN} mt-4 japanese-text text-[17px] md:text-[21px] leading-[1.8] text-blue-600 [word-break:auto-phrase]`}>{article.sub}</p>
+            {/* 副題は、言葉の切れ目で折る。切れ目が分かるブラウザーでは、その指定（auto-phrase）に任せ、
+                分からないブラウザー（Safari・Firefox）では、言葉のまとまりに分けて、行の長さをそろえる。 */}
+            <p className={`${COLUMN} mt-4 japanese-text text-[17px] md:text-[21px] leading-[1.8] text-blue-600 [word-break:auto-phrase] caption-balance`}><AutoPhrases text={article.sub} max={SUB_MAX} /></p>
           </header>
         </div>
 
@@ -192,7 +201,7 @@ export default async function NewsArticlePage({ params }: Params) {
             <p className={`mt-12 ${bodyClass}`}>{article.lead}</p>
             {article.sections.map((section) => (
               <section key={section.head} className="mt-14">
-                <h2 className={h2Class}>{section.head}</h2>
+                <h2 className={h2Class}><AutoPhrases text={section.head} max={HEAD_MAX} /></h2>
                 {section.blocks.map((block, index) => (
                   <Block key={index} block={block} />
                 ))}

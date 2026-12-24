@@ -1,5 +1,6 @@
-import type { ReactNode } from "react"
+import { Fragment, type ReactNode } from "react"
 import { FlaskConical } from "lucide-react"
+import { splitPhrases } from "@/components/auto-phrases"
 import { CardArrow } from "@/components/card-more"
 import { SaiboPose } from "@/components/saibo-figure"
 import { AI_PAGES } from "@/lib/site"
@@ -52,6 +53,23 @@ const FIGURES: Record<AiPath, ReactNode> = {
   "/ai/trials/": <Spine />,
 }
 
+// カードの名前。終わりの言葉は「→」と 1 つの箱に入れて、「→」だけが次の行に落ちないようにする。
+// この箱は、どのブラウザーのどの幅でも折れない。名前の欄は、いちばん狭い時（/ai/ の、幅 1024px の画面）で 8 字ほどなので、終わりの言葉は短く付ける。
+// ほかの言葉も、まとまりの途中では折らない（.phrase）。空白は箱の外に出して、そこで折れるようにしておく。
+function CardName({ name }: { name: string }) {
+  const pieces = splitPhrases(name)
+  const last = pieces.pop()
+  return (
+    <>
+      {pieces.map((piece, i) => (piece.keep ? <span key={i} className="phrase">{piece.text}</span> : <Fragment key={i}>{piece.text}</Fragment>))}
+      <span className="whitespace-nowrap">
+        {last?.text}
+        <CardArrow />
+      </span>
+    </>
+  )
+}
+
 // 埼玉のAIのページへの、絵つきの入口。箱全体が、そのページへのリンクになる（リンクの文字は名前だけ）。
 // except を渡すと、そのページを除いて並べる（入口の /ai/ とトップでは中のページだけ、中のページの終わりでは自分以外）。
 export function AiPageCards({ except = [] }: { except?: readonly AiPath[] }) {
@@ -62,13 +80,10 @@ export function AiPageCards({ except = [] }: { except?: readonly AiPath[] }) {
         <li key={page.path} className="group relative flex items-center gap-5 rounded-2xl border border-blue-500/25 bg-white px-5 py-5 transition-colors hover:border-blue-500 md:px-6">
           {FIGURES[page.path]}
           <div className="min-w-0">
-            {/* 名前と「→」の間に、そこで折り返さない文字（U+2060）を入れる（「→」だけが次の行に落ちないように）。 */}
             <p className="japanese-text text-[17px] md:text-[19px] leading-[1.5]">
               <a href={page.path} className="text-blue-600 underline-offset-4 after:absolute after:inset-0 group-hover:text-blue-800 group-hover:underline">
-                {page.name}
+                <CardName name={page.name} />
               </a>
-              {"\u2060"}
-              <CardArrow />
             </p>
             <p className="mt-1.5 font-japanese font-normal text-[14px] md:text-[15px] leading-[1.7] text-slate-800">{page.text}</p>
           </div>

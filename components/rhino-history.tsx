@@ -1,3 +1,4 @@
+import AutoPhrases from "@/components/auto-phrases"
 import { ZoomGroup, ZoomTile } from "@/components/image-dialog"
 import { DOODLES } from "@/lib/doodles"
 
@@ -44,7 +45,8 @@ export default function RhinoHistory() {
               <img src={d.src} alt={d.alt} loading="lazy" decoding="async" className="aspect-square w-full object-cover" style={{ objectPosition: step.focus ?? d.focus }} />
             </ZoomTile>
             <p className="mt-2.5 text-[18px] font-bold leading-none text-blue-600">{step.when}</p>
-            <p className="mt-1.5 font-japanese text-[14px] leading-[1.6] text-slate-800 [word-break:auto-phrase]">{step.text}</p>
+            {/* 説明の欄は、いちばん狭い時（6 列に並ぶ、画面の幅 1024px）で 10 字半ほど。 */}
+            <p className="mt-1.5 font-japanese text-[14px] leading-[1.6] text-slate-800 [word-break:auto-phrase] caption-balance"><AutoPhrases text={step.text} max={9.5} /></p>
           </li>
         ))}
       </ol>

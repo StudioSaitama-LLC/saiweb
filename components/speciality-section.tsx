@@ -1,3 +1,5 @@
+import AutoPhrases from "@/components/auto-phrases"
+import Phrases from "@/components/phrases"
 import SectionHeading from "@/components/section-heading"
 import { SERVICES } from "@/lib/site"
 
@@ -5,7 +7,7 @@ export function SpecialitySection() {
   return (
     <section id="speciality" aria-labelledby="speciality-heading" className="w-full max-w-7xl mx-auto px-6 mt-32 mb-32 scroll-mt-28">
       <SectionHeading id="speciality-heading" en="SPECIALITY" ja="スタジオサイタマに頼めること（SPECIALITY）" />
-      <div className="text-[20px] sm:text-[24px] md:text-[36px] text-blue-500 mt-8 font-bold japanese-text">現場でブリコラージュし、領域を跨いでサイ適を描く</div>
+      <div className="text-[20px] sm:text-[24px] md:text-[36px] text-blue-500 mt-8 font-bold japanese-text"><Phrases text="現場でブリコラージュし、領域を跨いでサイ適を描く" /></div>
 
       {/* 3枚のカード（バリュー） */}
       <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -45,12 +47,12 @@ export function SpecialitySection() {
       </div>
 
       {/* 頼めることを、相手の言葉で 1 文ずつ言う。下に、実際にした仕事を並べる（それぞれのページへ飛ぶ）。 */}
-      <h3 className="mt-20 japanese-text text-[22px] md:text-[28px] leading-[1.5] text-blue-600">たとえば、こんなことを一緒にできます</h3>
+      <h3 className="mt-20 japanese-text text-[22px] md:text-[28px] leading-[1.5] text-blue-600"><AutoPhrases text="たとえば、こんなことを一緒にできます" max={13} /></h3>
       <ul role="list" className="mt-8 grid grid-cols-1 gap-x-14 border-t border-blue-500/25 md:grid-cols-2">
         {SERVICES.map((area) => (
           <li key={area.label} className="border-b border-blue-500/25 py-8">
             <p className="japanese-text text-[13px] font-bold text-blue-700">{area.labelJa}</p>
-            <h4 className="mt-2 japanese-text text-[20px] md:text-[24px] leading-[1.5] text-blue-600 [word-break:auto-phrase]">{area.ask}</h4>
+            <h4 className="mt-2 japanese-text text-[20px] md:text-[24px] leading-[1.5] text-blue-600 [word-break:auto-phrase]"><AutoPhrases text={area.ask} max={12} /></h4>
             <ul role="list" className="mt-4">
               {area.examples.map((ex) => (
                 <li key={ex.slug}>
