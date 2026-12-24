@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { preinitModule, preload } from "react-dom"
+import { flushSync, preinitModule, preload } from "react-dom"
 
 // トップで回っているサイ（瀬戸優「水月〜シロサイ〜」のスキャン）。
 // 先に、文字と静止画（3D の最初のコマと同じ絵）を出す。3D に要る 3 つ（映す部品・データ・圧縮をほどく部品）は、
@@ -65,6 +65,8 @@ export default function ModelViewer({ size }: { size: "pc" | "sp" }) {
   const [spin, setSpin] = useState(false)
   // 3D に替わってから回り始めるまでの時間。替わるまでは決めず、回さない。
   const [wait, setWait] = useState<number>()
+  // スマホの幅で見ている人が、最後に触った道具がマウスか（幅の狭いウィンドウで見ている PC など）。
+  const [mouse, setMouse] = useState(false)
 
   useEffect(() => {
     const viewer = ref.current
@@ -113,8 +115,38 @@ export default function ModelViewer({ size }: { size: "pc" | "sp" }) {
 
     if (pc) customElements.whenDefined("model-viewer").then(() => tuneForPC(viewer))
 
+    // スマホの幅の側は、最後に触った道具がマウスのときだけ、つかめるようにする。
+    // その場で反映する（部品に届く前に切り替える）ので、カーソルを動かさずにいきなり押しても、最初からつかめる。
+    // マウスでつかんでいる最中は、切り替えない（途中で止めると、部品が「押したまま」と覚えてしまい、次からつかめなくなる）。
+    let held = false
+    const onPointer = (event: PointerEvent) => {
+      const byMouse = event.pointerType === "mouse"
+      const ended = event.type === "pointerup" || event.type === "pointercancel"
+      if (byMouse) {
+        if (event.type === "pointerdown") held = true
+        else if (ended || event.buttons === 0) held = false
+      }
+      if (ended || (held && !byMouse)) return
+      flushSync(() => setMouse(byMouse))
+    }
+    // 右クリックのメニューが出ると、離した合図が届かないことがある。部品も、このとき「押したまま」の覚えを捨てる。
+    const onMenu = () => { held = false }
+    // スマホの幅の側は、大きさを変えられない。部品は PageUp・PageDown でも大きさを変えるので、渡さずに、ページを送るのに使わせる。
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "PageUp" || event.key === "PageDown") event.stopPropagation()
+    }
+    const POINTER = ["pointerenter", "pointerdown", "pointerup", "pointercancel"] as const
+    if (!pc) {
+      for (const type of POINTER) viewer.addEventListener(type, onPointer, true)
+      viewer.addEventListener("keydown", onKey, true)
+      viewer.addEventListener("contextmenu", onMenu, true)
+    }
+
     return () => {
       left = true
+      for (const type of POINTER) viewer.removeEventListener(type, onPointer, true)
+      viewer.removeEventListener("keydown", onKey, true)
+      viewer.removeEventListener("contextmenu", onMenu, true)
       viewer.removeEventListener("error", onError)
       viewer.removeEventListener("poster-dismissed", onReveal)
       viewer.removeEventListener("camera-change", onCamera)
@@ -140,8 +172,11 @@ export default function ModelViewer({ size }: { size: "pc" | "sp" }) {
       rotation-per-second="40deg"
       reveal="auto"
       loading="lazy"
-      // PC だけ、つかんで回せる。スマホは、指でページを送れるように触れなくする。
-      camera-controls={pc || undefined}
+      // PC の幅では、つかんで回せる。スマホの幅では、マウスのときだけ。指では、ページを送れるように触れなくする。
+      camera-controls={pc || mouse || undefined}
+      // マウスで触った直後に指でなぞっても、ページを送れるようにしておく（画面に触れる PC）。
+      // 部品は、拡大を止めてあるときにこの指定を受けると、指での移動と拡大をブラウザに任せる（manipulation）。指定が無いと、指を全部自分で受ける。
+      touch-action={pc ? undefined : "pan-y"}
       disable-pan={!pc || undefined}
       disable-zoom={!pc || undefined}
       disable-tap

@@ -15,6 +15,7 @@ type ModelViewerAttributes = React.DetailedHTMLProps<React.HTMLAttributes<HTMLEl
   "disable-pan"?: boolean
   "disable-zoom"?: boolean
   "disable-tap"?: boolean
+  "touch-action"?: string
   reveal?: string
   loading?: string
 }
