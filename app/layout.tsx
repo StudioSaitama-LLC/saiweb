@@ -64,8 +64,12 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body
-        className={`${inter.variable} ${zenKakuGothicNew.variable} font-sans pb-16 md:pb-11`}
+        className={`${inter.variable} ${zenKakuGothicNew.variable} font-sans`}
       >
+        {/* キーボードで読む人が、メニューを飛ばして本文へ進むためのリンク。Tab で選んだ時だけ見える。どのページも <main id="main">。 */}
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-blue-600 focus:px-6 focus:py-3 focus:text-white focus:shadow-lg japanese-text">
+          本文へ進む
+        </a>
         {children}
         {/* Google アナリティクス。ページが動き出したらすぐ設定を積み、タグ本体は async で 1 回だけ足す。
             外部の Script を直接置くと先読み（preload）が付いて最初の表示と取り合うので、ここで足している。

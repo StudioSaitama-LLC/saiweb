@@ -1,4 +1,6 @@
 import type { ReactNode } from "react"
+import { ZoomGroup, ZoomTile } from "@/components/image-dialog"
+import ZoomImage from "@/components/zoom-image"
 
 // 没企画シリーズ（/projects/botsu/）の図と絵。当時の絵が残っていない企画は、当時の案の言葉から、ここで描いている。
 const CAPTION = "mt-3 font-japanese font-normal text-[13px] leading-[1.7] text-slate-600"
@@ -111,8 +113,9 @@ export function MemberCard() {
 export function MalayPost() {
   return (
     <Figure caption="2022年3月1日、午後8時55分に書いた文です（写真は、その1週間後に枕崎で撮った餌木の木型）。">
-      <div className={`${CARD} grid overflow-hidden sm:grid-cols-[1fr_1.1fr]`}>
-        <img src="/images/wazao-log/2022-egi.webp" alt="枕崎の工房に並ぶ、削りかけの餌木" loading="lazy" decoding="async" className="aspect-[4/3] h-full w-full object-cover" />
+      {/* 写真は、押すと大きく見られる。箱の角の丸みは、写真のボタンの側に付ける（箱で切り抜くと、キーボードで選んだ時の輪郭が切れる）。 */}
+      <div className={`${CARD} grid sm:grid-cols-[1fr_1.1fr]`}>
+        <ZoomImage photo={{ src: "/images/wazao-log/2022-egi.webp", alt: "餌木の木型を手に持つ職人の手元", caption: "枕崎で撮った、餌木の木型（2022年3月）。", width: 640, height: 480 }} className="h-full overflow-hidden rounded-t-[15px] sm:rounded-l-[15px] sm:rounded-tr-none" imgClassName="aspect-[4/3] h-full w-full object-cover" />
         <div className="px-5 py-5 md:px-7">
           <p lang="ms" className="text-[16px] leading-[1.75] text-slate-800">“Egi” ialah gewang tradisional untuk menangkap sotong.</p>
           <p className="mt-2 font-japanese text-[14px] leading-[1.7] text-slate-600">「餌木」は、イカを釣るための、昔ながらの疑似餌です。</p>
@@ -150,22 +153,34 @@ export function GoodsBoard() {
 }
 
 // 2022年 AIの絵で埋めるブース
+// size は、元の画像の 1 辺（px。どれも正方形）。
 const BOOTH = [
-  { src: "/images/rakugaki/rhino-psyche-1.webp", alt: "うずまき模様の、紫とオレンジのサイの絵" },
-  { src: "/images/botsu/booth/sea-1.webp", alt: "しぶきを上げて海を泳ぐサイの、写真のような絵" },
-  { src: "/images/rakugaki/rhino-psyche-2.webp", alt: "うずまき模様の、黒いサイの絵" },
-  { src: "/images/botsu/booth/sea-2.webp", alt: "水面から顔を出したサイの、写真のような絵" },
-  { src: "/images/botsu/booth/sea-3.webp", alt: "波を分けて進むサイの、写真のような絵" },
-  { src: "/images/rakugaki/rhino-psyche-3.webp", alt: "うずまき模様の、黄色いサイの絵" },
-  { src: "/images/botsu/booth/sea-4.webp", alt: "正面から泳いでくるサイの、写真のような絵" },
-  { src: "/images/rakugaki/rhino-psyche-4.webp", alt: "うずまき模様の、緑とオレンジのサイの絵" },
+  { src: "/images/rakugaki/rhino-psyche-1.webp", alt: "うずまき模様の、紫とオレンジのサイの絵", size: 500 },
+  { src: "/images/botsu/booth/sea-1.webp", alt: "しぶきを上げて海を泳ぐサイの、写真のような絵", size: 420 },
+  { src: "/images/rakugaki/rhino-psyche-2.webp", alt: "うずまき模様の、黒いサイの絵", size: 500 },
+  { src: "/images/botsu/booth/sea-2.webp", alt: "水面から顔を出したサイの、写真のような絵", size: 420 },
+  { src: "/images/botsu/booth/sea-3.webp", alt: "波を分けて進むサイの、写真のような絵", size: 420 },
+  { src: "/images/rakugaki/rhino-psyche-3.webp", alt: "うずまき模様の、黄色いサイの絵", size: 500 },
+  { src: "/images/botsu/booth/sea-4.webp", alt: "正面から泳いでくるサイの、写真のような絵", size: 420 },
+  { src: "/images/rakugaki/rhino-psyche-4.webp", alt: "うずまき模様の、緑とオレンジのサイの絵", size: 500 },
 ]
+// 4 列に並べた時の、四すみの絵の角の丸み（並び全体を丸い箱で切り抜くと、キーボードで選んだ時の輪郭が切れるので、絵の側に付ける）。
+const BOOTH_COLS = 4
+const boothCorner = (i: number) =>
+  [i === 0 ? "rounded-tl-2xl" : "", i === BOOTH_COLS - 1 ? "rounded-tr-2xl" : "", i === BOOTH.length - BOOTH_COLS ? "rounded-bl-2xl" : "", i === BOOTH.length - 1 ? "rounded-br-2xl" : ""].filter(Boolean).join(" ")
+// 絵は、押すと大きく見られる（8 枚を、前後に送れる）。
 export function BoothWall() {
   return (
     <Figure caption="その夜にAIが描いたサイから8枚。うずまき模様は社内のメンバー、海を泳ぐサイは加藤の指示です。">
-      <div className="grid grid-cols-4 gap-1 overflow-hidden rounded-2xl">
-        {BOOTH.map((b) => <img key={b.src} src={b.src} alt={b.alt} width={420} height={420} loading="lazy" decoding="async" className="aspect-square w-full object-cover" />)}
-      </div>
+      <ZoomGroup images={BOOTH.map((b) => ({ src: b.src, alt: b.alt, width: b.size }))}>
+        <div className="grid grid-cols-4 gap-1">
+          {BOOTH.map((b, i) => (
+            <ZoomTile key={b.src} index={i} small label={`${b.alt}を大きく見る`} className={`overflow-hidden ${boothCorner(i)}`}>
+              <img src={b.src} alt={b.alt} width={b.size} height={b.size} loading="lazy" decoding="async" className="aspect-square w-full object-cover" />
+            </ZoomTile>
+          ))}
+        </div>
+      </ZoomGroup>
     </Figure>
   )
 }
@@ -227,7 +242,8 @@ export function TitleWall() {
         {TITLES.map((t) => (
           <li key={t.big} className="flex aspect-[4/5] flex-col justify-between rounded-lg p-4 md:p-5" style={{ background: t.bg, color: t.fg }}>
             <p className="min-h-[1.5em] japanese-text text-[12px] md:text-[13px] leading-[1.5]" style={{ color: t.accent }}>{t.small}</p>
-            <svg viewBox="0 0 100 100" className="mx-auto my-2 min-h-0 w-full flex-1" aria-hidden="true" fill="none" stroke={t.accent} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">{t.art}</svg>
+            {/* 題の行が多い表紙でも、絵が点のようにつぶれないように、最小の高さを取る。 */}
+            <svg viewBox="0 0 100 100" className="mx-auto my-2 min-h-[56px] w-full flex-1" aria-hidden="true" fill="none" stroke={t.accent} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">{t.art}</svg>
             <p className="japanese-text text-[18px] md:text-[23px] leading-[1.45] [text-wrap:balance] [word-break:auto-phrase]">{t.big}</p>
           </li>
         ))}

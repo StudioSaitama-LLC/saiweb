@@ -28,9 +28,13 @@ export default function ProjectsSection() {
           <li key={project.slug}><ProjectMiniCard project={project} /></li>
         ))}
       </ul>
-      <div className="mt-14 flex justify-center">
+      {/* 一覧への入口は、いちばん大事な入口なので塗りのボタン。実績を見た人が次に知りたい「何を頼めるか」へは、枠のボタンで送る。 */}
+      <div className="mt-14 flex flex-col items-center gap-5 sm:flex-row sm:items-stretch sm:justify-center">
         <a href="/projects/" className="bg-blue-600 hover:bg-blue-700 text-white text-center text-[17px] md:text-xl font-bold px-7 md:px-10 py-4 rounded-full shadow-lg transition-all duration-300 japanese-text">
-          取り組みの一覧を見る<span className="whitespace-nowrap">（{PROJECTS.length}件）</span>
+          取り組み・実績の一覧へ<span className="whitespace-nowrap">（{PROJECTS.length}件）</span>
+        </a>
+        <a href="#speciality" className="inline-flex min-h-[48px] items-center rounded-full border-2 border-blue-600 px-7 py-2.5 text-[16px] md:text-[17px] japanese-text text-blue-700 transition-colors hover:bg-blue-600 hover:text-white">
+          頼めることを見る
         </a>
       </div>
     </section>

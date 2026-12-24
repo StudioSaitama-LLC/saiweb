@@ -5,7 +5,9 @@ import type { TimelineItem } from "@/components/timeline"
 export const WAZAO_LOG_PATH = "/projects/wazao-ippon/log/"
 
 export type WazaoItem = TimelineItem & { id: string }
-export type WazaoYear = { year: string; head: string; text: string; cover: { src: string; alt: string; width: number; height: number }; items: WazaoItem[] }
+// headBreak: head を、言葉の切れ目ごとに「/」で区切った物（年ごとの写真カードの題で使う。くわしくは lib/projects.ts の titleBreak）。
+//   カードの欄は狭い（スマートフォンで 8 字ほど）ので、1 つのまとまりは、題の後ろの印を足しても 7 字ほどまでにする。
+export type WazaoYear = { year: string; head: string; headBreak?: string; text: string; cover: { src: string; alt: string; width: number; height: number }; items: WazaoItem[] }
 
 const IMG = "/images/wazao-log"
 const ph = (name: string, alt: string) => ({ src: `${IMG}/${name}.webp`, alt, width: 640, height: 480 })
@@ -17,6 +19,7 @@ export const WAZAO_LOG: WazaoYear[] = [
   {
     year: "2020",
     head: "渓流から、和竿へ",
+    headBreak: "渓流から、/和竿へ",
     text: "渓流釣りに通ううちに、埼玉県川口市の和竿師と出会いました。竹の竿でルアーを投げてみるところから、すべてが始まります。",
     cover: cover("2020", "渓流の岩の上に置いた、和竿と赤いリール"),
     items: [
@@ -29,6 +32,7 @@ export const WAZAO_LOG: WazaoYear[] = [
   {
     year: "2021",
     head: "店を開き、注文が来る",
+    headBreak: "店を開き、/注文が来る",
     text: "和竿だけを扱うオンラインストアを開き、埼玉の工芸館と上野の文化会館で初めて竿を並べました。渓流ルアー用の和竿の受注も、この年に始めています。",
     cover: cover("2021", "畳の上に並べた、色と節のちがう和竿"),
     items: [
@@ -46,6 +50,7 @@ export const WAZAO_LOG: WazaoYear[] = [
   {
     year: "2022",
     head: "竿から、釣り道具の文化へ",
+    headBreak: "竿から、/釣り道具の/文化へ",
     text: "鹿児島県枕崎市で、イカ釣りの道具「餌木（えぎ）」の職人を訪ねました。関心は、竿から日本の釣り道具全体へ広がっていきます。",
     cover: cover("2022", "箱に入った、削りかけの餌木の木型"),
     items: [
@@ -64,6 +69,7 @@ export const WAZAO_LOG: WazaoYear[] = [
   {
     year: "2023",
     head: "いちばん遠くまで歩いた年",
+    headBreak: "いちばん/遠くまで/歩いた年",
     text: "石垣島から北海道まで、釣り道具と作り手を訪ね歩きました。長良川での11日間は、のちの「なんなら釣れなくてもいい。」という言葉につながります。",
     cover: cover("2023", "番号の札を付けて並べた、昔の継ぎ竿"),
     items: [
@@ -97,6 +103,7 @@ export const WAZAO_LOG: WazaoYear[] = [
   {
     year: "2024",
     head: "眠っていた竿を、直して出す",
+    headBreak: "眠っていた/竿を、/直して出す",
     text: "デッドストックの和竿を直した「レジスタンス」を発表しました。北海道では18日間かけて5種類の竹を試し、渓流ルアー用の竿を仕上げていきます。",
     cover: cover("2024", "川の中の苔むした岩に立てかけた和竿"),
     items: [
@@ -112,6 +119,7 @@ export const WAZAO_LOG: WazaoYear[] = [
   {
     year: "2025",
     head: "4年かけた竿を、世に出す",
+    headBreak: "4年かけた/竿を、/世に出す",
     text: "渓流ルアー用の和竿「Inheritor」の受注生産を始めました。庄内の磯、貴船の川床、高浜の祭りと、竿を持って土地の行事にも加わっています。",
     cover: cover("2025", "渓流ルアー用の和竿Inheritor。握りと、継ぐ前の3本"),
     items: [
@@ -128,6 +136,7 @@ export const WAZAO_LOG: WazaoYear[] = [
   {
     year: "2026",
     head: "水辺の記録を、海の向こうへ",
+    headBreak: "水辺の/記録を、/海の向こうへ",
     text: "季節の魚を追う連載「釣暦」を始め、撮りためた写真を写真集にまとめました。11月には、ニューヨークで和竿と道具を並べています。",
     cover: cover("2026", "ニューヨークの会場の机に並べた和竿とエギ"),
     items: [
@@ -147,19 +156,20 @@ export const WAZAO_LOG: WazaoYear[] = [
 export const WAZAO_LOG_COUNT = WAZAO_LOG.reduce((n, y) => n + y.items.length, 0)
 
 // 訪ねた土地。at は緯度・経度（地図に印を打つ位置）。
-export const WAZAO_PLACES: { name: string; what: string; years: string; at: [number, number] }[] = [
-  { name: "北海道", what: "知床・根室・朱鞠内湖ほか。竿のテスト", years: "2020〜2025年", at: [43.5, 143.3] },
-  { name: "秋田・岩手・宮城", what: "源流の話し合いと、東北の竿師", years: "2023年", at: [39.6, 140.6] },
-  { name: "山形・庄内", what: "庄内竿釣り大会", years: "2025年", at: [38.7, 139.95] },
-  { name: "茨城・霞ヶ浦", what: "タナゴと鮒", years: "2023・2026年", at: [36.1, 140.35] },
-  { name: "埼玉・東京", what: "職人の工房、教室、催し", years: "2020年〜", at: [35.95, 139.35] },
-  { name: "神奈川", what: "横浜竿と、カワハギ", years: "2023年〜", at: [35.3, 139.4] },
-  { name: "静岡・浜名湖", what: "釣り大会の会場", years: "2023年", at: [34.85, 137.65] },
-  { name: "岐阜・長良川", what: "サツキマス", years: "2023年", at: [35.6, 136.85] },
-  { name: "石川・輪島と金沢", what: "漆と野鍛冶、加賀竿", years: "2023・2026年", at: [36.9, 136.8] },
-  { name: "福井・高浜", what: "鯖街道と、七年祭", years: "2023・2025年", at: [35.9, 135.7] },
-  { name: "京都・滋賀", what: "京竿、琵琶湖のタナゴ、貴船の川床", years: "2023・2025・2026年", at: [35.2, 135.95] },
-  { name: "大阪", what: "工芸の博覧会", years: "2023年", at: [34.6, 135.2] },
-  { name: "鹿児島・枕崎", what: "薩摩烏賊餌木", years: "2022年", at: [31.4, 130.4] },
-  { name: "沖縄・宮古島と石垣島", what: "島のエギ", years: "2023年", at: [24.6, 124.7] },
+// log は、years に書いた年のうち、上の記録にその土地の件がある年（一覧の年から、その年の記録へ移るリンクにする）。
+export const WAZAO_PLACES: { name: string; what: string; years: string; log: string[]; at: [number, number] }[] = [
+  { name: "北海道", what: "知床・根室・朱鞠内湖ほか。竿のテスト", years: "2020〜2025年", log: ["2020", "2025"], at: [43.5, 143.3] },
+  { name: "秋田・岩手・宮城", what: "源流の話し合いと、東北の竿師", years: "2023年", log: ["2023"], at: [39.6, 140.6] },
+  { name: "山形・庄内", what: "庄内竿釣り大会", years: "2025年", log: ["2025"], at: [38.7, 139.95] },
+  { name: "茨城・霞ヶ浦", what: "タナゴと鮒", years: "2023・2026年", log: ["2023", "2026"], at: [36.1, 140.35] },
+  { name: "埼玉・東京", what: "職人の工房、教室、催し", years: "2020年〜", log: ["2020"], at: [35.95, 139.35] },
+  { name: "神奈川", what: "横浜竿と、カワハギ", years: "2023年〜", log: ["2023"], at: [35.3, 139.4] },
+  { name: "静岡・浜名湖", what: "釣り大会の会場", years: "2023年", log: ["2023"], at: [34.85, 137.65] },
+  { name: "岐阜・長良川", what: "サツキマス", years: "2023年", log: ["2023"], at: [35.6, 136.85] },
+  { name: "石川・輪島と金沢", what: "漆と野鍛冶、加賀竿", years: "2023・2026年", log: ["2023", "2026"], at: [36.9, 136.8] },
+  { name: "福井・高浜", what: "鯖街道と、七年祭", years: "2023・2025年", log: ["2023", "2025"], at: [35.9, 135.7] },
+  { name: "京都・滋賀", what: "京竿、琵琶湖のタナゴ、貴船の川床", years: "2023・2025・2026年", log: ["2023", "2025", "2026"], at: [35.2, 135.95] },
+  { name: "大阪", what: "工芸の博覧会", years: "2023年", log: ["2023"], at: [34.6, 135.2] },
+  { name: "鹿児島・枕崎", what: "薩摩烏賊餌木", years: "2022年", log: ["2022"], at: [31.4, 130.4] },
+  { name: "沖縄・宮古島と石垣島", what: "島のエギ", years: "2023年", log: ["2023"], at: [24.6, 124.7] },
 ]

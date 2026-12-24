@@ -19,3 +19,27 @@
 @media(max-width:1050px){.companion-stamp>span{font-size:10px;letter-spacing:0}}
 @media(max-width:760px){.site-header nav,.site-header .nav-play{font-size:12px}.companion-stamp>span{font-size:10px}.product-line,.outlook-intro{font-size:12px}.field-heading>p,.field-photo-grid figcaption p,.culture-copy>p:not(.eyebrow),.making-heading>p,.making-columns p,.closing p{font-size:13px}.making details p{font-size:12px}.demo-label,.text-link,.dialog-bar h2,.dialog-bar button{font-size:12px}}
 @media(max-width:760px){.onward{padding-top:38px;padding-bottom:46px}.onward h2{font-size:20px;margin-bottom:16px}.onward ul{grid-template-columns:1fr;gap:12px}.onward a{padding:17px 20px 19px}.onward strong{font-size:14px}}
+/* 会社サイトとの行き来（いちばん上の現在地・狭い画面の節へのリンク・フッターのリンク） */
+.site-path{width:min(1360px,calc(100% - 112px));margin:auto;font-size:12px;font-feature-settings:"palt";color:var(--muted)}
+.site-path ol{list-style:none;margin:0;padding:0;display:flex;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.site-path ol::-webkit-scrollbar{display:none}
+.site-path li{display:flex;align-items:center;min-height:44px;flex-shrink:0}
+.site-path li+li::before{content:"›";content:"›" / "";margin:0 8px}
+.site-path a{display:flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.site-path a:hover{color:var(--ink)}
+/* 横に送れる箱の中なので、囲みの線を内側に引いて切れないようにする */
+.site-path a:focus-visible{outline-offset:-3px}
+/* 現在地の行を足した分、頭の高さを詰めて、最初の写真の位置をほぼ保つ */
+.site-header{height:84px}
+.section-links{display:none}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:12px}
+.site-footer nav a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.site-footer nav a:hover{color:var(--deep)}
+@media(max-width:1050px){.site-path{width:calc(100% - 64px)}}
+@media(max-width:760px){.site-path{width:calc(100% - 40px)}.site-path li+li::before{margin:0 4px}.site-header{height:70px}
+.section-links{display:block;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;font-weight:600;font-feature-settings:"palt"}
+.section-links ul{list-style:none;margin:0;padding:0;max-width:480px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px}
+.section-links a{display:flex;align-items:center;min-height:44px;text-underline-offset:4px;white-space:nowrap}}
+/* 幅の狭いスマホでも 1 行に収める */
+@media(max-width:389px){.site-path,.section-links{font-size:11px}}
+@media(max-width:355px){.site-path{width:calc(100% - 30px)}}

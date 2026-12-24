@@ -1,17 +1,26 @@
+import { Fragment } from "react"
+import { KeepWords } from "@/components/project-card"
 import { WAZAO_LOG, WAZAO_LOG_PATH, WAZAO_PLACES } from "@/lib/wazao-log"
 
 // 年ごとの写真カード。押すと、活動の記録のその年へ移る（WAZAO-IPPON のページと、活動の記録の頭で使う）。
+// 題の後ろの印は、ほかのページへ移る時は「→」、同じページの下へ移る時（onLog。活動の記録の頭）は「↓」。
 export function WazaoYearCards({ onLog = false }: { onLog?: boolean }) {
   return (
     <ol role="list" className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
       {WAZAO_LOG.map((y) => (
         <li key={y.year} className={`group relative overflow-hidden rounded-2xl bg-slate-900 ${y.year === WAZAO_LOG[WAZAO_LOG.length - 1].year ? "col-span-2 md:col-span-3 lg:col-span-2" : ""}`}>
           <img src={y.cover.src} alt="" width={y.cover.width} height={y.cover.height} loading={onLog ? "eager" : "lazy"} decoding="async" className="h-[190px] w-full object-cover opacity-80 transition-transform duration-300 motion-safe:group-hover:scale-[1.03] sm:h-[230px]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
+          {/* 明るい写真の上でも白い文字が読めるように、文字の後ろの暗い重ねを、まん中まで濃いめにする。 */}
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-4 text-white">
             <p className="text-[28px] font-extrabold leading-none sm:text-[34px]">{y.year}</p>
-            <p className="mt-1.5 japanese-text text-[14px] leading-[1.5] sm:text-[16px] [word-break:auto-phrase]">
-              <a href={`${onLog ? "" : WAZAO_LOG_PATH}#y${y.year}`} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline">{y.head}</a>
+            {/* 題は、言葉の切れ目で折る。行の長さをそろえるのは、言葉の切れ目が分かるブラウザー（Chrome の仲間）でだけ
+                （分からないブラウザーでそろえると、「注／文」のように、言葉の途中で折れる）。
+                分からないブラウザーでは、切れ目のデータ（headBreak）のまとまりの途中では折らない。 */}
+            <p className="mt-1.5 japanese-text text-[14px] leading-[1.5] sm:text-[16px] [word-break:auto-phrase] supports-[word-break:auto-phrase]:[text-wrap:balance]">
+              <a href={`${onLog ? "" : WAZAO_LOG_PATH}#y${y.year}`} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"><KeepWords text={y.head} breaks={y.headBreak} /></a>
+              {/* 印は、折れない空白で題の終わりの言葉につなぐ（印だけが、次の行に落ちない）。暗い写真の上なので、白にする。 */}
+              <span aria-hidden="true" className="text-white">{"\u00a0"}{onLog ? "↓" : "→"}</span>
             </p>
             <p className="mt-1 font-japanese text-[12px] text-white/85">{y.items.length}件</p>
           </div>
@@ -48,6 +57,22 @@ const DOTS = (() => {
 const INSET = { x: 60, y: 120 }
 const place = ([la, lo]: [number, number]) => (la < 30 ? [INSET.x + 44, INSET.y + 34] : [X(lo), Y(la)])
 
+// 「2023・2026年」のような年の文字のうち、記録のある年（log）を、その年の記録へのリンクにする。
+function PlaceYears({ years, log }: { years: string; log: string[] }) {
+  return (
+    <>
+      {years.split(/(\d{4})/).map((part, i) =>
+        log.includes(part) ? (
+          <a key={i} href={`#y${part}`} className="-my-2 inline-block py-2 text-blue-700 underline underline-offset-4 hover:text-blue-800">{part}</a>
+        ) : (
+          <Fragment key={i}>{part}</Fragment>
+        ),
+      )}
+    </>
+  )
+}
+
+// 土地の一覧は、活動の記録のページの中だけで使う（年のリンクは、同じページの年の節へ移る）。
 export function WazaoMap() {
   return (
     <figure className="grid gap-x-12 gap-y-8 lg:grid-cols-[1.05fr_1fr] lg:items-center">
@@ -72,8 +97,9 @@ export function WazaoMap() {
             <li key={p.name} className="flex gap-3 border-b border-blue-500/20 py-2.5">
               <span aria-hidden="true" className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-700 text-[12px] font-extrabold text-white">{i + 1}</span>
               <span>
-                <span className="block japanese-text text-[15px] leading-[1.6] text-blue-600">{p.name}</span>
-                <span className="block font-japanese font-normal text-[13px] leading-[1.6] text-slate-700">{p.what}（{p.years}）</span>
+                {/* 土地の名前は押せないので、本文の色にする（押せるのは年）。 */}
+                <span className="block japanese-text text-[15px] leading-[1.6] text-slate-800">{p.name}</span>
+                <span className="block font-japanese font-normal text-[13px] leading-[1.6] text-slate-700">{p.what}（<PlaceYears years={p.years} log={p.log} />）</span>
               </span>
             </li>
           ))}

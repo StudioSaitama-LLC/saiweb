@@ -168,8 +168,9 @@ const TRACE = [
     text: "音声と文字起こしを、削らずに残します。",
     example: (
       <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
-          <Play aria-hidden="true" className="ml-0.5 h-4 w-4" fill="currentColor" strokeWidth={0} />
+        {/* 音声があることを示す印。塗りの丸に入れると再生のボタンに見えるので、線だけの印にする。 */}
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center text-blue-600">
+          <Play aria-hidden="true" className="h-5 w-5" strokeWidth={1.8} />
         </span>
         <p className="font-japanese text-[15px] leading-[1.8] text-slate-700">「あのチラシ、地図が小さくて、駅から迷う人がいるらしいんだよね。色も変えたほうが…」</p>
       </div>
@@ -413,8 +414,9 @@ export function VoiceVolume() {
       </div>
       <p className={NOTE}>身につける小さな録音機「Limitless Pendant」で記録した、2025年9月27日から2026年12月1日までの分です。最初の月は途中から、最後の月は途中までの記録です。会議の録音など、ほかの方法で残した記録は含みません。</p>
       <details className="mt-3 font-japanese text-[14px] text-slate-700">
-        <summary className="w-fit cursor-pointer text-blue-700 underline underline-offset-4">数字を表で見る</summary>
-        <table className="mt-3 border-collapse">
+        {/* 棒の上の数字は、マウスを重ねた時にしか出ない。指でも読めるように、同じ数字を表でも置く。 */}
+        <summary className="min-h-[44px] w-fit cursor-pointer py-[11px] leading-[22px] text-blue-700 underline underline-offset-4">数字を表で見る</summary>
+        <table className="mt-1 border-collapse">
           <thead>
             <tr className="border-b border-blue-500/25 text-left">
               <th scope="col" className="py-1.5 pr-8 font-bold">月</th>

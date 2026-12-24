@@ -65,8 +65,9 @@ export function InfiniteScroll() {
             >
               {item.ja}
             </span>
+            {/* 英語は小さいので、地との差が足りるように、漢字より濃い青にする。 */}
             <span
-              className={`${isMobile ? "text-lg" : "text-[24px]"} mt-1 text-[#3B82F6] font-bold`}
+              className={`${isMobile ? "text-lg" : "text-[24px]"} mt-1 text-blue-700 font-bold`}
             >
               {item.en}
             </span>

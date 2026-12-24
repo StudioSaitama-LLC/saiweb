@@ -82,23 +82,44 @@ export const SERVICES = [
   },
 ] as const
 
-// 「埼玉のAI、略してサイ」の中のページ。メニュー・フッター・ページの頭の並びが、この一覧を使う（tab は並びに出す短い名前、note は幅のある画面で添える説明）。
-// 呼び名は 2026-12-18 に加藤千晃が決めた。「AI活用」は名前として使わない。
+// 「埼玉のAI、略してサイ」の中のページ。メニュー・フッター・ページの頭の並び・入口のカードが、この一覧を使う。
+// 先頭の /ai/ がまとまりの入口で、ほかはその中のページ（text は入口のカードに添える文）。どこでも同じ名前（name）で呼ぶ。
 export const AI_PAGES = [
-  { path: "/ai/", name: "埼玉のAI", tab: "考え方と実例", note: "" },
-  { path: "/ai/voice/", name: "声の記録", tab: "声の記録", note: "" },
-  { path: "/ai/saibo/", name: "サイ坊", tab: "サイ坊", note: "（AIエージェント）" },
-  { path: "/ai/lab/", name: "勝手に開発シリーズ", tab: "勝手に開発", note: "" },
+  { path: "/ai/", name: "埼玉のAI", text: "AIについての考え方と、AIを実際の仕事に組み込んできた例です。" },
+  { path: "/ai/voice/", name: "声の記録", text: "代表の加藤千晃は、日々の会話を録音して貯め、AIの手がかりにしています。" },
+  { path: "/ai/saibo/", name: "サイ坊", text: "スタジオサイタマには、人の会話に入って仕事を進めるAIエージェント「サイ坊」がいます。" },
+  { path: "/ai/lab/", name: "勝手に開発シリーズ", text: "頼まれていないのにつくっている、AIの実験です。リビングに置くAI、夫婦のAIどうしの取り次ぎ、途中でやめたものまで。" },
+  { path: "/ai/trials/", name: "AIで試したこと", text: "2023年から試してきたことを、年の順に並べた一覧です。続いているものも、やめたものも、消さずに置いています。" },
 ] as const
 
 // トップの「B-SIDE（B面）」の節でまとめるページ。仕事になる前のもの、ならなかったもの。
-// トップの節・それぞれのページの終わりの「ほかのB面」・メニュー・フッターが、この一覧を使う。
+// トップの節・それぞれのページの頭の並びと終わりの「ほかのB面」・メニュー・フッターが、この一覧を使う。
 export const BSIDE_PAGES = [
   { path: "/ai/lab/", name: "勝手に開発シリーズ", text: "頼まれていないのにつくっている、AIの実験です。リビングに置くAI、夫婦のAIどうしの取り次ぎ、途中でやめたものまで。", image: "/images/lab/workshop-room.webp" },
   { path: "/projects/botsu/", name: "没企画シリーズ", text: "やってみて、やめた企画の記録です。釣り占いアプリ、餌木神社、電話一本の「テレワークかとちゃん」。2020年から、年ごとに。", image: "/images/botsu/iine-sai-day2.webp" },
   { path: "/zukan/", name: "サイ図鑑", text: "街で見つけたサイに、番号をつけて記録しています。カレー屋の看板、入口のマット、学園祭の窓。自社のサイのうつりかわりも、2019年から。", image: "/images/zukan/sai-001.webp" },
   { path: "/rakugaki/", name: "落書き帳", text: "会社のあちこちに散らばっていた絵を集めました。2019年の最初のサイから、怪獣、魚、道具の想像図まで。", image: null },
 ] as const
+
+// B面の入口。B面は自分のページを持たず、トップの節が入口になる。
+export const BSIDE_HOME = { path: "/#b-side", name: "B面" } as const
+
+// 没企画シリーズ・サイ図鑑・落書き帳の、画面の現在地（パンくず）に出す親。
+// 勝手に開発シリーズの親は、埼玉のAI。検索向けのパンくずのデータ（構造化データ）は、住所の並びのまま変えない。
+export const BSIDE_PARENTS = [BSIDE_HOME] as const
+
+// サイトのメニューの正本。上のメニュー（パソコン・スマホ）とフッターが、同じ並びを使う。
+// children は、そのまとまりの中のページ（勝手に開発シリーズは、埼玉のAIの下にだけ出す）。
+export type MenuKey = "projects" | "ai" | "bside" | "company" | "news"
+export type MenuItem = { key: MenuKey; label: string; name: string; path: string; children: readonly { path: string; name: string }[] }
+export const SITE_MENU: readonly MenuItem[] = [
+  { key: "projects", label: "PROJECTS", name: "取り組み・実績", path: "/projects/", children: [] },
+  { key: "ai", label: "SAI", name: "埼玉のAI", path: "/ai/", children: AI_PAGES.filter((page) => page.path !== "/ai/") },
+  { key: "bside", label: "B-SIDE", name: BSIDE_HOME.name, path: BSIDE_HOME.path, children: BSIDE_PAGES.filter((page) => page.path !== "/ai/lab/") },
+  { key: "company", label: "COMPANY", name: "会社概要", path: "/company/", children: [] },
+  { key: "news", label: "NEWS", name: "お知らせ", path: "/news/", children: [] },
+]
+export const CONTACT_MENU = { label: "CONTACT", name: "お問い合わせ", path: "/#contact" } as const
 
 // 会社が自分で持つ公開の窓口だけを入れる（WAZAO-IPPON の Instagram は会社の窓口ではないので入れない）。
 export const OFFICIAL_PROFILES = [

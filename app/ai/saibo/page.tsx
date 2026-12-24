@@ -1,12 +1,16 @@
 import type { Metadata } from "next"
-import AiTabs from "@/components/ai-tabs"
+import { AiMore } from "@/components/ai-pages"
 import Breadcrumb from "@/components/breadcrumb"
+import ContactCta from "@/components/contact-cta"
+import CornerMark from "@/components/corner-mark"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
 import ProjectDiagram from "@/components/project-diagrams"
 import { SaiboPose, SaiboWave } from "@/components/saibo-figure"
+import { AiTabs } from "@/components/section-tabs"
 import StepLog from "@/components/step-log"
+import { StoryIndex } from "@/components/story-parts"
 import StorySection, { BODY_TEXT } from "@/components/story-section"
 import { SAIBO_CHANGES_TOTAL, SAIBO_CHANGES_UNTIL, SAIBO_STEPS } from "@/lib/saibo-steps"
 import { AI_PAGES, COMPANY, SITE_URL } from "@/lib/site"
@@ -32,6 +36,17 @@ const saiboNode = {
   mainEntityOfPage: { "@id": `${SITE_URL}${PATH}#webpage` },
 }
 
+// 頭の目次。下の節と同じ順・同じ名前で並べる。
+const INDEX = [
+  { id: "history", name: "サイがAIになるまで", since: "2019年〜" },
+  { id: "steps", name: "毎日、少しずつ変わってきた", since: `変更 ${SAIBO_CHANGES_TOTAL}回` },
+  { id: "doing", name: "サイ坊がやっていること" },
+  { id: "job", name: "仕事の進め方" },
+  { id: "cycle", name: "話したことが巡る、サイ🦏クル" },
+  { id: "values", name: "サイ坊が大事にすること" },
+  { id: "works", name: "サイ坊がいる現場" },
+]
+
 const PROFILE = [
   ["生まれ", "2019年5月2日"],
   ["住まい", "さいたま市岩槻区"],
@@ -47,7 +62,7 @@ const HISTORY: { when: string; head: string; text: string; look?: "before" | "no
     head: "X（当時はTwitter）で鳴きはじめる",
     text: "最初のあいさつは「こんにちは！サイ坊です。埼玉のサウナを盛り上げるために生まれました！」。渋谷の屋上で開いた自社のサウナ「ツカノマノスゴイサウナ」も、サイ坊が知らせました。その後、発言は少しずつ減り、長い冬眠に入ります。",
     look: "before",
-    more: { label: "サイの絵のうつりかわりを、サイ図鑑で見る", href: "/zukan/" },
+    more: { label: "サイの絵のうつりかわりを、サイ図鑑で見る", href: "/zukan/#uchi" },
   },
   {
     when: "2025年の春",
@@ -107,7 +122,7 @@ export default function SaiboPage() {
         ]}
       />
       <Navbar current="ai" aiPage={PATH} />
-      <main className="min-h-screen overflow-x-clip">
+      <main id="main" className="min-h-screen overflow-x-clip">
         <div className="hero-gradient pb-14 md:pb-16">
           <header className="max-w-7xl mx-auto px-6 pt-36 md:pt-44">
             <Breadcrumb current={NAME} parents={PARENTS} />
@@ -117,7 +132,7 @@ export default function SaiboPage() {
               <div className="lg:order-1 lg:flex-1">
                 <h1 className="japanese-text text-blue-500 font-bold [font-feature-settings:'palt']">
                   <span className="block text-[44px] md:text-[72px] leading-[1.2]">{NAME}</span>
-                  <span className="mt-2 block text-[20px] md:text-[28px] leading-[1.5]">{COMPANY.name}のAIエージェント</span>
+                  <span className="mt-2 block text-[20px] md:text-[28px] leading-[1.5]">{COMPANY.name}の<span className="whitespace-nowrap">AIエージェント</span></span>
                 </h1>
                 <p className="mt-8 max-w-[40em] font-japanese font-normal text-[17px] md:text-[19px] leading-[1.8] text-slate-800">
                   {NAME}は、{COMPANY.name}が自分たちでつくり、育てているAIエージェントです。SlackやLINEのグループに入って人の話を読み、頼まれた仕事を進め、そこで知ったことを会社の記憶に残します。
@@ -135,6 +150,7 @@ export default function SaiboPage() {
                 </div>
               ))}
             </dl>
+            <StoryIndex items={INDEX} />
           </header>
         </div>
 
@@ -145,8 +161,12 @@ export default function SaiboPage() {
                 <p className="japanese-text text-[15px] md:text-[16px] leading-[1.7] text-blue-700">{item.when}</p>
                 {/* 絵は右に寄せ、狭い画面では文が絵の下へ回り込む。 */}
                 <div className="flow-root">
-                  {item.look === "before" ? (
-                    <img src="/images/saibo/saibo-x-2019.webp" alt="当時のサイ坊のアイコン。黄色い丸の中に、灰色の長い角のサイをかぶった白い顔" width={400} height={400} loading="lazy" decoding="async" className="float-right mb-2 ml-4 h-auto w-20 rounded-full md:ml-8 md:w-28" />
+                  {item.look === "before" && item.more ? (
+                    // 絵を押しても、下の文字のリンクと同じ先（サイ図鑑）へ移る（右下に「→」の印）。キーボードでは、文字のリンクにだけ止まる。
+                    <a href={item.more.href} tabIndex={-1} className="group relative float-right mb-2 ml-4 block w-20 md:ml-8 md:w-28">
+                      <img src="/images/saibo/saibo-x-2019.webp" alt="当時のサイ坊のアイコン。黄色い丸の中に、灰色の長い角のサイをかぶった白い顔" width={400} height={400} loading="lazy" decoding="async" className="h-auto w-full rounded-full" />
+                      <CornerMark kind="arrow" small />
+                    </a>
                   ) : item.look === "now" ? (
                     <SaiboPose pose="jump" className="float-right mb-2 ml-4 w-20 md:ml-8 md:w-28" />
                   ) : null}
@@ -154,7 +174,7 @@ export default function SaiboPage() {
                   <p className="mt-2 font-japanese font-normal text-[15px] md:text-[16px] leading-[1.8] text-slate-800">{item.text}</p>
                   {item.more ? (
                     <p className="mt-2">
-                      <a href={item.more.href} className="text-blue-600 hover:text-blue-700 text-[15px] font-bold underline underline-offset-4 japanese-text">{item.more.label}</a>
+                      <a href={item.more.href} className="inline-flex min-h-[44px] items-center text-blue-600 hover:text-blue-700 text-[15px] font-bold underline underline-offset-4 japanese-text">{item.more.label}</a>
                     </p>
                   ) : null}
                 </div>
@@ -171,6 +191,12 @@ export default function SaiboPage() {
             サイ坊は、一度つくって終わりではありません。2026年6月に動きはじめてから、会話でつまずくたびに直してきました。プログラムの変更の記録を数えると、{SAIBO_CHANGES_UNTIL}までで{SAIBO_CHANGES_TOTAL}回です。その中から、できるようになったことを選んで、日付の順に並べます。
           </p>
           <StepLog groups={SAIBO_STEPS} narrow />
+          <p className={BODY_TEXT}>
+            半年たって、何を任せて、何を人に残したのかは、お知らせの記事にまとめました。
+          </p>
+          <p>
+            <a href="/news/saibo-half-year/" className="inline-flex min-h-[44px] items-center text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">サイ坊、動きはじめて半年の記事を読む</a>
+          </p>
         </StorySection>
 
         <StorySection id="doing" no="03" head="サイ坊がやっていること">
@@ -180,7 +206,7 @@ export default function SaiboPage() {
               <li key={item.head} className="flex items-center gap-5 border-b border-blue-500/25 py-5 md:gap-8">
                 <SaiboPose pose={item.pose} className="w-16 shrink-0 md:w-20" />
                 <div>
-                  <h3 className="japanese-text text-[17px] md:text-[18px] leading-[1.6] text-blue-600">{item.head}</h3>
+                  <h3 className="japanese-text text-[17px] md:text-[18px] leading-[1.6] text-slate-800">{item.head}</h3>
                   <p className="mt-1 max-w-[40em] font-japanese font-normal text-[15px] md:text-[16px] leading-[1.8] text-slate-800">{item.text}</p>
                 </div>
               </li>
@@ -195,7 +221,7 @@ export default function SaiboPage() {
           <ProjectDiagram name="saibo-job" />
         </StorySection>
 
-        <StorySection id="cycle" no="05" head={<>話したことが巡る、<span className="whitespace-nowrap">サイ🦏クル</span></>}>
+        <StorySection id="cycle" no="05" head={<><span className="phrase-box">話したことが巡る、</span><span className="whitespace-nowrap">サイ🦏クル</span></>}>
           <p className={BODY_TEXT}>
             人の関心や得意なこと、まだ言葉になっていない知恵は、ふだんの会話の中にあります。サイ坊はそれを受け取って会社の記憶にし、答えや仕事や提案にして返します。返ってきたものが、また次の会話を生む。この巡りを<span className="whitespace-nowrap">「サイ🦏クル」</span>と呼んでいます。
           </p>
@@ -209,7 +235,7 @@ export default function SaiboPage() {
           <dl className="border-t border-blue-500/25 xl:border-t-0">
             {VALUES.map((value, i) => (
               <div key={value.head} className={`grid grid-cols-1 gap-1 border-b border-blue-500/25 py-5 md:grid-cols-[17rem_1fr] md:items-baseline md:gap-8 ${i === 0 ? "xl:pt-0" : ""}`}>
-                <dt className="japanese-text text-[16px] md:text-[17px] leading-[1.7] text-blue-600">{value.head}</dt>
+                <dt className="japanese-text text-[16px] md:text-[17px] leading-[1.7] text-slate-800">{value.head}</dt>
                 <dd className="font-japanese font-normal text-[15px] md:text-[16px] leading-[1.75] text-slate-800">{value.text}</dd>
               </div>
             ))}
@@ -221,23 +247,16 @@ export default function SaiboPage() {
             さいたま市岩槻区の運送会社「東栄運輸」とのLINEのグループに入り、サイトの更新の依頼と、困りごとの相談に応じています。
           </p>
           <p>
-            <a href="/projects/toei-unyu/" className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">東栄運輸の取り組みを見る</a>
+            <a href="/projects/toei-unyu/" className="inline-flex min-h-[44px] items-center text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">東栄運輸の取り組みを見る</a>
           </p>
           <p className={BODY_TEXT}>
             「自分たちの会社にも、こういうAIがいてほしい」というご相談も受け付けています。何を任せて、どの会話に入り、何を覚えてもらうのかを、その会社に合わせて一緒に考えます。
           </p>
         </StorySection>
 
-        <section aria-label="お問い合わせ" className="max-w-7xl mx-auto px-6 mt-20 mb-24">
-          <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-center">
-            <a href="/#contact" className="bg-blue-600 hover:bg-blue-700 text-white text-lg font-bold px-8 py-3.5 rounded-full shadow-lg transition-all duration-300 japanese-text">
-              AIエージェントについて相談する
-            </a>
-            <a href="/ai/" className="text-blue-600 hover:text-blue-700 text-base md:text-lg font-bold underline underline-offset-4 japanese-text">
-              埼玉のAIの考え方と実例を見る
-            </a>
-          </div>
-        </section>
+        <AiMore current={PATH} />
+
+        <ContactCta label="AIエージェントについて相談する" about="saibo" next={null} />
       </main>
       <Footer />
     </>

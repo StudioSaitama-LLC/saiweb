@@ -16,7 +16,7 @@ export type NewsBlock =
 
 export type NewsLink = { label: string; href: string }
 
-// SNS で紹介する時の短い題と文。画面には出さず、フィード（/feed.json）に入れる。
+// SNS で紹介する時の短い題と文。画面には出さず、フィード（/feed.json）に入れる（日々の記録の題は、リンクの読み上げの名前にも使う）。
 export type NewsShare = { title: string; say: string }
 
 export type NewsArticle = {
@@ -50,6 +50,9 @@ export type NewsNote = {
   href?: string // くわしく書いてあるページ
   x?: NewsShare
 }
+
+// 日々の記録の題。画面には出さず、リンクの読み上げの名前に使う。題が無い記録は、文の 1 文目で代える。
+export const noteTitle = (note: NewsNote) => note.x?.title ?? note.text.split("。")[0]
 
 export type NewsItem = {
   date: string // YYYY-MM-DD（公開日が決まるまでは空）

@@ -2,6 +2,7 @@ import { AudioLines, BellRing, Bot, Camera, ClipboardCheck, Folder, Gauge, Hamme
 import Diagram, { type DiagramSpec } from "@/components/diagram"
 
 // 勝手に開発シリーズ（/ai/lab/）の図。点線は、まだ動いていない所（構想・設計）だけに使う。
+// 広い画面用と狭い画面用は別々に描いているので、点線とその注は、必ず両方に入れる。
 
 const LIVING: DiagramSpec = {
   id: "lab-living",
@@ -63,20 +64,23 @@ const MUSE: DiagramSpec = {
     ],
   },
   narrow: {
-    w: 342, h: 520,
+    w: 342, h: 552,
     nodes: [
       { id: "me", x: 1, y: 1, w: 290, h: 56, icon: User, label: "自分が頼む", tone: "person" },
       { id: "myai", x: 1, y: 87, w: 290, h: 72, icon: Sparkles, label: "自分のAI", sub: ["手紙を書いて、置きに行く"], tone: "ai" },
       { id: "mybox", x: 1, y: 189, w: 290, h: 72, icon: Folder, label: "自分のフォルダ", sub: ["手紙と「ベル」。相手は読むだけ"], tone: "system" },
       { id: "yourai", x: 1, y: 291, w: 290, h: 90, icon: Sparkles, label: "相手のAI", sub: ["ベルで気づいて、読みに行く", "決めることは、相手本人に聞く"], tone: "ai" },
-      { id: "yourbox", x: 1, y: 411, w: 290, h: 72, icon: Folder, label: "相手のフォルダ", sub: ["返事を置く。自分は読むだけ"], tone: "system" },
+      // 相手のAIのすぐ下に、相手本人（左）と相手のフォルダ（右）を並べる。左の線は点線に見えるように、間を広めにとる。
+      { id: "you", x: 1, y: 425, w: 86, h: 72, icon: User, label: "相手", tone: "person" },
+      { id: "yourbox", x: 101, y: 425, w: 190, h: 72, icon: Folder, label: "相手のフォルダ", sub: ["返事を置く。自分は読むだけ"], tone: "system" },
     ],
     edges: [
       { points: [[146, 57], [146, 85]], both: true },
       { points: [[146, 159], [146, 187]] },
       { points: [[146, 261], [146, 289]] },
-      { points: [[146, 381], [146, 409]] },
-      { points: [[291, 447], [322, 447], [322, 123], [293, 123]], text: { x: 1, y: 510, value: ["右の線: 返事に気づいて、読みに行く"], anchor: "start" } },
+      { points: [[196, 381], [196, 423]] },
+      { points: [[44, 383], [44, 423]], both: true, dashed: true, text: { x: 1, y: 542, value: ["点線: まだ動いていない所"], anchor: "start" } },
+      { points: [[291, 461], [322, 461], [322, 123], [293, 123]], text: { x: 1, y: 522, value: ["右の線: 返事に気づいて、読みに行く"], anchor: "start" } },
     ],
   },
 }

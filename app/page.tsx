@@ -21,7 +21,7 @@ export default function Home() {
     <>
       <JsonLd nodes={[organizationNode(), websiteNode(), webPageNode({ path: "/", name: HOME_TITLE, description: SITE_DESCRIPTION })]} />
       <Navbar onHome />
-      <main className="min-h-screen overflow-x-hidden">
+      <main id="main" className="min-h-screen overflow-x-hidden overflow-x-clip">
         <HeroSection />
         <MessageSection />
         {/* 仕事を頼もうか考えている人が先に見たいのは実績なので、考え方と得意分野より前に置く。 */}
@@ -34,8 +34,8 @@ export default function Home() {
         <AiSection />
         <MembersSection />
         <ContactSection />
-        <Footer onHome />
       </main>
+      <Footer onHome />
     </>
   );
 }

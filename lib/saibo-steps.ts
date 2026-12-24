@@ -85,7 +85,10 @@ const count = (n: number) => n.toLocaleString("en-US")
 export const SAIBO_CHANGES_TOTAL = count(SAIBO_MONTHS.reduce((sum, m) => sum + m.changes, 0))
 export const SAIBO_CHANGES_UNTIL = "12月21日"
 
+// id は m6・m7 …（ほかのページから、その月の刻みへ # で移れる）。どの月も 2026 年なので、月の上に年を小さく添える。
 export const SAIBO_STEPS: StepGroup[] = SAIBO_MONTHS.map((m) => ({
+  id: `m${Number.parseInt(m.month, 10)}`,
+  over: "2026年",
   label: m.month,
   title: m.title,
   steps: m.steps,

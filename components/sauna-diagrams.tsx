@@ -100,6 +100,9 @@ const PLACES: { name: string; what: string; x: number; y: number; dx?: number; d
   { name: "三郷", what: "薪", x: 396, y: 198, dx: -9, anchor: "end" },
 ]
 
+// 狭い幅（図の幅が 340px ほど）でも、画面の上で 14px 以上になる字の大きさ（図の中の単位）。
+const NARROW_FONT = 19
+
 export function SaunaMap() {
   return (
     <figure className="mt-10 max-w-4xl">
@@ -113,14 +116,21 @@ export function SaunaMap() {
         {PLACES.map((p) => (
           <g key={p.name}>
             <circle cx={p.x} cy={p.y} r="5.5" fill="#1d4ed8" stroke="#fff" strokeWidth="2" />
-            <text x={p.x + (p.dx ?? 10)} y={p.y + (p.dy ?? 5)} textAnchor={p.anchor ?? "start"} fontSize="14" fontWeight="700" fill="#0f172a" stroke="#eef4ff" strokeWidth="4" paintOrder="stroke" className="font-japanese">
+            {/* 広い幅: 地名と、運んだ物 */}
+            <text x={p.x + (p.dx ?? 10)} y={p.y + (p.dy ?? 5)} textAnchor={p.anchor ?? "start"} fontSize="14" fontWeight="700" fill="#0f172a" stroke="#eef4ff" strokeWidth="4" paintOrder="stroke" className="hidden font-japanese sm:block">
               {p.name}<tspan fontWeight="400" fontSize="12.5" dx="4">{p.what}</tspan>
+            </text>
+            {/* 狭い幅: 図が縮んで字が読めなくなるので、地名だけを大きく出す（何を運んだかは、図の下の一覧にある） */}
+            <text x={p.x + (p.dx ?? 10)} y={p.y + (p.dy ?? 5) + 1.5} textAnchor={p.anchor ?? "start"} fontSize={NARROW_FONT} fontWeight="700" fill="#0f172a" stroke="#eef4ff" strokeWidth="5" paintOrder="stroke" className="font-japanese sm:hidden">
+              {p.name}
             </text>
           </g>
         ))}
-        <text x="300" y="112" fontSize="14" fontWeight="700" fill="#1d4ed8" stroke="#eef4ff" strokeWidth="4" paintOrder="stroke" className="font-japanese">荒川<tspan fontWeight="400" fontSize="12.5" dx="4">石と流木</tspan></text>
+        <text x="300" y="112" fontSize="14" fontWeight="700" fill="#1d4ed8" stroke="#eef4ff" strokeWidth="4" paintOrder="stroke" className="hidden font-japanese sm:block">荒川<tspan fontWeight="400" fontSize="12.5" dx="4">石と流木</tspan></text>
+        <text x="300" y="113.5" fontSize={NARROW_FONT} fontWeight="700" fill="#1d4ed8" stroke="#eef4ff" strokeWidth="5" paintOrder="stroke" className="font-japanese sm:hidden">荒川</text>
         <circle cx="340" cy="273" r="8" fill="#e4572e" stroke="#fff" strokeWidth="2.5" />
-        <text x="327" y="279" textAnchor="end" fontSize="16" fontWeight="700" fill="#0f172a" className="font-japanese">渋谷・神泉の屋上</text>
+        <text x="327" y="279" textAnchor="end" fontSize="16" fontWeight="700" fill="#0f172a" className="hidden font-japanese sm:block">渋谷・神泉の屋上</text>
+        <text x="326" y="281" textAnchor="end" fontSize={NARROW_FONT} fontWeight="700" fill="#0f172a" stroke="#eef4ff" strokeWidth="5" paintOrder="stroke" className="font-japanese sm:hidden">渋谷・神泉の屋上</text>
       </svg>
     </figure>
   )

@@ -2,9 +2,10 @@ import type { NewsItem } from "@/lib/news"
 
 export const dateLabel = (date: string) => date.replaceAll("-", ".")
 
-// お知らせ 1 件の行。トップの NEWS の節と、お知らせの一覧（/news/）で使う。
+// お知らせ 1 件の行。トップの NEWS の節と、お知らせの一覧（/news/）、記事の終わりの「ほかのお知らせ」で使う。
 export default function NewsRow({ item }: { item: NewsItem }) {
   // サイトの中のお知らせ（/news/<slug>/）は同じタブで、PR TIMES は別のタブで開く。
+  // 行の全体が 1 本のリンクなので、移る印は題のすぐ後ろに置く（サイトの中は「→」、外は「↗」。改行しない空白でつなぎ、印だけが次の行に落ちないようにする）。
   const internal = item.href.startsWith("/")
   return (
     <li className="border-b border-blue-500/25">
@@ -19,8 +20,9 @@ export default function NewsRow({ item }: { item: NewsItem }) {
           <span className="font-bold text-blue-700 text-[15px]">{item.dateLabel}</span>
         )}
         <span className="text-[12px] font-extrabold tracking-[0.08em] text-blue-600">{item.kind}</span>
-        <span className="[overflow-wrap:anywhere] japanese-text text-[17px] md:text-[19px] leading-[1.7] text-blue-600">
+        <span className="[overflow-wrap:anywhere] japanese-text text-[17px] md:text-[19px] leading-[1.7] text-blue-600 [word-break:auto-phrase]">
           <span className="group-hover:underline underline-offset-4">{item.title}</span>
+          <span aria-hidden="true">{"\u00a0"}{internal ? "→" : "↗"}</span>
           {item.sub ? <span className="block mt-1 font-japanese font-normal text-[14px] leading-[1.8] text-slate-800">{item.sub}</span> : null}
           {internal ? null : <span className="sr-only">（PR TIMES・別のタブで開きます）</span>}
         </span>
