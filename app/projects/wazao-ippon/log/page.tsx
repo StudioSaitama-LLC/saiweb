@@ -3,9 +3,12 @@ import ContactCta from "@/components/contact-cta"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
 import Navbar from "@/components/navbar"
+import Phrases from "@/components/phrases"
+import SectionStrip from "@/components/section-strip"
 import { OutLinks } from "@/components/story-parts"
 import { BODY_TEXT } from "@/components/story-section"
 import SubpageHeader from "@/components/subpage-header"
+import ZoomImage from "@/components/zoom-image"
 import Timeline from "@/components/timeline"
 import { WazaoMap, WazaoYearCards } from "@/components/wazao-log-parts"
 import { PROJECTS_PATH, breadcrumbNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
@@ -24,12 +27,18 @@ export const metadata: Metadata = pageMetadata({
   image: { url: WAZAO_LOG[0].cover.src, width: WAZAO_LOG[0].cover.width, height: WAZAO_LOG[0].cover.height, alt: WAZAO_LOG[0].cover.alt },
 })
 
+// 年の頭の文で、読点のほかに折ってよい所（「いちばん遠くまで／歩いた年」）。
+const HEAD_BREAK_AFTER = ["遠くまで"]
+
+// 途中で年を移るための帯。
+const STRIP = WAZAO_LOG.map((y) => ({ id: `y${y.year}`, name: y.year, label: `${y.year}年` }))
+
 export default function WazaoLogPage() {
   return (
     <>
       <JsonLd nodes={[organizationNode(), websiteNode(), webPageNode({ path: WAZAO_LOG_PATH, name: TITLE, description: DESCRIPTION }), breadcrumbNode({ path: WAZAO_LOG_PATH, name: NAME, parents: PARENTS })]} />
-      <Navbar current="projects" />
-      <main className="min-h-screen overflow-x-clip">
+      <Navbar current="projects" inner />
+      <main id="main" className="min-h-screen overflow-x-clip">
         <div className="hero-gradient pb-14 md:pb-16">
           <SubpageHeader eyebrow="LOG" title={`WAZAO-IPPONの${NAME}`} current={NAME} parents={PARENTS} />
           <div className="max-w-7xl mx-auto px-6">
@@ -40,32 +49,38 @@ export default function WazaoLogPage() {
           </div>
         </div>
 
+        {/* 帯は、土地の一覧と年の節のあいだ、画面の上に残す。 */}
+        <div className="strip-scope">
+        <SectionStrip label="活動の記録の年へ移る" items={STRIP} />
+
         <section aria-labelledby="places" className="max-w-7xl mx-auto px-6 mt-16 md:mt-20">
           <h2 id="places" className="scroll-mt-28 japanese-text text-[21px] md:text-[26px] text-blue-600">和竿を持って訪ねた、{WAZAO_PLACES.length}の土地</h2>
           <div className="mt-8"><WazaoMap /></div>
         </section>
 
         {WAZAO_LOG.map((y) => (
-          <section key={y.year} aria-labelledby={`y${y.year}`} className="max-w-7xl mx-auto px-6 mt-20 md:mt-28">
+          // 年の印（id）は、見出しでなく節の頭に付ける（広い幅では写真が見出しより上から始まるので、年へ移った時に写真の上が切れないように）。
+          <section key={y.year} id={`y${y.year}`} aria-labelledby={`y${y.year}-head`} className="max-w-7xl mx-auto px-6 mt-20 md:mt-28">
             <div className="grid gap-x-12 gap-y-6 md:grid-cols-[1fr_1.1fr] md:items-end">
               <div>
-                <h2 id={`y${y.year}`} className="scroll-mt-28">
+                <h2 id={`y${y.year}-head`}>
                   <span className="hilowave-text block text-left text-[clamp(64px,11vw,150px)]">{y.year}</span>
-                  <span className="mt-4 block japanese-text text-[22px] md:text-[28px] leading-[1.5] text-blue-600 [word-break:auto-phrase]">{y.head}</span>
+                  <span className="mt-4 block japanese-text text-[22px] md:text-[28px] leading-[1.5] text-blue-600 [word-break:auto-phrase] [text-wrap:balance]"><Phrases text={y.head} after={HEAD_BREAK_AFTER} /></span>
                 </h2>
                 <p className={`mt-4 ${BODY_TEXT}`}>{y.text}</p>
               </div>
-              <img src={y.cover.src} alt={y.cover.alt} width={y.cover.width} height={y.cover.height} loading="lazy" decoding="async" className="aspect-[16/10] w-full rounded-3xl object-cover shadow-lg" />
+              <ZoomImage photo={y.cover} className="overflow-hidden rounded-3xl shadow-lg" imgClassName="aspect-[16/10] w-full object-cover" />
             </div>
             <Timeline items={y.items} className="mt-10 max-w-5xl md:mt-12" />
           </section>
         ))}
+        </div>
 
         <section aria-labelledby="more" className="max-w-7xl mx-auto px-6 mt-20">
           <h2 id="more" className="japanese-text text-[21px] md:text-[26px] text-blue-600">続きは、こちらで</h2>
           <OutLinks links={[{ label: "WAZAO-IPPONについて", href: "/projects/wazao-ippon/" }, { label: "WAZAO-IPPONのサイト", href: "https://wazao-ippon.com/" }, { label: "Instagram", href: "https://www.instagram.com/wazaoippon/" }]} />
         </section>
-        <ContactCta />
+        <ContactCta about="wazao-ippon" next={{ label: "取り組み・実績の一覧へ", href: "/projects/" }} />
       </main>
       <Footer />
     </>

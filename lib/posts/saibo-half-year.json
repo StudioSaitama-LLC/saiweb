@@ -60,7 +60,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "次の3つです。"
+          "text": "おもなものは、次の3つです。"
         },
         {
           "type": "ul",
@@ -140,7 +140,7 @@
     },
     {
       "label": "ほかに、AIで試したこと",
-      "href": "/ai/#trials"
+      "href": "/ai/trials/"
     }
   ],
   "x": {

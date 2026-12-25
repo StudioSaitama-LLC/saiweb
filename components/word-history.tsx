@@ -1,3 +1,4 @@
+import AutoPhrases from "@/components/auto-phrases"
 import Timeline from "@/components/timeline"
 import { Points } from "@/components/story-parts"
 import { WORDS, WORDS_KEPT } from "@/lib/company-words"
@@ -12,7 +13,7 @@ export default function WordHistory() {
         <p>それでも、言っていることは変わっていません。効率や目的の外にあって、無駄と言われるものに、価値を見いだすことです。</p>
       </div>
       <Timeline items={WORDS} className="mt-10 max-w-5xl md:mt-12" />
-      <h3 className="mt-14 japanese-text text-[18px] md:text-[20px] text-slate-800">言い方が変わっても、変わらなかったもの</h3>
+      <h3 className="mt-14 japanese-text text-[18px] md:text-[20px] text-slate-800"><AutoPhrases text="言い方が変わっても、変わらなかったもの" max={16} /></h3>
       <div className="mt-4">
         <Points items={WORDS_KEPT} />
       </div>

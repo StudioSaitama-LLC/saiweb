@@ -1,9 +1,11 @@
 import type { Metadata } from "next"
 import ContactCta from "@/components/contact-cta"
+import ExternalLink from "@/components/external-link"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
 import Navbar from "@/components/navbar"
-import NewsRow, { dateLabel } from "@/components/news-row"
+import NewsRow from "@/components/news-row"
+import NoteRow from "@/components/note-row"
 import SubpageHeader from "@/components/subpage-header"
 import { ARTICLES, NEWS, NEWS_ARCHIVE, NOTES, type NewsItem, type NewsNote } from "@/lib/news"
 import { NEWS_LIST_ID, NEWS_PATH, breadcrumbNode, newsListNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
@@ -37,25 +39,6 @@ function monthsOf() {
 
 const monthLabel = (month: string) => `${month.slice(0, 4)}年${Number(month.slice(5))}月`
 
-function NoteRow({ note }: { note: NewsNote }) {
-  const external = note.href?.startsWith("http")
-  return (
-    <li id={note.slug} className="scroll-mt-28 grid grid-cols-1 gap-x-6 gap-y-1 border-b border-blue-500/25 py-4 items-baseline md:grid-cols-[130px_150px_minmax(0,1fr)]">
-      <time dateTime={note.date} className="font-bold text-blue-700 text-[13px]">{dateLabel(note.date)}</time>
-      <span className="text-[11px] font-extrabold tracking-[0.08em] text-blue-600">{note.kind}</span>
-      <p className="max-w-[60em] [overflow-wrap:anywhere] font-japanese font-normal text-[14px] md:text-[15px] leading-[1.8] text-slate-800">
-        {note.text}
-        {note.href ? (
-          <a href={note.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="ml-3 inline-block japanese-text text-blue-600 underline underline-offset-4 hover:text-blue-700">
-            くわしく見る
-            {external ? <span aria-hidden="true"> ↗</span> : null}
-          </a>
-        ) : null}
-      </p>
-    </li>
-  )
-}
-
 export default function NewsPage() {
   return (
     <>
@@ -68,8 +51,8 @@ export default function NewsPage() {
           newsListNode([...ARTICLES].sort(byNewest)),
         ]}
       />
-      <Navbar />
-      <main className="min-h-screen overflow-x-hidden">
+      <Navbar current="news" />
+      <main id="main" className="min-h-screen overflow-x-hidden overflow-x-clip">
         <div className="hero-gradient pb-16">
           <SubpageHeader eyebrow="NEWS" title={NAME} current={NAME} />
           <div className="max-w-7xl mx-auto px-6">
@@ -89,14 +72,12 @@ export default function NewsPage() {
         ))}
 
         <p className="max-w-7xl mx-auto px-6 mt-10">
-          <a href={NEWS_ARCHIVE.href} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-700 text-base font-bold underline underline-offset-4 japanese-text">
-            {NEWS_ARCHIVE.label}
-          </a>
+          <ExternalLink href={NEWS_ARCHIVE.href} className="inline-block py-2.5 text-base japanese-text text-blue-600 underline underline-offset-4 hover:text-blue-700">{NEWS_ARCHIVE.label}</ExternalLink>
         </p>
 
-        <ContactCta />
-        <Footer />
+        <ContactCta next={{ label: "取り組み・実績の一覧へ", href: "/projects/" }} />
       </main>
+      <Footer />
     </>
   )
 }

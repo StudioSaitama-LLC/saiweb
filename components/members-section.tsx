@@ -1,4 +1,5 @@
 import { User } from "lucide-react"
+import SectionHeading from "@/components/section-heading"
 
 interface Member {
   id: number
@@ -9,7 +10,10 @@ interface Member {
   image: string
 }
 
-export default function MembersSection() {
+// メンバーの節。トップと会社概要の両方で、同じ中身を使う。
+// variant: "home" は、トップの節（大きな英字の見出しと、終わりに会社概要への入口）。
+//          "page" は、中のページの節（ほかの節と同じ大きさの見出しだけ。名前の字も、見出しより大きくならないように小さくする）。
+export default function MembersSection({ variant = "home" }: { variant?: "home" | "page" }) {
   const members: Member[] = [
     {
       id: 1,
@@ -67,50 +71,61 @@ export default function MembersSection() {
     },
   ]
 
-  return (
-    <div id="member" className="hero-gradient py-24 snap-start">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Members Title */}
-        <div className="mb-16">
-          <h2 className="hilowave-text text-center lg:text-left text-[clamp(40px,16vw,256px)]">MEMBER</h2>
-        </div>
-
-        {/* Members Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {members.map((member) => (
-            <div
-              key={member.id}
-              className="nav-pill rounded-3xl p-8 text-center transition-all duration-300 hover:scale-105 hover:shadow-xl"
-            >
-              {/* Profile Image */}
-              <div className="mb-6 flex justify-center">
-                <div className="w-32 h-32 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
-                  {member.image ? (
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      width={128}
-                      height={128}
-                      loading="lazy"
-                      decoding="async"
-                      className="object-cover w-full h-full"
-                    />
-                  ) : (
-                    <User size={48} className="text-gray-400" />
-                  )}
-                </div>
-              </div>
-
-              {/* Member Info */}
-              <div className="space-y-4">
-                <h3 className="text-2xl font-medium text-[#2563EB] japanese-text">{member.name}</h3>
-                <p className="text-[15px] text-neutral-800 font-normal whitespace-pre-line">{member.position}</p>
-                <p className="font-japanese font-normal text-[15px] leading-[1.8] text-slate-800">{member.description}</p>
-              </div>
+  // 押せない箱なので、重ねても動かさない。絵の alt は、すぐ下の名前と重なるので空にする。
+  const grid = (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {members.map((member) => (
+        <div key={member.id} className="nav-pill rounded-3xl p-8 text-center">
+          {/* Profile Image */}
+          <div className="mb-6 flex justify-center">
+            <div className="w-32 h-32 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+              {member.image ? (
+                <img
+                  src={member.image}
+                  alt=""
+                  width={128}
+                  height={128}
+                  loading="lazy"
+                  decoding="async"
+                  className="object-cover w-full h-full"
+                />
+              ) : (
+                <User size={48} className="text-gray-400" />
+              )}
             </div>
-          ))}
+          </div>
+
+          {/* Member Info */}
+          <div className="space-y-4">
+            <h3 className={`font-medium text-[#2563EB] japanese-text ${variant === "home" ? "text-2xl" : "text-[18px] md:text-[22px]"}`}>{member.name}</h3>
+            <p className="text-[15px] text-neutral-800 font-normal whitespace-pre-line">{member.position}</p>
+            <p className="font-japanese font-normal text-[15px] leading-[1.8] text-slate-800">{member.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+
+  if (variant === "page") {
+    return (
+      <section id="member" aria-labelledby="member-heading" className="max-w-7xl mx-auto px-6 mt-16 scroll-mt-28">
+        <h2 id="member-heading" className="text-[20px] md:text-[28px] text-blue-600 font-bold japanese-text">メンバー</h2>
+        <div className="mt-6">{grid}</div>
+      </section>
+    )
+  }
+
+  return (
+    <section id="member" aria-labelledby="member-heading" className="hero-gradient py-24 snap-start">
+      <div className="max-w-7xl mx-auto px-6">
+        <SectionHeading id="member-heading" en="MEMBER" ja="メンバー（MEMBER）" label="メンバー" />
+        <div className="mt-14">{grid}</div>
+        <div className="mt-14 flex justify-center">
+          <a href="/company/" className="inline-flex min-h-[48px] items-center rounded-full border-2 border-blue-600 px-7 py-2.5 text-[16px] md:text-[17px] japanese-text text-blue-700 transition-colors hover:bg-blue-600 hover:text-white">
+            会社概要を見る
+          </a>
         </div>
       </div>
-    </div>
+    </section>
   )
 }

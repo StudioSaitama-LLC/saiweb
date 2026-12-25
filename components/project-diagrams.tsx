@@ -512,7 +512,7 @@ function ManakaWords() {
   const words = [["無駄", "2025年", "10月"], ["内省", "2026年", "1月"], ["間", "2026年", "2〜3月"], ["密と間", "2026年", "5月"], ["写真と音の言葉", "2026年", "8〜9月"]]
   return (
     <figure className="mt-10 max-w-4xl">
-      <figcaption className="japanese-text text-[17px] md:text-[18px] text-slate-800">中心にあった言葉の移り変わり</figcaption>
+      <figcaption className="japanese-text text-[17px] md:text-[18px] text-slate-800">中心にあった言葉の移り変わり（5つ）</figcaption>
       <ol role="list" className="relative mt-6 grid grid-cols-5 before:absolute before:left-[10%] before:right-[10%] before:top-[31px] max-[359px]:before:top-[26px] before:h-[1.5px] before:bg-blue-300 before:content-[''] md:before:top-[51px]">
         {words.map(([word, year, month]) => (
           <li key={word} className="relative flex flex-col items-center text-center">

@@ -1,3 +1,5 @@
+import { CardArrow } from "@/components/card-more"
+import Phrases from "@/components/phrases"
 import { DOODLES } from "@/lib/doodles"
 import { BSIDE_PAGES } from "@/lib/site"
 
@@ -30,8 +32,12 @@ export function BSideCards({ except }: { except?: (typeof BSIDE_PAGES)[number]["
             )}
           </div>
           <div className="px-5 py-5">
-            <p className="japanese-text text-[18px] md:text-[20px] leading-[1.5]">
+            {/* 勝手に開発シリーズは、埼玉のAIのページ。開いた先の現在地（埼玉のAI）と合うように、小さな印を付ける。 */}
+            {page.path.startsWith("/ai/") ? <p className="mb-1.5 japanese-text text-[12px] leading-none text-blue-700">埼玉のAI</p> : null}
+            {/* 「→」だけが次の行に落ちないように、折り返さない。カードがいちばん細くなる幅（768〜1279px）では、字を少し小さくして収める。 */}
+            <p className="whitespace-nowrap japanese-text text-[18px] xl:text-[20px] leading-[1.5]">
               <a href={page.path} className="text-blue-600 underline-offset-4 after:absolute after:inset-0 group-hover:underline">{page.name}</a>
+              <CardArrow />
             </p>
             <p className="mt-2 font-japanese font-normal text-[15px] leading-[1.75] text-slate-800">{page.text}</p>
           </div>
@@ -49,7 +55,7 @@ export function BSideSection() {
         <span aria-hidden="true" className="hilowave-text block text-left text-[clamp(40px,16vw,256px)]">B-SIDE</span>
         <span className="sr-only">スタジオサイタマのB面（B-SIDE）</span>
       </h2>
-      <p className="mt-8 text-[20px] sm:text-[24px] md:text-[36px] text-blue-500 font-bold japanese-text [word-break:auto-phrase]">仕事になる前のもの、ならなかったもの。</p>
+      <p className="mt-8 text-[20px] sm:text-[24px] md:text-[36px] text-blue-500 font-bold japanese-text [word-break:auto-phrase]"><Phrases text="仕事になる前のもの、ならなかったもの。" fallback /></p>
       <p className="mt-8 max-w-[40em] font-japanese font-normal text-[16px] md:text-[17px] leading-[1.8] text-slate-800">
         レコードのB面のように、表の実績には並ばないものを置いています。頼まれていない実験、途中でやめた企画、街で見つけたサイ、あちこちにたまった落書き。
       </p>

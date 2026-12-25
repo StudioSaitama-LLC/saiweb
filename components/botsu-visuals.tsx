@@ -1,4 +1,8 @@
 import type { ReactNode } from "react"
+import AutoPhrases from "@/components/auto-phrases"
+import { ZoomGroup, ZoomTile } from "@/components/image-dialog"
+import { KeepWords } from "@/components/project-card"
+import ZoomImage from "@/components/zoom-image"
 
 // 没企画シリーズ（/projects/botsu/）の図と絵。当時の絵が残っていない企画は、当時の案の言葉から、ここで描いている。
 const CAPTION = "mt-3 font-japanese font-normal text-[13px] leading-[1.7] text-slate-600"
@@ -31,7 +35,7 @@ export function YouthPoster() {
         <ul className="space-y-3 md:space-y-2">
           {YOUTH.map(([what, rest]) => (
             <li key={what} className="japanese-text text-[18px] md:text-[23px] leading-[1.6] [word-break:auto-phrase]">
-              <span className="text-[#ffe08a]">{what}</span>{rest}
+              <span className="text-[#ffe08a]">{what}</span><AutoPhrases text={rest} max={14} />
             </li>
           ))}
         </ul>
@@ -111,8 +115,9 @@ export function MemberCard() {
 export function MalayPost() {
   return (
     <Figure caption="2022年3月1日、午後8時55分に書いた文です（写真は、その1週間後に枕崎で撮った餌木の木型）。">
-      <div className={`${CARD} grid overflow-hidden sm:grid-cols-[1fr_1.1fr]`}>
-        <img src="/images/wazao-log/2022-egi.webp" alt="枕崎の工房に並ぶ、削りかけの餌木" loading="lazy" decoding="async" className="aspect-[4/3] h-full w-full object-cover" />
+      {/* 写真は、押すと大きく見られる。箱の角の丸みは、写真のボタンの側に付ける（箱で切り抜くと、キーボードで選んだ時の輪郭が切れる）。 */}
+      <div className={`${CARD} grid sm:grid-cols-[1fr_1.1fr]`}>
+        <ZoomImage photo={{ src: "/images/wazao-log/2022-egi.webp", alt: "餌木の木型を手に持つ職人の手元", caption: "枕崎で撮った、餌木の木型（2022年3月）。", width: 640, height: 480 }} className="h-full overflow-hidden rounded-t-[15px] sm:rounded-l-[15px] sm:rounded-tr-none" imgClassName="aspect-[4/3] h-full w-full object-cover" />
         <div className="px-5 py-5 md:px-7">
           <p lang="ms" className="text-[16px] leading-[1.75] text-slate-800">“Egi” ialah gewang tradisional untuk menangkap sotong.</p>
           <p className="mt-2 font-japanese text-[14px] leading-[1.7] text-slate-600">「餌木」は、イカを釣るための、昔ながらの疑似餌です。</p>
@@ -140,8 +145,9 @@ export function GoodsBoard() {
         {GOODS.map((g, i) => (
           <li key={g.name} className={`${CARD} flex flex-col items-center px-3 pb-5 pt-5 text-center`}>
             <svg viewBox="0 0 100 100" className="h-20 w-20" aria-hidden="true" fill="none" stroke="#2563eb" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">{g.art}</svg>
-            <p className="mt-2 japanese-text text-[15px] leading-[1.5] text-slate-800 [word-break:auto-phrase]">{g.name}</p>
-            <p className={`mt-3 rounded-md border-2 px-2 py-1 japanese-text text-[13px] leading-[1.45] [word-break:auto-phrase] ${i < 3 ? "-rotate-3 border-[#c2410c] text-[#c2410c]" : "border-slate-400 text-slate-600"}`}>{g.verdict}</p>
+            {/* 名前と判子の欄は、いちばん狭い時（画面の幅 375px）で 9 字ほど。言葉のまとまりの途中では折らない。 */}
+            <p className="mt-2 japanese-text text-[15px] leading-[1.5] text-slate-800 [word-break:auto-phrase] caption-balance"><AutoPhrases text={g.name} max={8} /></p>
+            <p className={`mt-3 rounded-md border-2 px-2 py-1 japanese-text text-[13px] leading-[1.45] [word-break:auto-phrase] ${i < 3 ? "-rotate-3 border-[#c2410c] text-[#c2410c]" : "border-slate-400 text-slate-600"}`}><AutoPhrases text={g.verdict} max={7.5} /></p>
           </li>
         ))}
       </ul>
@@ -150,22 +156,34 @@ export function GoodsBoard() {
 }
 
 // 2022年 AIの絵で埋めるブース
+// size は、元の画像の 1 辺（px。どれも正方形）。
 const BOOTH = [
-  { src: "/images/rakugaki/rhino-psyche-1.webp", alt: "うずまき模様の、紫とオレンジのサイの絵" },
-  { src: "/images/botsu/booth/sea-1.webp", alt: "しぶきを上げて海を泳ぐサイの、写真のような絵" },
-  { src: "/images/rakugaki/rhino-psyche-2.webp", alt: "うずまき模様の、黒いサイの絵" },
-  { src: "/images/botsu/booth/sea-2.webp", alt: "水面から顔を出したサイの、写真のような絵" },
-  { src: "/images/botsu/booth/sea-3.webp", alt: "波を分けて進むサイの、写真のような絵" },
-  { src: "/images/rakugaki/rhino-psyche-3.webp", alt: "うずまき模様の、黄色いサイの絵" },
-  { src: "/images/botsu/booth/sea-4.webp", alt: "正面から泳いでくるサイの、写真のような絵" },
-  { src: "/images/rakugaki/rhino-psyche-4.webp", alt: "うずまき模様の、緑とオレンジのサイの絵" },
+  { src: "/images/rakugaki/rhino-psyche-1.webp", alt: "うずまき模様の、紫とオレンジのサイの絵", size: 500 },
+  { src: "/images/botsu/booth/sea-1.webp", alt: "しぶきを上げて海を泳ぐサイの、写真のような絵", size: 420 },
+  { src: "/images/rakugaki/rhino-psyche-2.webp", alt: "うずまき模様の、黒いサイの絵", size: 500 },
+  { src: "/images/botsu/booth/sea-2.webp", alt: "水面から顔を出したサイの、写真のような絵", size: 420 },
+  { src: "/images/botsu/booth/sea-3.webp", alt: "波を分けて進むサイの、写真のような絵", size: 420 },
+  { src: "/images/rakugaki/rhino-psyche-3.webp", alt: "うずまき模様の、黄色いサイの絵", size: 500 },
+  { src: "/images/botsu/booth/sea-4.webp", alt: "正面から泳いでくるサイの、写真のような絵", size: 420 },
+  { src: "/images/rakugaki/rhino-psyche-4.webp", alt: "うずまき模様の、緑とオレンジのサイの絵", size: 500 },
 ]
+// 4 列に並べた時の、四すみの絵の角の丸み（並び全体を丸い箱で切り抜くと、キーボードで選んだ時の輪郭が切れるので、絵の側に付ける）。
+const BOOTH_COLS = 4
+const boothCorner = (i: number) =>
+  [i === 0 ? "rounded-tl-2xl" : "", i === BOOTH_COLS - 1 ? "rounded-tr-2xl" : "", i === BOOTH.length - BOOTH_COLS ? "rounded-bl-2xl" : "", i === BOOTH.length - 1 ? "rounded-br-2xl" : ""].filter(Boolean).join(" ")
+// 絵は、押すと大きく見られる（8 枚を、前後に送れる）。
 export function BoothWall() {
   return (
     <Figure caption="その夜にAIが描いたサイから8枚。うずまき模様は社内のメンバー、海を泳ぐサイは加藤の指示です。">
-      <div className="grid grid-cols-4 gap-1 overflow-hidden rounded-2xl">
-        {BOOTH.map((b) => <img key={b.src} src={b.src} alt={b.alt} width={420} height={420} loading="lazy" decoding="async" className="aspect-square w-full object-cover" />)}
-      </div>
+      <ZoomGroup images={BOOTH.map((b) => ({ src: b.src, alt: b.alt, width: b.size }))}>
+        <div className="grid grid-cols-4 gap-1">
+          {BOOTH.map((b, i) => (
+            <ZoomTile key={b.src} index={i} small label={`${b.alt}を大きく見る`} className={`overflow-hidden ${boothCorner(i)}`}>
+              <img src={b.src} alt={b.alt} width={b.size} height={b.size} loading="lazy" decoding="async" className="aspect-square w-full object-cover" />
+            </ZoomTile>
+          ))}
+        </div>
+      </ZoomGroup>
     </Figure>
   )
 }
@@ -201,7 +219,8 @@ export function EgiPlan() {
             {PRAYERS.map((p) => (
               <li key={p.name} className="flex flex-col items-center rounded-xl bg-white px-3 py-4 text-center">
                 <svg viewBox="0 0 100 100" className="h-20 w-20" aria-hidden="true" fill="none" stroke="#2563eb" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">{p.art}</svg>
-                <p className="mt-2 japanese-text text-[14px] leading-[1.5] text-slate-800 [word-break:auto-phrase]">{p.name}</p>
+                {/* 名前の欄は、いちばん狭い時（画面の幅 375px）で 8 字ほど。 */}
+                <p className="mt-2 japanese-text text-[14px] leading-[1.5] text-slate-800 [word-break:auto-phrase] caption-balance"><AutoPhrases text={p.name} max={7} /></p>
               </li>
             ))}
           </ul>
@@ -211,14 +230,14 @@ export function EgiPlan() {
   )
 }
 
-// 2023年 書かれなかった読み物の題
+// 2023年 書かれなかった読み物の題。big の「/」は、折ってよい所（画面には出ない）。欄は、いちばん狭い時（画面の幅 375px）で 7 字。
 const TITLES: { small?: string; big: string; bg: string; fg: string; accent: string; art: ReactNode }[] = [
-  { small: "エクストリーム on the ストリーム", big: "寝かしつけたら、俺は行く", bg: "#0d1b4c", fg: "#fff", accent: "#ffe08a", art: <><path d="M66 12a26 26 0 1 0 22 40 22 22 0 0 1-22-40Z" fill="#ffe08a" stroke="none" /><path d="M14 80q14-10 28 0t28 0 28 0" /></> },
-  { small: "エクストリーム on the ストリーム", big: "夕方にはお迎えに行かないといけない", bg: "#f08a4b", fg: "#1f1300", accent: "#5c2600", art: <><circle cx="50" cy="46" r="34" /><path d="M50 46V68M50 46h20" /></> },
-  { big: "海外の餌木 フィリピン編", bg: "#c81e4b", fg: "#fff", accent: "#ffd9e2", art: <><path d="M12 56c10-16 34-20 50-12 9 5 16 7 24 3-7 13-20 18-34 18-17 2-32 0-40-9z" /><circle cx="27" cy="53" r="2.5" /><path d="M27 64l4 11h8l1-9M50 53c5 6 11 6 16 2" /><path d="M86 47c-9-1-12-9-9-16M86 47c8-2 11-9 8-16M86 47V28" /></> },
-  { big: "レイクトラウト修行", bg: "#1f6f5c", fg: "#fff", accent: "#bff0df", art: <><path d="M6 60 34 22l16 22 14-16 30 32Z" /><path d="M10 74h80M22 86h56" /></> },
-  { big: "魚を使ったしめ飾り", bg: "#fff3c9", fg: "#3b2a00", accent: "#8a5a00", art: <><circle cx="50" cy="34" r="22" strokeDasharray="9 5" strokeWidth="8" /><path d="M40 54 32 90M50 56v34M60 54l8 36" /></> },
-  { big: "日本最古のリールメーカー", bg: "#dbe8ff", fg: "#0d1b4c", accent: "#1d4ed8", art: <><circle cx="46" cy="48" r="32" /><circle cx="46" cy="48" r="12" /><path d="M46 48 74 20h14M46 16v20M46 60v20M14 48h20M58 48h20" /></> },
+  { small: "エクストリーム on the ストリーム", big: "寝かし/つけたら、/俺は行く", bg: "#0d1b4c", fg: "#fff", accent: "#ffe08a", art: <><path d="M66 12a26 26 0 1 0 22 40 22 22 0 0 1-22-40Z" fill="#ffe08a" stroke="none" /><path d="M14 80q14-10 28 0t28 0 28 0" /></> },
+  { small: "エクストリーム on the ストリーム", big: "夕方には/お迎えに/行かないと/いけない", bg: "#f08a4b", fg: "#1f1300", accent: "#5c2600", art: <><circle cx="50" cy="46" r="34" /><path d="M50 46V68M50 46h20" /></> },
+  { big: "海外の餌木/ フィリピン編", bg: "#c81e4b", fg: "#fff", accent: "#ffd9e2", art: <><path d="M12 56c10-16 34-20 50-12 9 5 16 7 24 3-7 13-20 18-34 18-17 2-32 0-40-9z" /><circle cx="27" cy="53" r="2.5" /><path d="M27 64l4 11h8l1-9M50 53c5 6 11 6 16 2" /><path d="M86 47c-9-1-12-9-9-16M86 47c8-2 11-9 8-16M86 47V28" /></> },
+  { big: "レイク/トラウト/修行", bg: "#1f6f5c", fg: "#fff", accent: "#bff0df", art: <><path d="M6 60 34 22l16 22 14-16 30 32Z" /><path d="M10 74h80M22 86h56" /></> },
+  { big: "魚を/使った/しめ飾り", bg: "#fff3c9", fg: "#3b2a00", accent: "#8a5a00", art: <><circle cx="50" cy="34" r="22" strokeDasharray="9 5" strokeWidth="8" /><path d="M40 54 32 90M50 56v34M60 54l8 36" /></> },
+  { big: "日本最古の/リール/メーカー", bg: "#dbe8ff", fg: "#0d1b4c", accent: "#1d4ed8", art: <><circle cx="46" cy="48" r="32" /><circle cx="46" cy="48" r="12" /><path d="M46 48 74 20h14M46 16v20M46 60v20M14 48h20M58 48h20" /></> },
 ]
 export function TitleWall() {
   return (
@@ -226,9 +245,10 @@ export function TitleWall() {
       <ul role="list" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {TITLES.map((t) => (
           <li key={t.big} className="flex aspect-[4/5] flex-col justify-between rounded-lg p-4 md:p-5" style={{ background: t.bg, color: t.fg }}>
-            <p className="min-h-[1.5em] japanese-text text-[12px] md:text-[13px] leading-[1.5]" style={{ color: t.accent }}>{t.small}</p>
-            <svg viewBox="0 0 100 100" className="mx-auto my-2 min-h-0 w-full flex-1" aria-hidden="true" fill="none" stroke={t.accent} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">{t.art}</svg>
-            <p className="japanese-text text-[18px] md:text-[23px] leading-[1.45] [text-wrap:balance] [word-break:auto-phrase]">{t.big}</p>
+            <p className="min-h-[1.5em] japanese-text text-[12px] md:text-[13px] leading-[1.5] [word-break:auto-phrase]" style={{ color: t.accent }}>{t.small ? <AutoPhrases text={t.small} max={7.5} /> : null}</p>
+            {/* 題の行が多い表紙でも、絵が点のようにつぶれないように、最小の高さを取る。 */}
+            <svg viewBox="0 0 100 100" className="mx-auto my-2 min-h-[56px] w-full flex-1" aria-hidden="true" fill="none" stroke={t.accent} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">{t.art}</svg>
+            <p className="japanese-text text-[18px] md:text-[23px] leading-[1.45] [text-wrap:balance] [word-break:auto-phrase]"><KeepWords text={t.big.split("/").join("")} breaks={t.big} soft /></p>
           </li>
         ))}
       </ul>
@@ -281,9 +301,9 @@ export function KeepCasterCards() {
       <ul role="list" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {CARDS.map((c) => (
           <li key={c.name} className="flex flex-col rounded-xl border-[5px] border-[#e9c46a] p-2.5" style={{ background: c.bg }}>
-            <p className="rounded-md bg-white/95 px-2 py-1.5 japanese-text text-[14px] md:text-[16px] leading-[1.4] text-slate-900">{c.name}</p>
+            <p className="rounded-md bg-white/95 px-2 py-1.5 japanese-text text-[14px] md:text-[16px] leading-[1.4] text-slate-900 caption-balance"><AutoPhrases text={c.name} max={7} /></p>
             <svg viewBox="0 0 120 100" className="my-2 w-full flex-1 rounded-md bg-black/15" aria-hidden="true">{c.art}</svg>
-            <p className="min-h-[5.4em] rounded-md bg-white/90 px-2 py-1.5 font-japanese text-[12px] leading-[1.55] text-slate-800">{c.note ?? <span className="text-slate-500">（説明は、空欄のまま）</span>}</p>
+            <p className="min-h-[5.4em] rounded-md bg-white/90 px-2 py-1.5 font-japanese text-[12px] leading-[1.55] text-slate-800 caption-balance">{c.note ? <AutoPhrases text={c.note} max={8.3} /> : <span className="text-slate-500"><AutoPhrases text="（説明は、空欄のまま）" max={8.3} /></span>}</p>
           </li>
         ))}
       </ul>

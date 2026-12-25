@@ -14,15 +14,53 @@ body {
   min-height: 100vh;
 }
 
+/* 太字の見出し・題・ラベル。行の頭に、長音「ー」や小さい「ッ」「ャ」が来ないように折る（本文は BODY_TEXT で同じ指定）。 */
 .japanese-text {
   font-family: var(--font-zen-kaku-gothic-new), sans-serif;
   font-weight: 700;
+  line-break: strict;
 }
 
-/* 段落の最後の行に 1〜2 文字だけ残るのを減らす（対応していないブラウザでは、ふつうに折り返す）。 */
-p,
-dd {
-  text-wrap: pretty;
+/* 段落の最後の行に 1〜2 文字だけ残るのを減らす（text-wrap: pretty）。
+   言葉の切れ目で折れるブラウザー（Chrome の仲間）でだけ効かせる。Safari は、この指定があると、日本語の段落を
+   欄より狭い幅でそろえて、1 行増やすことがある（写真の説明のような短い文が、2 行から 3 行になる。Safari 27.2 で確かめた。
+   WebKit に不具合として報告されている＝bugs.webkit.org の 332074。直ったら、p と dd の指定を @supports の外へ戻せる）。
+   見出し（h1〜h4）の折り方の既定も、同じブラウザーでだけ効かせる。言葉の切れ目で折り、最後の行に 1〜2 文字だけ残るのを減らす
+   （言葉の切れ目が分からないブラウザーで行の長さだけを整えると、いま言葉の切れ目で折れている題が、語の途中で切れることがある）。
+   見出しの側は :where で強さを 0 にしてあるので、部品の側に書いた指定が、いつも勝つ。 */
+@supports (word-break: auto-phrase) {
+  p,
+  dd {
+    text-wrap: pretty;
+  }
+  :where(h1, h2, h3, h4) {
+    word-break: auto-phrase;
+    text-wrap: pretty;
+  }
+}
+
+/* 言葉の切れ目が分からないブラウザー（Safari・Firefox）のための指定。分かるブラウザーでは何もしない（ブラウザーに任せる）。
+   .phrase: 題の言葉の切れ目をデータで持つ所（lib/projects.ts の titleBreak・nameBreak）と、決まった規則で切れ目を見つける所
+   （components/auto-phrases.tsx。年表の題、図の中の言葉、絵の下の説明、概要の表の値など）。まとまりの途中で折らない。
+   .phrase-box: 読点などで分けたまとまり（components/phrases.tsx の fallback）。箱にして、まとまりの途中で折らない。
+   箱には親の下線が引かれないので、親の下線を受け継ぐ。
+   この 2 つは、画面の幅が 375px に満たない時は、まとまりが欄に入らないことがあるので、効かせない（iPhone の Safari は 375px から）。
+   .caption-balance: 絵の下の説明のような、欄の狭い短い文。行の長さをそろえて、終わりの行に 1〜2 文字だけ残るのを減らす
+   （言葉のまとまりは .phrase が守る。分かるブラウザーでは、上の p と dd の指定が同じ役をする）。
+   行の長さをそろえるだけで、欄からはみ出すことは無いので、どの幅でも効かせる。 */
+@supports not (word-break: auto-phrase) {
+  .caption-balance {
+    text-wrap: balance;
+  }
+  @media (min-width: 375px) {
+    .phrase {
+      white-space: nowrap;
+    }
+    .phrase-box {
+      display: inline-block;
+      text-decoration: inherit;
+    }
+  }
 }
 
 .hero-gradient {
@@ -41,6 +79,15 @@ dd {
 .nav-pill-solid {
   background: rgba(255, 255, 255, 0.95);
   border-color: rgba(59, 130, 246, 0.2);
+}
+
+/* 狭い画面のメニュー（components/navbar.tsx）。背の低い画面や横向きでは、下の項目が画面の外へ出ないように、
+   メニューの中だけを送れるようにする（7rem は、上の丸い枠と、下の余白のぶん）。dvh が分からないブラウザーは vh で測る。 */
+.site-menu {
+  max-height: calc(100vh - 7rem);
+  max-height: calc(100dvh - 7rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .model-viewer-container {
@@ -148,7 +195,9 @@ dd {
 }
 
 /* 取り組みの一覧（/projects/）。
-   同じ HTML を、カード・表・年ごとの 3 つの見せ方で出す（data-view で切り替える。components/project-list.tsx）。 */
+   同じ HTML を、カード・表・年ごとの 3 つの見せ方で出す（data-view で切り替える。components/project-list.tsx）。
+   個別のページがある行（.pj-linked）は、題のリンク（.pj-main）を行いっぱいに広げて、どこを押しても移れるようにする。
+   個別のページが無い行は、題を本文の色にして、影も動きも付けない（押せないものを、押せそうに見せない）。 */
 .pj-list {
   list-style: none;
   margin-left: 0;
@@ -165,6 +214,7 @@ dd {
   display: none;
 }
 .pj-card {
+  position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -175,7 +225,14 @@ dd {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.pj-linked {
   box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15), 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s ease;
+}
+.pj-linked:hover {
+  box-shadow: 0 14px 40px rgba(31, 38, 135, 0.24), 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 /* 写真か絵。カードでは上の端いっぱいに、表と年ごとでは左に小さく出す。 */
 .pj-visual {
@@ -192,21 +249,41 @@ dd {
   font-size: 14px;
   color: #1d4ed8;
 }
+/* 題。リンクの無い題は、本文の色。 */
 .pj-title h3 {
   font-family: var(--font-zen-kaku-gothic-new), sans-serif;
   font-weight: 700;
   font-size: 20px;
   line-height: 1.5;
-  color: #2563eb;
+  color: #1e293b;
+  /* 長い題が「…バレ／ー」のように 1 文字だけ折れないように、行の長さをそろえる。 */
+  text-wrap: balance;
+  word-break: auto-phrase;
 }
-.pj-title h3 a,
-.pj-links a {
+.pj-main {
+  color: #2563eb;
   text-decoration: underline;
+  text-decoration-color: #93c5fd;
   text-underline-offset: 4px;
 }
-.pj-title h3 a:hover,
-.pj-links a:hover {
+/* 題のリンクを、行いっぱいに広げる。 */
+.pj-main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.pj-linked:hover .pj-main {
   color: #1e40af;
+  text-decoration-color: currentColor;
+}
+/* キーボードで題のリンクを選んだ時は、行全体を枠で囲む。 */
+.pj-main:focus-visible {
+  outline: none;
+}
+.pj-main:focus-visible::after {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
 }
 .pj-family {
   display: inline-block;
@@ -228,13 +305,38 @@ dd {
   color: #1e293b;
 }
 .pj-links {
-  margin-top: 10px;
+  margin-top: 6px;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 20px;
+  align-items: center;
+  gap: 0 20px;
   font-weight: 700;
   font-size: 14px;
   color: #2563eb;
+}
+/* 「くわしく見る」は、押せることを示す飾り（行き先は題のリンクと同じ）。 */
+.pj-more {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pj-linked:hover .pj-more {
+  color: #1e40af;
+}
+/* 外のサイトへのリンク。行いっぱいに広げた題のリンクより前に出して、別に押せるようにする。 */
+.pj-out {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pj-out:hover {
+  color: #1e40af;
 }
 .pj-areas {
   margin-top: auto;
@@ -245,6 +347,7 @@ dd {
   line-height: 1.6;
 }
 .pj-areas dt {
+  font-family: var(--font-zen-kaku-gothic-new), sans-serif;
   font-weight: 700;
   color: #1d4ed8;
 }
@@ -271,7 +374,7 @@ dd {
 }
 .pj-list[data-view="table"] .pj-card {
   height: auto;
-  padding: 18px 0;
+  padding: 16px 0;
   border: 0;
   border-bottom: 1px solid rgba(59, 130, 246, 0.22);
   border-radius: 0;
@@ -280,26 +383,131 @@ dd {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-.pj-list[data-view="table"] .pj-areas {
-  margin-top: 0;
+.pj-list[data-view="table"] .pj-linked:hover {
+  background: rgba(219, 234, 254, 0.45);
 }
+
+/* 年ごと */
+.pj-list[data-view="years"] {
+  gap: 12px;
+}
+.pj-list[data-view="years"] .pj-card {
+  height: auto;
+  border-radius: 20px;
+  padding: 16px 20px;
+}
+.pj-list[data-view="years"] > li[data-year-first="true"] .pj-year {
+  display: block;
+  margin: 20px 0 10px;
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #3b82f6;
+}
+
+/* 表と年ごとに共通: 絵は小さく、題は少し小さく。 */
 .pj-list[data-view="table"] .pj-visual,
 .pj-list[data-view="years"] .pj-visual {
   margin: 0;
   border-radius: 12px;
 }
-@media (max-width: 899px) {
-  .pj-list[data-view="table"] .pj-visual {
-    width: 160px;
+.pj-list[data-view="table"] .pj-title h3,
+.pj-list[data-view="years"] .pj-title h3 {
+  font-size: 18px;
+  line-height: 1.45;
+}
+.pj-list[data-view="table"] .pj-areas,
+.pj-list[data-view="years"] .pj-areas {
+  margin-top: 0;
+}
+
+/* 幅 1200px 未満の「表」と「年ごと」は、左に小さな絵、右に期間・題・説明・領域を積んだ短い行にする
+   （横に 4〜5 列を並べると、題や説明の列がつぶれるため）。領域は、名前だけを 1 行に並べる。 */
+@media (max-width: 1199px) {
+  .pj-list[data-view="table"] .pj-card,
+  .pj-list[data-view="years"] .pj-card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 4px;
+    align-items: start;
+  }
+  .pj-list[data-view="table"] .pj-visual,
+  .pj-list[data-view="years"] .pj-visual {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    border-radius: 10px;
+  }
+  .pj-list[data-view="table"] .pj-period,
+  .pj-list[data-view="table"] .pj-title,
+  .pj-list[data-view="table"] .pj-body,
+  .pj-list[data-view="table"] .pj-areas,
+  .pj-list[data-view="years"] .pj-period,
+  .pj-list[data-view="years"] .pj-title,
+  .pj-list[data-view="years"] .pj-body,
+  .pj-list[data-view="years"] .pj-areas {
+    grid-column: 2;
+  }
+  .pj-list[data-view="table"] .pj-title h3,
+  .pj-list[data-view="years"] .pj-title h3 {
+    font-size: 17px;
+  }
+  .pj-list[data-view="table"] .pj-family,
+  .pj-list[data-view="years"] .pj-family {
+    margin-top: 4px;
+  }
+  .pj-list[data-view="table"] .pj-areas,
+  .pj-list[data-view="years"] .pj-areas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    padding-top: 2px;
+  }
+  .pj-list[data-view="table"] .pj-areas dd,
+  .pj-list[data-view="years"] .pj-areas dd {
+    display: none;
   }
 }
-@media (min-width: 900px) {
+/* スマホの「表」は、見渡すための見せ方。個別のページがある行は、説明と外のサイトのリンクを省いて行を短くする
+   （押せばくわしいページへ移れる。個別のページが無い行は、説明を残す）。カードと年ごとには、どちらも出る。 */
+@media (max-width: 767px) {
+  .pj-list[data-view="table"] .pj-linked .pj-body {
+    display: none;
+  }
+  /* スマホの「年ごと」は、説明を残す。絵の右は期間と題だけにして、説明と領域は絵の下に、行の幅いっぱいで出す
+     （絵の右に説明まで積むと、1 行が 11 文字ほどになって読みにくい）。 */
+  .pj-list[data-view="years"] .pj-visual {
+    grid-row: 1 / span 2;
+  }
+  .pj-list[data-view="years"] .pj-body,
+  .pj-list[data-view="years"] .pj-areas {
+    grid-column: 1 / -1;
+  }
+  .pj-list[data-view="years"] .pj-body {
+    margin-top: 6px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .pj-list[data-view="table"] .pj-card,
+  .pj-list[data-view="years"] .pj-card {
+    grid-template-columns: 168px minmax(0, 1fr);
+    column-gap: 22px;
+  }
+}
+
+/* 幅 1200px 以上の「表」: 5 つの列に並べる。 */
+@media (min-width: 1200px) {
   .pj-head[data-view="table"],
   .pj-list[data-view="table"] .pj-card {
     display: grid;
-    grid-template-columns: 132px 92px 200px minmax(0, 1fr) 210px;
+    grid-template-columns: 132px 92px 240px minmax(0, 1fr) 210px;
     gap: 20px;
     align-items: start;
+  }
+  .pj-list[data-view="table"] .pj-card {
+    padding: 18px 0;
   }
   .pj-head[data-view="table"] {
     margin-top: 32px;
@@ -313,29 +521,8 @@ dd {
   }
 }
 
-/* 年ごと */
-.pj-list[data-view="years"] {
-  gap: 12px;
-}
-.pj-list[data-view="years"] .pj-card {
-  height: auto;
-  border-radius: 20px;
-  padding: 16px 24px;
-}
-.pj-list[data-view="years"] .pj-areas {
-  margin-top: 0;
-}
-.pj-list[data-view="years"] > li[data-year-first="true"] .pj-year {
-  display: block;
-  margin: 20px 0 10px;
-  font-family: var(--font-inter), sans-serif;
-  font-weight: 800;
-  font-size: 40px;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: #3b82f6;
-}
-@media (min-width: 900px) {
+/* 幅 1200px 以上の「年ごと」: 左に年、右に 4 つの列。 */
+@media (min-width: 1200px) {
   .pj-list[data-view="years"] > li {
     display: grid;
     grid-template-columns: 150px minmax(0, 1fr);
@@ -361,12 +548,13 @@ dd {
   }
   .pj-list[data-view="years"] .pj-card {
     display: grid;
-    grid-template-columns: 180px 210px minmax(0, 1fr) 170px;
+    grid-template-columns: 168px 232px minmax(0, 1fr) 190px;
     /* 1 行目は年の高さだけ、残りは 2 行目へ（年と名前が離れないように） */
     grid-template-rows: auto 1fr;
     column-gap: 20px;
     row-gap: 6px;
     align-items: start;
+    padding: 16px 24px;
   }
   .pj-list[data-view="years"] .pj-visual {
     grid-column: 1;
@@ -646,4 +834,45 @@ html:has(.doodle-dialog[open]) {
 @media (prefers-reduced-motion: reduce) {
   .doodle-tile img { transition: none; }
   .doodle-tile:hover img { transform: none; }
+}
+
+/* 長い一覧を移る帯（components/section-strip.tsx）。
+   帯の中を横に送る時の棒は出さない（丸い枠の中に棒が出ると、札が欠けて見えるため）。
+   キーボードで札を送った時は、端を薄くする幅（下の 44px）より内側に札が止まるようにする
+   （ブラウザーが送らない時のぶんは、section-strip.tsx が送る。幅を変える時は、そちらの FADE も変える）。 */
+.section-strip-list {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 44px;
+}
+.section-strip-list::-webkit-scrollbar {
+  display: none;
+}
+/* 札が入りきらない時は、続きのある側の端を薄くして、横に送れることを示す（どちらの側かは、section-strip.tsx が調べて付ける）。 */
+.section-strip-list[data-more-right] {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 44px);
+  mask-image: linear-gradient(to left, transparent, #000 44px);
+}
+.section-strip-list[data-more-left] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 44px);
+  mask-image: linear-gradient(to right, transparent, #000 44px);
+}
+.section-strip-list[data-more-left][data-more-right] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 44px, #000 calc(100% - 44px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 44px, #000 calc(100% - 44px), transparent);
+}
+/* 帯のあるまとまりの中では、飛び先の上の余白を、固定メニューと帯の高さぶん取る（帯の下の端は、狭い幅で上から約 140px、広い幅で約 152px）。 */
+.strip-scope [id] {
+  scroll-margin-top: 10rem;
+}
+@media (min-width: 1024px) {
+  .strip-scope [id] {
+    scroll-margin-top: 11rem;
+  }
+}
+/* 広い幅で帯を貼り付けないページでは、広い幅の余白を、固定メニューのぶんだけに戻す。 */
+@media (min-width: 1280px) {
+  .strip-scope-narrow [id] {
+    scroll-margin-top: 7rem;
+  }
 }

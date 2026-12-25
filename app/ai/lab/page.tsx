@@ -1,11 +1,14 @@
 import type { Metadata } from "next"
-import AiTabs from "@/components/ai-tabs"
+import { AiMore } from "@/components/ai-pages"
 import { BSideMore } from "@/components/b-side"
 import KanbanDiagram from "@/components/botsu-diagram"
+import ContactCta from "@/components/contact-cta"
+import ExternalLink from "@/components/external-link"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
 import LabDiagram from "@/components/lab-diagrams"
+import { AiTabs } from "@/components/section-tabs"
 import { NOTE_TEXT, Points, Shot, StoryIndex, Sub } from "@/components/story-parts"
 import StorySection, { BODY_TEXT } from "@/components/story-section"
 import SubpageHeader from "@/components/subpage-header"
@@ -21,13 +24,25 @@ const DESCRIPTION = `頼まれていないのに、気になってつくって�
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
 
 // 動いたものと、まだつくっていないものを必ず分けて書く（state は、その時点で本当にできている所まで）。
-const INDEX = [
+// 頭の目次と、それぞれの節の頭の 1 行（時期と、いまの状態）が、この一覧を使う。
+const STORIES = [
   { id: "living", name: "リビングに、家族みんなのAIを置く", state: "試作が動いた", since: "2026年11月〜" },
   { id: "muse", name: "夫婦それぞれのAIに、用事を取り次がせる", state: "片側で実験中", since: "2026年12月〜" },
   { id: "workshop", name: "ワークショップで、残らなかった声を拾う", state: "デモが動いている", since: "2026年12月〜" },
-  { id: "team", name: "仕事を、AIどうしで分ける", state: "毎日使っている", since: "2026年〜" },
+  { id: "team", name: "仕事を、AIどうしで分ける", state: "毎日使っている", since: "2026年7月〜" },
   { id: "kanban", name: "みんなのAIに仕事を配る、カンバン", state: "3週間でやめた", since: "2026年10月" },
 ] as const
+
+// 節の頭に置く 1 行。その話の時期と、いまの状態。
+function StateLine({ id }: { id: (typeof STORIES)[number]["id"] }) {
+  const story = STORIES.find((item) => item.id === id)
+  return story ? (
+    <p className="japanese-text text-[14px] md:text-[15px] text-slate-600">
+      {story.since}
+      <span className="ml-4 text-blue-700">{story.state}</span>
+    </p>
+  ) : null
+}
 
 const LIVING_FOUND = [
   { head: "合図の音", text: "小さいと、聞いてもらえたのかわからず不安になります。すぐ気づけて、うるさくない音を探しています。" },
@@ -49,22 +64,30 @@ const WORKSHOP_RULES = [
   { head: "意味を決めるのは参加者", text: "拾った声を成果に足すか、見送るか、消すかは、話した本人たちが選びます。" },
 ]
 
+// id は、ほかのページ（AIで試したことの年表など）から、その項目へ # で移るための名前。
+// 行き先（href）は、その話が実際に書いてある場所にだけ付ける。
 const MORE = [
-  { head: "ミズベクエスト", text: "Apple Watchで水辺の水温を測り、その日の様子と一緒に残す探検アプリ。川に持って行って試しています。", href: "/projects/mizube-quest/" },
-  { head: "声の記録", text: "代表の加藤が日々の会話を録音して貯め、自分の使うAIから読めるようにした仕組みです。毎日使っています。", href: "/ai/voice/" },
-  { head: "スマートグラスのサイ坊", text: "眼鏡に向かって話すと、サイ坊の返事がレンズに文字で出ます。2026年6月に、はじめて会話ができました。", href: "/ai/saibo/" },
-  { head: "スタジオサイタマシンブン", text: "AIと進めた仕事の会話から、サイ坊が記事の下書きをつくる社内の新聞です。その仕事をした本人が読んで、OKしたものだけが載ります。" },
-  { head: "サイ坊の体", text: "手のひらサイズのロボット「スタックチャン」に、サイ坊の顔と声を入れました。話しかけると、サイ坊が答えます。", href: "/ai/saibo/" },
+  { id: "mizube", head: "ミズベクエスト", text: "Apple Watchで水辺の水温を測り、その日の様子と一緒に残す探検アプリ。川に持って行って試しています。", href: "/projects/mizube-quest/" },
+  { id: "voice", head: "声の記録", text: "代表の加藤が日々の会話を録音して貯め、自分の使うAIから読めるようにした仕組みです。毎日使っています。", href: "/ai/voice/" },
+  { id: "glass", head: "スマートグラスのサイ坊", text: "眼鏡に向かって話すと、サイ坊の返事がレンズに文字で出ます。2026年6月に、はじめて会話ができました。" },
+  { id: "shinbun", head: "スタジオサイタマシンブン", text: "AIと進めた仕事の会話から、サイ坊が記事の下書きをつくる社内の新聞です。その仕事をした本人が読んで、OKしたものだけが載ります。" },
+  { id: "body", head: "サイ坊の体", text: "手のひらサイズのロボット「スタックチャン」に、サイ坊の顔と声を入れました。話しかけると、サイ坊が答えます。", href: "/ai/saibo/#m7" },
 ]
 
 // やめたもの、止まっているもの（やめた理由や止まった理由は、記録に残っているものだけを書く）。
 const STOPPED = [
-  { head: "AIが書く連載「今週の最強」", text: "2025年4月。AIに記事を書いてもらい、noteに載せる連載でした。残っている記録は2本まで。記事も、いまは読めません。" },
-  { head: "古今東西の占いを集めたアプリ", text: "2025年11月。古今東西の占いを集める案を考えました。同じ頃、日々の会話を録りためた記録から「いつもの自分とのずれ」を教えてもらうのも、新しい占いではないかと考えていました。どちらも構想のままで、つくっていません。" },
-  { head: "腕時計のサイ坊", text: "2026年9月。腕時計に話しかけると、サイ坊が答えるアプリの試作です。パソコン上の仮の時計の画面で動かした所までで、実際の腕時計ではまだ試していません。" },
+  { id: "saikyo", head: "AIが書く連載「今週の最強」", text: "2025年4月。AIに記事を書いてもらい、noteに載せる連載でした。残っている記録は2本まで。記事も、いまは読めません。" },
+  { id: "uranai", head: "古今東西の占いを集めたアプリ", text: "2025年11月。古今東西の占いを集める案を考えました。同じ頃、日々の会話を録りためた記録から「いつもの自分とのずれ」を教えてもらうのも、新しい占いではないかと考えていました。どちらも構想のままで、つくっていません。" },
+  { id: "watch", head: "腕時計のサイ坊", text: "2026年9月。腕時計に話しかけると、サイ坊が答えるアプリの試作です。パソコン上の仮の時計の画面で動かした所までで、実際の腕時計ではまだ試していません。" },
 ]
 
 const DEMO = "https://giron-live.vercel.app/"
+
+const INDEX = [
+  ...STORIES,
+  { id: "stopped", name: "やめたもの、止まっているもの", since: `${STOPPED.length}件` },
+  { id: "more", name: "ほかにも、つくっているもの", since: `${MORE.length}件` },
+]
 
 export default function LabPage() {
   return (
@@ -78,7 +101,7 @@ export default function LabPage() {
         ]}
       />
       <Navbar current="ai" aiPage={PATH} />
-      <main className="min-h-screen overflow-x-clip">
+      <main id="main" className="min-h-screen overflow-x-clip">
         <div className="hero-gradient pb-14 md:pb-16">
           <SubpageHeader eyebrow="LAB" title={`${COMPANY.name}の${NAME}`} current={NAME} parents={PARENTS} tabs={<AiTabs current={PATH} />} />
           <div className="max-w-7xl mx-auto px-6">
@@ -91,6 +114,7 @@ export default function LabPage() {
         </div>
 
         <StorySection id="living" no="01" head="リビングに、家族みんなのAIを置く">
+          <StateLine id="living" />
           <p className={BODY_TEXT}>
             スマートフォンを取り出さなくても、近づいて話しかければ答えてくれる。そんなAIがリビングにいたら、家の中はどう変わるのか。それを確かめたくて、2026年11月に調べはじめ、12月にiPadで動く試作をつくりました。
           </p>
@@ -98,7 +122,7 @@ export default function LabPage() {
             「Hey Muse」と呼ぶと、iPadが合図の音を鳴らします。続けて話した言葉は、Meta社のAI「Muse」に録音のまま届き、返ってきた答えをiPadが声で読み上げます。
           </p>
           <LabDiagram name="living" />
-          <Shot src="/images/lab/living-room-ai.webp" alt="リビングに置いたiPadの画面。左に時計と日付、右に「答えを読んでいます」と、天気の答えの文字" caption="開発中の画面。天気の答えは、表示を確かめるための例です。" width={700} height={286} />
+          <Shot className="max-w-xl pt-4" src="/images/lab/living-room-ai.webp" alt="リビングに置いたiPadの画面。左に時計と日付、右に「答えを読んでいます」と、天気の答えの文字" caption="開発中の画面。天気の答えは、表示を確かめるための例です。" width={700} height={286} />
           <Sub>使ってみて、わかったこと</Sub>
           <Points items={LIVING_FOUND} />
           <p className={NOTE_TEXT}>
@@ -107,6 +131,7 @@ export default function LabPage() {
         </StorySection>
 
         <StorySection id="muse" no="02" head="夫婦それぞれのAIに、用事を取り次がせる">
+          <StateLine id="muse" />
           <p className={BODY_TEXT}>
             いまのAIは、使う人ごとに別々です。けれど、夫婦の用事は二人のあいだにあります。日程を合わせる、伝言する、買い物を分ける。それぞれの予定を知っているAIどうしが、先に話を進めておけないか。そう考えて始めた実験です。
           </p>
@@ -122,6 +147,7 @@ export default function LabPage() {
         </StorySection>
 
         <StorySection id="workshop" no="03" head="ワークショップで、残らなかった声を拾う">
+          <StateLine id="workshop" />
           <p className={BODY_TEXT}>
             ワークショップが終わると、付箋と模造紙が残ります。けれど、途中の盛り上がりや言いよどみは消えてしまいます。消えていくやり取りに、本音が出ているのではないか。そこから考えはじめた道具です。
           </p>
@@ -137,13 +163,13 @@ export default function LabPage() {
             会が終わった後は、記録にたずねられます。最終案は、どの発言から生まれたのか。付箋に書かれなかった意見は何か。その場では流れてしまった一言が、後の議論にどうつながったのか。
           </p>
           <p className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
-            <a href={DEMO} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full border-2 border-blue-600 px-6 py-2 text-[16px] japanese-text text-blue-700 transition-colors hover:bg-blue-600 hover:text-white">「議論ライブ」のデモを開く ↗</a>
-            <a href={`${DEMO}#view=echo`} target="_blank" rel="noopener noreferrer" className="text-[15px] md:text-[16px] japanese-text text-blue-600 underline underline-offset-4 hover:text-blue-700">見過ごされた一言をたどる（デモ） ↗</a>
+            <ExternalLink href={DEMO} className="inline-flex min-h-[44px] items-center rounded-full border-2 border-blue-600 px-6 py-2 text-[16px] japanese-text text-blue-700 transition-colors hover:bg-blue-600 hover:text-white">「議論ライブ」のデモを開く</ExternalLink>
+            <ExternalLink href={`${DEMO}#view=echo`} className="inline-flex min-h-[44px] items-center text-[15px] md:text-[16px] japanese-text text-blue-600 underline underline-offset-4 hover:text-blue-700">見過ごされた一言をたどる（デモ）</ExternalLink>
           </p>
-          <Shot src="/images/lab/workshop-room.webp" alt="議論ライブの画面。会場を上から見た絵に4つのテーブルが並び、それぞれの発言が吹き出しで出ている。右に、議論の節目が時刻の順に並ぶ" caption="4つのテーブルの話を、会場全体で見渡す画面。" width={1280} height={800} />
+          <Shot src="/images/lab/workshop-room.webp" alt="議論ライブの画面。会場を上から見た絵に4つのテーブルが並び、それぞれの発言が吹き出しで出ている。右に、議論の節目が時刻の順に並ぶ" caption="4つのテーブルの話を、会場全体で見渡す画面。" width={1280} height={800} href={DEMO} />
           <div className="grid max-w-4xl grid-cols-1 gap-x-6 sm:grid-cols-2">
-            <Shot src="/images/lab/workshop-flow.webp" alt="議論の流れの画面。4つのテーブルの話題が線で進み、2つのテーブルの線が「安心して挑戦」で重なる" caption="別々のテーブルの話が、重なった瞬間をたどる画面。" width={1280} height={800} />
-            <Shot src="/images/lab/workshop-archive.webp" alt="記録に質問する画面。「後の議論に影響した小さな一言は？」などの質問が、図のついたカードで並ぶ" caption="会が終わった後に、記録へ質問する画面。" width={1280} height={800} />
+            <Shot src="/images/lab/workshop-flow.webp" alt="議論の流れの画面。4つのテーブルの話題が線で進み、2つのテーブルの線が「安心して挑戦」で重なる" caption="別々のテーブルの話が、重なった瞬間をたどる画面。" width={1280} height={800} href={DEMO} />
+            <Shot src="/images/lab/workshop-archive.webp" alt="記録に質問する画面。「後の議論に影響した小さな一言は？」などの質問が、図のついたカードで並ぶ" caption="会が終わった後に、記録へ質問する画面。" width={1280} height={800} href={DEMO} />
           </div>
           <p className={NOTE_TEXT}>
             デモの題材は、大学の時間割を考える架空のワークショップです。人物も発言も画面の数字も、すべてつくりものです。このデモでは、マイクやカメラは使いません。
@@ -153,6 +179,7 @@ export default function LabPage() {
         </StorySection>
 
         <StorySection id="team" no="04" head="仕事を、AIどうしで分ける">
+          <StateLine id="team" />
           <p className={BODY_TEXT}>
             スタジオサイタマでは、考えるAI、つくるAI、確かめるAIを分けています。人の仕事と同じで、つくった本人が見直しても、思い込みには気づきにくいからです。つくったAIには、自分の仕事に合格を出させません。
           </p>
@@ -163,7 +190,7 @@ export default function LabPage() {
         </StorySection>
 
         <StorySection id="kanban" no="05" head="みんなのAIに仕事を配る、カンバン">
-          <p className="japanese-text text-[14px] md:text-[15px] text-slate-600">2026年10月　3週間でやめた</p>
+          <StateLine id="kanban" />
           <p className={BODY_TEXT}>
             頼みたい仕事をカードに書いて、みんなのカンバンに貼っておく。すると、手の空いているメンバーのAIがカードを取っていき、終わったら結果を貼って返す。AIを使える枠の余りを、みんなで分け合うための仕組みでした。
           </p>
@@ -186,26 +213,20 @@ export default function LabPage() {
 
         <StorySection id="stopped" no="06" head="やめたもの、止まっているもの">
           <Points items={STOPPED} />
-          <p className={NOTE_TEXT}>AI以外の没企画は、<a href="/projects/botsu/" className="text-blue-600 underline underline-offset-4 hover:text-blue-700">没企画シリーズ</a>にあります。</p>
+          <p className={NOTE_TEXT}>
+            続いているものも合わせた年の順の一覧は、<a href="/ai/trials/" className="text-blue-600 underline underline-offset-4 hover:text-blue-700">AIで試したこと</a>にあります。AI以外の没企画は、<a href="/projects/botsu/" className="text-blue-600 underline underline-offset-4 hover:text-blue-700">没企画シリーズ</a>にあります。
+          </p>
         </StorySection>
 
         <StorySection id="more" no="07" head="ほかにも、つくっているもの">
           <Points items={MORE} />
         </StorySection>
 
+        {/* 勝手に開発シリーズは、埼玉のAIのページで、B面にも並ぶ。終わりには、埼玉のAIのほかのページを先に、B面を後に置く。 */}
+        <AiMore current={PATH} />
         <BSideMore current={PATH} />
 
-        <section aria-label="お問い合わせ" className="max-w-7xl mx-auto px-6 mt-20 mb-24">
-          <p className="text-center japanese-text text-[18px] md:text-[22px] leading-[1.8] text-blue-600 [word-break:auto-phrase]">「うちでも試してみたい」「一緒につくりたい」という声を、お待ちしています。</p>
-          <div className="mt-8 flex flex-col items-center gap-6 sm:flex-row sm:justify-center">
-            <a href="/#contact" className="bg-blue-600 hover:bg-blue-700 text-white text-lg font-bold px-8 py-3.5 rounded-full shadow-lg transition-all duration-300 japanese-text">
-              実験について話す
-            </a>
-            <a href="/ai/" className="text-blue-600 hover:text-blue-700 text-base md:text-lg font-bold underline underline-offset-4 japanese-text">
-              埼玉のAIの考え方と実例を見る
-            </a>
-          </div>
-        </section>
+        <ContactCta lead="「うちでも試してみたい」「一緒につくりたい」という声を、お待ちしています。" label="実験について話す" about="lab" next={null} />
       </main>
       <Footer />
     </>

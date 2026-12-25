@@ -1,0 +1,125 @@
+{
+  "type": "article",
+  "slug": "wazao-ippon-new-york",
+  "date": "2026-11-12",
+  "event": "11月14日まで、3日間",
+  "kind": "EXHIBITION",
+  "title": "WAZAO-IPPONの展示「THE LONG WAY AROUND」、ニューヨークで開催",
+  "sub": "旅の写真のプリントと、竹の釣り竿、釣り道具、上下2巻の写真集を、3日間並べました",
+  "lead": "竹の釣り竿「和竿」の自社ブランド「WAZAO-IPPON」が、2026年11月12日から14日までの3日間、ニューヨーク・マンハッタンのローワーイーストサイドで、期間限定の展示（ポップアップ）「THE LONG WAY AROUND」を開きました。和竿を持って各地の水辺を訪ねてきた旅を、写真のプリントと、和竿や釣り道具、上下2巻の写真集で見てもらいました。",
+  "image": { "src": "/images/news/wazao-ippon-new-york/prints.webp", "alt": "型押しの天井の下に、ハンガーで吊るした写真のプリントが一列に並ぶ。手前は、和竿とリールの写真", "width": 1600, "height": 1068 },
+  "share": true,
+  "sections": [
+    {
+      "head": "旅の写真のプリントを、天井から吊るした",
+      "blocks": [
+        {
+          "type": "photos",
+          "photos": [
+            { "src": "/images/news/wazao-ippon-new-york/prints.webp", "alt": "型押しの天井の下に、ハンガーで吊るした写真のプリントが一列に並ぶ。手前は、和竿とリールの写真", "caption": "ハンガーにはさんで、天井から吊るしたプリント（2026年11月）", "width": 1600, "height": 1068, "wide": true }
+          ]
+        },
+        { "type": "p", "text": "写真のプリントは、ニューヨークで自分たちで刷りました。額には入れず、ハンガーにはさんで天井から吊るし、部屋の奥へ向かって一列に並べました。" },
+        {
+          "type": "photos",
+          "shape": "tall",
+          "photos": [
+            { "src": "/images/news/wazao-ippon-new-york/room.webp", "alt": "開いた戸口から見た会場。天井から吊るしたプリントの下に、道具と写真集を載せた机が2台並び、左の壁ぎわに白いTシャツが掛かっている", "caption": "戸口から見た会場", "width": 1000, "height": 1498 },
+            { "src": "/images/news/wazao-ippon-new-york/touch.webp", "alt": "天井から吊るした水しぶきの写真のプリントに、手を伸ばす人", "caption": "水しぶきの写真のプリントに、手を伸ばす人", "width": 1000, "height": 1498 }
+          ]
+        }
+      ]
+    },
+    {
+      "head": "旅で使ってきた和竿と、釣り道具を机に並べた",
+      "blocks": [
+        {
+          "type": "photos",
+          "photos": [
+            { "src": "/images/news/wazao-ippon-new-york/rods.webp", "alt": "机に並べた釣り道具。革のバンドで束ねた和竿、3本の木のエギ、木の箱に入ったエギ、リール", "caption": "机に並べた和竿と釣り道具", "width": 1600, "height": 1067, "wide": true }
+          ]
+        },
+        { "type": "p", "text": "机には、旅で使ってきた和竿と、リールやエギ、ルアーを並べました。和竿は、竹でつくる日本の伝統的な釣り竿です。革のバンドで束ねてあるのは、短く分けて持ち運び、水辺で1本につなぐ竿です。エギ（餌木）は、イカを釣るための道具です。写真の3本は、木を削ってつくってあります。窓ぎわには、サイの絵のTシャツも掛けました。" },
+        {
+          "type": "photos",
+          "shape": "tall",
+          "photos": [
+            { "src": "/images/news/wazao-ippon-new-york/egi.webp", "alt": "机に並べた3本の木のエギと、革のバンドで束ねた和竿", "caption": "木を削ってつくったエギ", "width": 1000, "height": 1498 },
+            { "src": "/images/news/wazao-ippon-new-york/tshirt.webp", "alt": "ハンガーに掛けた白いTシャツ。背中に、サイの頭の絵がある", "caption": "窓ぎわに掛けたTシャツ。背中はサイの絵", "width": 1000, "height": 1498 }
+          ]
+        }
+      ]
+    },
+    {
+      "head": "上下2巻の写真集を、手に取って見てもらった",
+      "blocks": [
+        {
+          "type": "photos",
+          "photos": [
+            { "src": "/images/news/wazao-ippon-new-york/books.webp", "alt": "写真集が2冊。1冊は水面の写真、もう1冊は黒地に赤い光の写真が表紙になっている", "caption": "写真集『THE LONG WAY AROUND』。上下2巻", "width": 1600, "height": 1068, "wide": true }
+          ]
+        },
+        { "type": "p", "text": "会場には、写真集『THE LONG WAY AROUND』も置き、手に取って見てもらいました。旅で撮りためた写真を、上下2巻にまとめた本です。写真は添野友洋、文は代表の加藤千晃、編集とデザインはMasanari Muramotoが手がけました。" },
+        { "type": "p", "text": "展示と写真集の題「THE LONG WAY AROUND」は、日本語にすると「遠回り」です。竹の竿を持って、遠くの水辺まで訪ね歩いてきた道のりから付けました。" }
+      ]
+    },
+    {
+      "head": "通りがかりの人や、Instagramを見た人が来てくれた",
+      "blocks": [
+        {
+          "type": "photos",
+          "photos": [
+            { "src": "/images/news/wazao-ippon-new-york/storefront.webp", "alt": "夜の会場の窓。ガラスの向こうに、白いTシャツと立てかけた竿、天井から吊るしたプリント、道具を並べた机が見える", "caption": "エルドリッジ通りから見た、夜の会場", "width": 1600, "height": 1066, "wide": true }
+          ]
+        },
+        { "type": "p", "text": "初日の夕方にはオープニングレセプションを開き、Saltfields Brewingのビールを用意しました。3日のあいだに、通りがかりの人や友人、Instagramを見た人が来てくれました。" },
+        { "type": "p", "text": "会場で加藤が感じたことは、WAZAO-IPPONの公式サイトに書いています。" },
+        {
+          "type": "links",
+          "links": [
+            { "label": "展示「THE LONG WAY AROUND」を終えて（WAZAO-IPPON公式サイト）", "href": "https://wazao-ippon.com/editorials/the-long-way-around-new-york" }
+          ]
+        }
+      ]
+    },
+    {
+      "head": "会期に合わせて、アプリ「ミズベクエスト」をInstagramで紹介した",
+      "blocks": [
+        {
+          "type": "photos",
+          "photos": [
+            { "src": "/images/news/wazao-ippon-new-york/watch.webp", "alt": "和竿のリールを持ったまま、腕のApple Watchに指で触れる手元", "caption": "試作中のミズベクエストを、川で使っているところ（北海道・2026年9月）", "width": 1600, "height": 1067, "wide": true }
+          ]
+        },
+        { "type": "p", "text": "WAZAO-IPPONからは、Apple Watchで水辺の水温を測り、訪れた場所や空の様子と一緒に残すアプリ「ミズベクエスト」も生まれました。まだ試作の段階です。展示の会期に合わせて、Instagramで紹介しました。" },
+        {
+          "type": "links",
+          "links": [
+            { "label": "ミズベクエストは、どんな取り組みか", "href": "/projects/mizube-quest/" },
+            { "label": "ミズベクエストの紹介ページ（体験デモつき）", "href": "/mizube-quest/" },
+            { "label": "WAZAO-IPPONのInstagram", "href": "https://www.instagram.com/wazaoippon/" }
+          ]
+        }
+      ]
+    },
+    {
+      "head": "展示の概要",
+      "blocks": [
+        {
+          "type": "dl",
+          "caption": "THE LONG WAY AROUND",
+          "rows": [
+            ["会期", "2026年11月12日（木）〜14日（土）"],
+            ["会場", "138 Eldridge St, New York（マンハッタン・ローワーイーストサイド）"],
+            ["並べたもの", "旅の写真のプリント、和竿と釣り道具、写真集『THE LONG WAY AROUND』（上下2巻）"],
+            ["主催", "WAZAO-IPPON／スタジオサイタマ合同会社"]
+          ]
+        }
+      ]
+    }
+  ],
+  "links": [
+    { "label": "WAZAO-IPPONは、どんな取り組みか", "href": "/projects/wazao-ippon/" },
+    { "label": "2020年からの、WAZAO-IPPONの活動の記録", "href": "/projects/wazao-ippon/log/" }
+  ]
+}

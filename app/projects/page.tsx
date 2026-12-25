@@ -19,10 +19,10 @@ export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESC
 
 const AREAS = SERVICES.map((s) => ({ label: s.label, labelJa: s.labelJa, items: s.items }))
 
+// 一覧の読み方。終わりの年の読み方は一覧の頭に、お問い合わせの話はページの終わりの入口に置く。
 const GUIDE = [
-  "「2020年〜」のように終わりの年が無いものは、いまも続いている取り組みです。頼まれた仕事と、自分たちで始めたことを、あわせて載せています。",
+  "頼まれた仕事と、自分たちで始めたことを、あわせて載せています。",
   "取り組みの中で開いた催しや出展、発売などは、その取り組みのページに「これまでの活動」としてまとめています。",
-  "気になった取り組みがあれば、お問い合わせの際に、その取り組みの名前を添えてください。その取り組みの話から、ご相談を始められます。",
 ]
 
 export default function ProjectsPage() {
@@ -36,6 +36,7 @@ export default function ProjectsPage() {
     visual: projectVisual(p),
     areas: SERVICES.filter((s) => p.areas.includes(s.label)).map((s) => ({
       label: s.label,
+      labelJa: s.labelJa,
       tags: p.tags.filter((tag) => (s.items as readonly string[]).includes(tag)),
     })),
     href: p.detail ? `/projects/${p.slug}/` : undefined,
@@ -56,7 +57,7 @@ export default function ProjectsPage() {
         ]}
       />
       <Navbar current="projects" />
-      <main className="min-h-screen overflow-x-hidden">
+      <main id="main" className="min-h-screen overflow-x-hidden overflow-x-clip">
         <div className="hero-gradient pb-16">
           <SubpageHeader eyebrow="PROJECTS" title={`${COMPANY.name}の取り組み・実績`} current={NAME} />
           <div className="max-w-7xl mx-auto px-6">
@@ -94,9 +95,9 @@ export default function ProjectsPage() {
           </div>
         </section>
 
-        <ContactCta />
-        <Footer />
+        <ContactCta note="気になった取り組みがあれば、お問い合わせの際に、その取り組みの名前を添えてください。その取り組みの話から、ご相談を始められます。" next={{ label: "会社概要を見る", href: "/company/" }} />
       </main>
+      <Footer />
     </>
   )
 }

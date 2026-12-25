@@ -12,8 +12,11 @@ export type NewsBlock =
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
   | { type: "dl"; caption: string; rows: [string, string][] }
+  | { type: "links"; links: NewsLink[] } // 文のすぐ下に置く、続きのページ
 
-// SNS で紹介する時の短い題と文。画面には出さず、フィード（/feed.json）に入れる。
+export type NewsLink = { label: string; href: string }
+
+// SNS で紹介する時の短い題と文。画面には出さず、フィード（/feed.json）に入れる（日々の記録の題は、リンクの読み上げの名前にも使う）。
 export type NewsShare = { title: string; say: string }
 
 export type NewsArticle = {
@@ -32,8 +35,9 @@ export type NewsArticle = {
   company?: [string, string][]
   contactHead?: string
   contact?: string[]
-  links?: { label: string; href: string }[] // 文の終わりに並べる、関係するページ
+  links?: NewsLink[] // 文の終わりに並べる、関係するページ
   image?: { src: string; alt: string; width: number; height: number } // お知らせの一覧に小さく添える写真
+  share?: boolean // image（横長の写真）を、リンクを共有した時の画像にも使う。無ければ会社の画像
   x?: NewsShare
 }
 
@@ -46,6 +50,9 @@ export type NewsNote = {
   href?: string // くわしく書いてあるページ
   x?: NewsShare
 }
+
+// 日々の記録の題。画面には出さず、リンクの読み上げの名前に使う。題が無い記録は、文の 1 文目で代える。
+export const noteTitle = (note: NewsNote) => note.x?.title ?? note.text.split("。")[0]
 
 export type NewsItem = {
   date: string // YYYY-MM-DD（公開日が決まるまでは空）

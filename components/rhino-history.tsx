@@ -1,3 +1,5 @@
+import AutoPhrases from "@/components/auto-phrases"
+import { ZoomGroup, ZoomTile } from "@/components/image-dialog"
 import { DOODLES } from "@/lib/doodles"
 
 // 会社のサイの移り変わり。絵は lib/doodles.ts の id で選ぶ（年の順）。
@@ -16,22 +18,38 @@ const STEPS: { id: string; when: string; text: string; focus?: string }[] = [
   { id: "saibo-hero", when: "2026.6", text: "AIエージェントになった「サイ坊」" },
 ]
 
+// 絵が見つかった物だけを並べる（窓の中の順番と、並びの順番を合わせるため、先に選んでおく）。
+const ROWS = STEPS.flatMap((step) => {
+  const doodle = DOODLES.find((x) => x.id === step.id)
+  return doodle ? [{ step, doodle }] : []
+})
+
+// 絵は、押すと大きく見られる（窓の中の題と時期は、下の壁の窓と同じ書き方）。
 export default function RhinoHistory() {
   return (
-    <ol role="list" className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-      {STEPS.map((step) => {
-        const d = DOODLES.find((x) => x.id === step.id)
-        if (!d) return null
-        return (
+    <ZoomGroup
+      tall={false}
+      images={ROWS.map(({ doodle: d }) => ({
+        src: d.src,
+        alt: d.alt,
+        title: d.title,
+        note: `${d.when}${d.how === "AI" ? "　AIの絵" : d.how === "手描き" ? "　手描き" : ""}`,
+        href: d.href,
+        hrefLabel: d.hrefLabel,
+      }))}
+    >
+      <ol role="list" className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        {ROWS.map(({ step, doodle: d }, index) => (
           <li key={step.id}>
-            <div className="overflow-hidden rounded-xl border border-blue-500/20 bg-white">
+            <ZoomTile index={index} label={`${d.alt}を大きく見る`} className="overflow-hidden rounded-xl border border-blue-500/20 bg-white">
               <img src={d.src} alt={d.alt} loading="lazy" decoding="async" className="aspect-square w-full object-cover" style={{ objectPosition: step.focus ?? d.focus }} />
-            </div>
+            </ZoomTile>
             <p className="mt-2.5 text-[18px] font-bold leading-none text-blue-600">{step.when}</p>
-            <p className="mt-1.5 font-japanese text-[14px] leading-[1.6] text-slate-800 [word-break:auto-phrase]">{step.text}</p>
+            {/* 説明の欄は、いちばん狭い時（6 列に並ぶ、画面の幅 1024px）で 10 字半ほど。 */}
+            <p className="mt-1.5 font-japanese text-[14px] leading-[1.6] text-slate-800 [word-break:auto-phrase] caption-balance"><AutoPhrases text={step.text} max={9.5} /></p>
           </li>
-        )
-      })}
-    </ol>
+        ))}
+      </ol>
+    </ZoomGroup>
   )
 }

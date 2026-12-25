@@ -15,6 +15,7 @@ export type Activity = {
   date: string // 並べ替え用（例 "2026-11"・"2022–2026"）
   label: string // 画面に出す年月（例 "2026年11月"）
   name: string
+  nameBreak?: string // name を、言葉の切れ目ごとに「/」で区切った物（長い名前だけ。くわしくは detail.titleBreak）
   description: string
   place?: string
   url?: string // 公式の発表など、外のページ
@@ -34,9 +35,11 @@ export type ProjectSection = {
   quote?: { text: string; source: string; href: string } // 代表が書いた文の引用（出どころのページへのリンクつき）
   gallery?: { photos: GalleryPhoto[]; columns?: 2 | 3; shape?: "tall" | "phone" } // 写真の並び
   timeline?: TimelineItem[] // 日付の順のできごと
-  cards?: string[] // 節の終わりに写真つきで並べる、ほかの取り組みの slug
-  more?: { label: string; href: string } // 節の終わりに置く、別のページへのリンク（https:// で始まれば外のページとして別のタブで開く）
-  points?: { head: string; text: string }[] // したことの一覧（短い見出しと、1〜2 文）
+  cards?: string[] // 節の終わりに「関連する取り組み」として写真つきで並べる、ほかの取り組みの slug（リンクの下に出る）
+  // 写真の下に置く、続きのページへのリンク（https:// で始まれば外のページとして別のタブで開く。# で始まれば同じページの中）。行き先がいくつかある時は、配列で 1 本ずつ書く。
+  more?: { label: string; href: string } | { label: string; href: string }[]
+  // したことの一覧（短い見出しと、1〜2 文）。文に自社の取り組みが出てくる時は、href と hrefLabel を書くと、文の後ろにリンクが付く。
+  points?: { head: string; text: string; href?: string; hrefLabel?: string }[]
   note?: string
   // 相手のプロジェクト全体の公表値。自社の実績と読まれないよう、label と note を必ず添える。
   stats?: { label: string; note: string; items: { value: string; label: string }[] }
@@ -59,6 +62,7 @@ export type Project = {
   family?: string // ほかの取り組みとの関係（例 "大宮門街で生まれた取り組み"）
   url?: string
   urlLabel?: string
+  entry?: { label: string; href: string }[] // 個別のページの頭に出す、実物への入口（2 本まで。公式サイト・番組・体験デモ）。無ければ url と urlLabel を使う
   official?: boolean // url が、この取り組みそのものの公式サイト（自社の事業）
   org?: string // 相手の組織の名前（構造化データで「関係する組織」として書く）
   orgUrl?: string // 相手の組織のサイト（url が、相手の組織ではなく、つくった物のサイトのときだけ書く）
@@ -66,12 +70,18 @@ export type Project = {
   press?: { date: string; label: string; url: string }[] // 自社が配信したプレスリリース（新しい順）。個別のページの頭から直接リンクする。題は配信した時のまま
   detail?: {
     title: string
+    // title を、文節（意味の切れ目）ごとに「/」で区切った物（「/」を抜くと title と同じ文になるように書く。合わない時は使われない）。
+    // 言葉の切れ目が分からないブラウザー（Safari・Firefox）が、題を語の途中で折らないようにするためのデータ。
+    // まとまりは 8 字ほどまで（長いと、狭い欄からはみ出す）。終わりのまとまりは、1〜2 字にしない（その 1〜2 字だけの行ができるため）。
+    // 「…」の後ろのような大きな切れ目は「//」と書くと、トップの横長のカード（広い画面）で、その前が、1 行に入る長さなら、途中で折れなくなる（KeepWords の wide）。
+    titleBreak?: string
     what: string // 題名（title タグ）に入れる短い説明
     lede: string
     body: string
     role: string
     place?: string
     image?: { src: string; alt: string; width: number; height: number } // この取り組みの写真（無い取り組みは lib/visuals.ts に書く）
+    share?: { src: string; alt: string; width: number; height: number } // リンクを共有したときの画像（無ければ image）
     notes?: string[] // 但し書き（決まった文をそのまま載せる）
     facts?: { label: string; value: string }[] // 概要の表の先頭に足す行（主導など）
     sections?: ProjectSection[]
@@ -116,6 +126,7 @@ export const PROJECTS: Project[] = [
     ],
     "detail": {
       "title": "「意志と責任」を言葉にし、趣意書づくりから研究所の立ち上げを支える",
+      "titleBreak": "「意志と責任」を/言葉にし、/趣意書づくりから/研究所の/立ち上げを/支える",
       "what": "設立趣意書づくりとウェブサイトの制作",
       "lede": "スタジオサイタマは、デジタルハリウッド大学が2026年7月に開設した「現実科学研究所」（所長は学長の藤井直敬氏）の立ち上げに準備の段階から加わり、軸になる「意志と責任」の言語化、設立趣意書の第1稿の執筆、ウェブサイトの制作を担当しました。",
       "body": "デジタルハリウッド大学の学長、藤井直敬氏が所長を務める「現実科学研究所」の立ち上げに、準備の段階から加わりました。研究所の軸になる「意志と責任」を言葉にして設立趣意書の第1稿を書き、その趣意書をもとに、プレスリリースとウェブサイトの言葉をそろえています。",
@@ -244,6 +255,7 @@ export const PROJECTS: Project[] = [
     "org": "Benten",
     "detail": {
       "title": "会話に残る主観や暗黙知を、仕事に生かすプロダクトの開発を支援",
+      "titleBreak": "会話に/残る/主観や/暗黙知を、/仕事に/生かす/プロダクトの/開発を支援",
       "what": "会話を記録するアプリとデータ基盤の開発支援",
       "lede": "スタジオサイタマは、2026年から、人の主観や暗黙知を現場で使える形にする会社「Benten」から業務委託を受けて、会話を記録するアプリやデータの基盤など、プロダクトの企画と設計、開発、改善を支援しています。",
       "body": "Bentenは、会議や日々の記録から、人の主観や暗黙知を拾い、現場で使える形にする会社です。スタジオサイタマは、そのプロダクトづくりを支援しています。",
@@ -260,7 +272,11 @@ export const PROJECTS: Project[] = [
           "images": [
             {"src": "/images/benten/idea.webp", "alt": "Bentenの公式サイト。「これから評価されるのは、新しい暗黙知を生む人。」という見出し", "caption": "Bentenの考え方（公式サイト、2026年12月18日の画面）", "width": 1440, "height": 900},
             {"src": "/images/benten/how.webp", "alt": "Bentenの公式サイト。個人の記録が真ん中のデータベースに集まり、AIがそれを読む図", "caption": "記録を集めて生かす仕組み（公式サイト、2026年12月18日の画面）", "width": 1440, "height": 900}
-          ]
+          ],
+          "more": {
+            "label": "AIを使った、ほかの取り組み（埼玉のAI）",
+            "href": "/ai/#cases"
+          }
         },
         {
           "no": "02",
@@ -320,6 +336,7 @@ export const PROJECTS: Project[] = [
     "org": "日本草木研究所",
     "detail": {
       "title": "日本の草木の素材を、探せて、卸せる形に整える",
+      "titleBreak": "日本の/草木の/素材を、/探せて、/卸せる/形に/整える",
       "what": "草木の素材データとECの仕組み、営業メニューづくり",
       "lede": "スタジオサイタマは、2026年に、日本の草木から飲料や食品をつくるブランド「日本草木研究所」で、素材データの整備とECとの連携、素材を卸すための仕組みの設計・構築、企業向けの営業メニューづくりを支援しました。",
       "body": "日本草木研究所は、日本の山に育つ草木に食の素材としての可能性を見つけ、飲料や食品をつくって販売するブランドです。草木は、種類も採れる時期もさまざまです。素材として卸すには、何が、いつ、どのくらいあるのかを、誰でもわかるように整理する必要がありました。",
@@ -380,8 +397,22 @@ export const PROJECTS: Project[] = [
     ],
     "own": true,
     "family": "WAZAO-IPPONから生まれた取り組み",
+    "entry": [
+      { "label": "体験デモを試す", "href": "/mizube-quest/#play" }
+    ],
+    "links": [
+      {
+        "label": "体験デモと、アプリの紹介（専用のページ）",
+        "url": "/mizube-quest/"
+      },
+      {
+        "label": "和竿のブランドが、時計のアプリをつくる理由（WAZAO-IPPON公式サイト）",
+        "url": "https://wazao-ippon.com/editorials/mizube-quest"
+      }
+    ],
     "detail": {
       "title": "水辺の水温を、その日の場所や空の様子と一緒に持ち帰る探検アプリ",
+      "titleBreak": "水辺の/水温を、/その日の/場所や/空の/様子と/一緒に/持ち帰る/探検アプリ",
       "what": "水辺の水温を記録する探検アプリの試作",
       "lede": "ミズベクエスト（MIZUBE QUEST）は、スタジオサイタマが2026年から自社で試作している、Apple Watchで水辺の水温を測り、訪れた場所や空の様子と一緒に残す探検アプリです。",
       "body": "釣りをしていると、水の冷たさのように、体ではたしかに感じているのに、どこにも残らないものがたくさんあります。それを小さな記録として持ち帰るために、竹の釣り竿「和竿」の自社ブランド「WAZAO-IPPON」を育てる中から始めた試みです。根っこにあるのは、WAZAO-IPPONと同じ「なんなら釣れなくてもいい。」という考え方です。釣果の予測には使わず、人が水辺に出かけるきっかけになることを目指しています。",
@@ -392,6 +423,12 @@ export const PROJECTS: Project[] = [
         "width": 1513,
         "height": 1039
       },
+      "share": {
+        "src": "/images/mizube-quest/river.webp",
+        "alt": "川の中で身をかがめ、和竿を持ったまま、時計を着けた手を水に入れる人",
+        "width": 1600,
+        "height": 1068
+      },
       "sections": [
         {
           "no": "01",
@@ -400,7 +437,7 @@ export const PROJECTS: Project[] = [
             "釣りをしていると、水の冷たさのように、体ではたしかに感じているのに、どこにも残らないものがたくさんあります。それを小さな記録として持ち帰るために、竹の釣り竿「和竿」の自社ブランド「WAZAO-IPPON」を育てる中から始めた試みです。",
             "根っこにあるのは、WAZAO-IPPONと同じ「なんなら釣れなくてもいい。」という考え方です。釣果の予測には使わず、人が水辺に出かけるきっかけになることを目指しています。"
           ],
-          "note": "※画面の画像はデザイン案です。数値と地図は見本で、地図やクエストの機能はこれからつくります。"
+          "note": "※時計の画面を8つ並べた図は、デザイン案です。数値と地図は見本で、まだつくっていない機能も描いています。"
         },
         {
           "no": "02",
@@ -409,27 +446,78 @@ export const PROJECTS: Project[] = [
           "points": [
             {
               "head": "測る",
-              "text": "Apple Watchを水に入れて、水温と時刻を記録します。"
+              "text": "対応するApple Watchを水に入れて、水温と時刻を記録します。"
             },
             {
               "head": "思い出と一緒に残す",
-              "text": "訪れた場所と、そのときの空の様子をあわせて残します。"
+              "text": "訪れた場所と、そのときの空の様子をあわせて残します。空の様子は、公開されている気象データで補います。"
             },
             {
               "head": "わからないことは空白に",
-              "text": "測った値と、後から補った情報を分けて扱い、取れなかった情報は空白のままにします。"
+              "text": "測った値と、あとから補う情報は、分けて残す。取れなかった情報は、空白のままにする。そういう考えでつくっています。"
             },
             {
               "head": "水辺で確かめる",
-              "text": "実際に川へ持って行き、使いながら直しています。"
+              "text": "実際に川や海へ持って行き、使いながら直しています。"
             }
-          ]
+          ],
+          "gallery": {
+            "photos": [
+              {
+                "src": "/images/mizube-quest/river.webp",
+                "alt": "川の中で身をかがめ、和竿を持ったまま、時計を着けた手を水に入れる人",
+                "caption": "流れに手を入れて、水温を測る（北海道・2026年9月）",
+                "width": 1600,
+                "height": 1068,
+                "wide": true
+              },
+              {
+                "src": "/images/mizube-quest/screen.webp",
+                "alt": "腕に着けたApple Watch。明るい緑の画面に、魚の絵と「水温を測る」のボタンが出ている",
+                "caption": "2026年9月の試作の画面",
+                "width": 1200,
+                "height": 801
+              },
+              {
+                "src": "/images/mizube-quest/trout.webp",
+                "alt": "浅瀬に並んだニジマスと青いルアー、和竿、ケースに入れたApple Watch",
+                "caption": "ニジマスと、和竿と、黒いケースに入れた時計（2026年9月の試作）",
+                "width": 1200,
+                "height": 801
+              }
+            ]
+          }
         },
         {
           "no": "03",
           "head": "いまの動き",
           "paragraphs": [
-            "まだ試作の段階です。水辺でのフィールドテストを重ねています。"
+            "まだ試作の段階で、公開の時期は決まっていません。水辺で使いながら、直し続けています。"
+          ],
+          "timeline": [
+            {
+              "date": "2026.9",
+              "kind": "試作",
+              "head": "北海道の川と海で試す",
+              "text": "釣りの旅に試作を持って行き、川と海で使ってみました。",
+              "place": "北海道"
+            },
+            {
+              "date": "2026.11",
+              "kind": "発信",
+              "head": "ニューヨークの展示に合わせて、Instagramで紹介",
+              "text": "WAZAO-IPPONの展示「THE LONG WAY AROUND」に合わせて、試作中のミズベクエストをInstagramの投稿で紹介しました。",
+              "links": [
+                {
+                  "label": "ニューヨークの展示の報告",
+                  "href": "/news/wazao-ippon-new-york/"
+                },
+                {
+                  "label": "WAZAO-IPPONのInstagram",
+                  "href": "https://www.instagram.com/wazaoippon/"
+                }
+              ]
+            }
           ],
           "more": {
             "label": "道具の想像図と、怪獣や魚の絵（落書き帳）",
@@ -457,6 +545,10 @@ export const PROJECTS: Project[] = [
     "own": true,
     "url": "https://podcasts.apple.com/jp/podcast/id1896715118",
     "urlLabel": "Apple Podcastsで聴く",
+    "entry": [
+      { "label": "Apple Podcastsで聴く", "href": "https://podcasts.apple.com/jp/podcast/id1896715118" },
+      { "label": "Spotifyで聴く", "href": "https://podcasters.spotify.com/pod/show/studiosaitama" }
+    ],
     "official": true,
     "links": [
       {
@@ -466,6 +558,7 @@ export const PROJECTS: Project[] = [
     ],
     "detail": {
       "title": "止まらない雑談を、そのまま番組にする",
+      "titleBreak": "止まらない/雑談を、/そのまま/番組にする",
       "what": "スタジオサイタマがつくるポッドキャスト",
       "lede": "スタジオサイタマは、2026年5月に、ポッドキャスト番組「ノンストップ・シリコンバレー（NONSTOP SILICON VALLEY）」を始めました。代表の加藤千晃（Chiaki）と、2012年にシリコンバレーで出会ったHiroshiの2人が、雑談しながら問いかけ合う番組です。",
       "body": "代表の加藤千晃（Chiaki）と、2012年にシリコンバレーで出会ったHiroshiの2人が、雑談しながら問いかけ合うポッドキャストです。AI時代の愛、ラベルを貼られて削ぎ落とされるもの、コピーライターと芸人の言葉。結論を急がずに話しています。",
@@ -503,6 +596,7 @@ export const PROJECTS: Project[] = [
         "date": "2026-06-11",
         "label": "2026年6月11日",
         "name": "EP04 後編「コピーライターの無責任──ザコシ・ミルクボーイ・芸人の職人技」",
+        "nameBreak": "EP04 後編/「コピーライターの/無責任──/ザコシ・/ミルクボーイ・/芸人の/職人技」",
         "description": "23分",
         "url": "https://podcasters.spotify.com/pod/show/studiosaitama/episodes/EP04-e3kjvg1"
       },
@@ -510,6 +604,7 @@ export const PROJECTS: Project[] = [
         "date": "2026-06-09",
         "label": "2026年6月9日",
         "name": "EP04 前編「インプット・トリック・ループ──情報を仕入れるほど、言葉が減っていく」",
+        "nameBreak": "EP04 前編/「インプット・/トリック・/ループ──/情報を/仕入れるほど、/言葉が/減っていく」",
         "description": "33分",
         "url": "https://podcasters.spotify.com/pod/show/studiosaitama/episodes/EP04-e3khke8"
       },
@@ -517,6 +612,7 @@ export const PROJECTS: Project[] = [
         "date": "2026-05-27",
         "label": "2026年5月27日",
         "name": "EP03「感じあおうよ、AI時代の愛──過学習する人間と外れ物の話」",
+        "nameBreak": "EP03/「感じあおうよ、/AI時代の愛──/過学習する/人間と/外れ物の話」",
         "description": "46分",
         "url": "https://podcasters.spotify.com/pod/show/studiosaitama/episodes/EP03AI-e3jv6dd"
       },
@@ -524,6 +620,7 @@ export const PROJECTS: Project[] = [
         "date": "2026-05-17",
         "label": "2026年5月17日",
         "name": "EP02「MBTIクソ気持ち悪い──ラベルされた瞬間に削ぎ落とされるもの」",
+        "nameBreak": "EP02/「MBTI/クソ気持ち悪い──/ラベルされた/瞬間に/削ぎ落とされるもの」",
         "description": "38分",
         "url": "https://podcasters.spotify.com/pod/show/studiosaitama/episodes/EP02MBTI-e3jf8ts"
       },
@@ -531,6 +628,7 @@ export const PROJECTS: Project[] = [
         "date": "2026-05-14",
         "label": "2026年5月14日",
         "name": "EP01「13年前のフラッシュアニメと、シリコンバレーの黒歴史」",
+        "nameBreak": "EP01/「13年前の/フラッシュ/アニメと、/シリコンバレーの/黒歴史」",
         "description": "37分",
         "url": "https://podcasters.spotify.com/pod/show/studiosaitama/episodes/EP0113-e3jb0gs"
       }
@@ -568,6 +666,7 @@ export const PROJECTS: Project[] = [
     ],
     "detail": {
       "title": "会社だけが持つ感覚を言葉にし、ウェブメディア「間｜MA」に積み重ねる",
+      "titleBreak": "会社だけが/持つ/感覚を/言葉にし、/ウェブメディア/「間｜MA」に/積み重ねる",
       "what": "暗黙知の言語化とウェブメディア制作",
       "lede": "スタジオサイタマは、2025年から、供養や香りの事業を手がける株式会社まなかと対話を重ね、仕事の中で培われた感覚を言葉にしています。ウェブメディア「間｜MA」（2026年10月公開）の進行とサイト構築、AIによる更新の仕組みづくりも担当しています。",
       "body": "葬祭、墓石、仏壇、香りの事業を手がける株式会社まなかの社長と副社長が、一緒に事業に取り組んできた16年で培った感覚を、対話と収録を重ねて言葉にしています。「無駄」「内省」「間」と移り変わってきた言葉を整理し、2026年10月に公開されたウェブメディア「Indies Lifestyle Media 間｜MA」に残しました。サイトは番組や記事、道具のデータから組み立てています。SlackでAIに頼むと更新の案ができ、人が確かめてから公開します。",
@@ -682,7 +781,11 @@ export const PROJECTS: Project[] = [
               "head": "AIによる更新",
               "text": "まなかの担当者がSlackで頼むと、AIが更新の案をつくります。公開するのは、人が確かめてからです。"
             }
-          ]
+          ],
+          "more": {
+            "label": "AIを使った、ほかの取り組み（埼玉のAI）",
+            "href": "/ai/#cases"
+          }
         },
         {
           "no": "05",
@@ -735,6 +838,7 @@ export const PROJECTS: Project[] = [
     ],
     "detail": {
       "title": "サイの彫刻を街に置き、3社で育てるアートの場",
+      "titleBreak": "サイの/彫刻を/街に/置き、/3社で/育てる/アートの場",
       "what": "大宮門街のアート展示スペースの共同運営",
       "lede": "スタジオサイタマは、2025年4月から、埼玉県さいたま市大宮区の大宮門街5階にあるアート展示スペース「OMIYA ART WALL」を、中央デパート、ギャラリー「四季彩舎」と3社で共同運営し、総合プロデュースとしてコンセプト設計と情報発信を担当しています。",
       "body": "大宮門街5階のアート展示スペースを、中央デパート、ギャラリー「四季彩舎」と3社で共同運営しています。2025年4月に始動し、スタジオサイタマが所有する彫刻家・瀬戸優の作品「水月〜シロサイ〜」をシンボルに、展示を入れ替えながら、その場で作品を購入できる場をつくっています。",
@@ -760,7 +864,7 @@ export const PROJECTS: Project[] = [
             {"date": "2020年", "head": "東京藝術大学大学院の修了制作として生まれる", "text": "題名の「水月」は、水に映る月のこと。水を飲もうと頭を下げた姿です。"},
             {"date": "2021年4月", "head": "スタジオサイタマが迎える", "text": "会社をつくって2年。「埼玉」にひそむ「サイ」を、会社の象徴にしました。"},
             {"date": "2024.11.11–2025.1.6", "head": "ザ・リッツ・カールトン東京で展示", "text": "夜の館内の明かりの中で、切り株の台に口先をつけていました。", "place": "東京・六本木", "image": {"src": "/images/suigetsu/ritz-lounge.webp", "alt": "夜のホテルの館内に立つ、サイの彫刻", "width": 1600, "height": 1068}, "links": [{"label": "写真とくわしい話", "href": "/news/suigetsu-ritz-carlton-tokyo/"}]},
-            {"date": "2025.1.17–19", "head": "釣りフェスで、和竿のブースの真ん中に", "text": "自社ブランド「WAZAO-IPPON」のブースで、各地の釣り道具に囲まれました。", "place": "パシフィコ横浜", "image": {"src": "/images/suigetsu/fes-booth.webp", "alt": "釣り道具の標本を掛けた緑の壁の前に立つ、サイの彫刻", "width": 1600, "height": 1067}, "links": [{"label": "WAZAO-IPPONの活動の記録", "href": "/projects/wazao-ippon/log/"}]},
+            {"date": "2025.1.17–19", "head": "釣りフェスで、和竿のブースの真ん中に", "text": "自社ブランド「WAZAO-IPPON」のブースで、各地の釣り道具に囲まれました。", "place": "パシフィコ横浜", "image": {"src": "/images/suigetsu/fes-booth.webp", "alt": "釣り道具の標本を掛けた緑の壁の前に立つ、サイの彫刻", "width": 1600, "height": 1067}, "links": [{"label": "WAZAO-IPPONの活動の記録", "href": "/projects/wazao-ippon/log/#y2025"}]},
             {"date": "2025年4月", "head": "OMIYA ART WALLのシンボルになる", "place": "大宮門街5階"},
             {"date": "2025年6月", "head": "砂と岩の水辺に据え直す", "text": "作家が自ら設計した台です。鏡の水面に、サイの顔が映ります。", "image": {"src": "/images/suigetsu/omiya-wide.webp", "alt": "砂と岩を敷いた大きな台の上で、頭を下げるサイの彫刻", "width": 1600, "height": 1068}}
           ]
@@ -782,7 +886,9 @@ export const PROJECTS: Project[] = [
             },
             {
               "head": "館の中のつながり",
-              "text": "同じ5階の蕎麦屋「SHABA」と連動し、展覧会の期間中は店内で特別な物販を行いました。"
+              "text": "同じ5階の蕎麦屋「SHABA」と連動し、展覧会の期間中は店内で特別な物販を行いました。",
+              "href": "/projects/shaba/",
+              "hrefLabel": "SHABAの取り組み"
             },
             {
               "head": "発信",
@@ -822,6 +928,7 @@ export const PROJECTS: Project[] = [
     "own": false,
     "detail": {
       "title": "音声の記録とAIを生かして、ファッションメディアの営業を支える",
+      "titleBreak": "音声の/記録と/AIを/生かして、/ファッション/メディアの/営業を/支える",
       "what": "ファッションメディアの企画と営業の支援",
       "lede": "スタジオサイタマは、2024年から2026年にかけて、テレビ番組「ファッション通信」の40周年に向けた企画と計画づくり、ファッションメディア「WWDJAPAN」の営業支援とイベントの企画支援を担当しました。営業の現場では、商談や会議の記録に音声デバイスを取り入れ、自社でつくったAIの仕組みで整理しながら、日々の仕事を進めました。",
       "body": "「ファッション通信」は、1985年に始まった、インファス・ドットコムが制作するテレビ番組です。「WWDJAPAN」は、同じグループのINFASパブリケーションズが発行する、ファッションとビューティの専門メディアです。スタジオサイタマは2024年に「ファッション通信」の40周年に向けた企画から関わり、2025年から2026年にかけて「WWDJAPAN」の営業とイベントの企画を支援しました。",
@@ -889,7 +996,11 @@ export const PROJECTS: Project[] = [
               "head": "次の提案に生かす",
               "text": "過去の商談をまとめて探せるようにし、次の提案を考える手がかりにしました。"
             }
-          ]
+          ],
+          "more": {
+            "label": "AIを使った、ほかの取り組み（埼玉のAI）",
+            "href": "/ai/#cases"
+          }
         }
       ]
     }
@@ -920,6 +1031,7 @@ export const PROJECTS: Project[] = [
     "org": "SHABA",
     "detail": {
       "title": "昼は蕎麦屋、夜は社交場。街の人が出会う店を、コンセプトから一緒につくる",
+      "titleBreak": "昼は/蕎麦屋、/夜は/社交場。/街の/人が/出会う/店を、/コンセプトから/一緒に/つくる",
       "what": "大宮門街の蕎麦屋のコンセプトづくりとPR",
       "lede": "スタジオサイタマは、2024年6月に埼玉県さいたま市大宮区の大宮門街5階に開業した蕎麦屋「SHABA」（運営：中央デパート）で、コンセプトと店名づくり、ロゴの取りまとめ、お品書きとリーフレットの制作、PR、イベント企画を支援しました。",
       "body": "大宮門街5階の蕎麦屋「SHABA」（運営は中央デパート）の立ち上げを、コンセプトづくりから支援しました。昼は蕎麦屋、夜は音楽やアートの催しもある社交場です。お品書きとリーフレットの制作、PR、イベント企画を支援し、開業後も店に通いながら見せ方を直しました。",
@@ -1042,7 +1154,7 @@ export const PROJECTS: Project[] = [
             {
               "date": "2024年10〜11月",
               "head": "Art ENCOUNTERS #2「Monster」",
-              "text": "ハロウィンの時期に合わせ、怪物を描いた絵とガラスの作品を店内に並べました。"
+              "text": "ハロウィンの時期に合わせ、怪物を描いた絵とガラスの作品を店内に並べました。#2から#4の作品とポスターの写真は、この年表の下にあります。"
             },
             {
               "date": "2024年11月7日",
@@ -1133,6 +1245,7 @@ export const PROJECTS: Project[] = [
     "orgUrl": "https://naigai-p.co.jp/",
     "detail": {
       "title": "雑誌の記事と営業の記録を生かして、旅のメディアと営業の仕組みをつくる",
+      "titleBreak": "雑誌の/記事と/営業の/記録を/生かして、/旅の/メディアと/営業の/仕組みを/つくる",
       "what": "旅のウェブメディア立ち上げと営業管理の仕組みづくり",
       "lede": "スタジオサイタマは、2023年から、株式会社内外出版社の仕事に携わっています。旅のウェブメディア「ZIPANGU Tourism（ジパングツーリズム）」の立ち上げと動画への展開を担当し、いまは広告営業の仕組みづくりと営業管理ダッシュボードの開発を担っています。",
       "body": "内外出版社は、バイク、釣り、クルマなどの専門誌を出してきた出版社です。スタジオサイタマは2023年に、経営の課題を一緒に整理するところから関わり始めました。長年の出版で積み重なった雑誌のバックナンバーと、営業の記録。まず、すでに社内にあるものを生かすことから始めています。",
@@ -1201,6 +1314,7 @@ export const PROJECTS: Project[] = [
     "own": false,
     "detail": {
       "title": "訪日客の声を4か国・地域で聞き、ホテルの戦略づくりを支える",
+      "titleBreak": "訪日客の/声を/4か国・/地域で/聞き、/ホテルの/戦略づくりを/支える",
       "what": "訪日客向けメディアの営業支援と4か国・地域の調査",
       "lede": "スタジオサイタマは、2023年から2024年にかけて、訪日客向けメディア「MATCHA」の営業を支援し、MATCHAの顧客であるホテルの訪日客向け戦略づくりのために、4か国・地域での定量調査と16名への聞き取り調査を設計しました。",
       "body": "「MATCHA」は、日本を訪れる人に向けて、多くの言語で旅の情報を届けるウェブメディアです。スタジオサイタマは2023年から営業の支援に入り、提案の進め方と資料のひな形を整えました。その中で、MATCHAの顧客であるホテルが、海外からの宿泊客に向けた戦略をつくるための調査を受け持ちました。",
@@ -1262,6 +1376,7 @@ export const PROJECTS: Project[] = [
     "own": false,
     "detail": {
       "title": "観光アプリを出して終わりにせず、島を調べる人に情報が届く道をつくる",
+      "titleBreak": "観光アプリを/出して/終わりにせず、/島を/調べる/人に/情報が/届く/道を/つくる",
       "what": "観光アプリの広報・広告と観光情報サイトの改修",
       "lede": "スタジオサイタマは、2022年に、東京都の離島・神津島の観光アプリ「まるっと！神津島」（合同会社FamiliA）に助言役として加わり、その後、広報とプレスリリース、広告の運用、進行管理、観光情報サイトの改修を担当しています。",
       "body": "「まるっと！神津島」は、島で宿を営む合同会社FamiliAの観光アプリです。季節に合わせて変わるすごろくと、島の現地でだけ聞ける音声ガイドがあります。Android版は2023年末、iOS版は2024年7月に公開されました。アプリの開発は別の会社が担当しています。スタジオサイタマは助言役から始まり、広報や広告、進行管理へと役割を広げてきました。",
@@ -1401,6 +1516,7 @@ export const PROJECTS: Project[] = [
     "urlLabel": "大宮門街の公式サイト",
     "detail": {
       "title": "大宮駅前の再開発で、館の言葉、広報、ウェブサイト、広場の計画を、関わる人たちのあいだでまとめる",
+      "titleBreak": "大宮駅前の/再開発で、/館の/言葉、/広報、/ウェブサイト、/広場の/計画を、/関わる/人たちの/あいだで/まとめる",
       "what": "大宮駅東口の再開発施設の開業準備と広報",
       "lede": "スタジオサイタマは、2020年11月から2022年にかけて、埼玉県さいたま市大宮区の複合施設「大宮門街」の商業エリアで、開業準備のプロジェクトマネジメント、ブランドづくりの進行、公式ウェブサイトの構築と運用、広場の運営計画、広報事務局を担当しました。",
       "body": "大宮駅東口の再開発でできた複合施設「大宮門街」の商業エリアで、2020年11月から開業準備に加わりました。館の運営や壁の使い方を一緒に考えるところから始まり、ブランドづくりの進行、広報事務局、公式ウェブサイト、広場の運営計画へと役割が広がりました。建物には、市民ホール、オフィス、銀行、商店が入ります。立場の違う人たちのあいだで、何を、いつ、どんな言葉で伝えるかをまとめる仕事でした。",
@@ -1615,7 +1731,11 @@ export const PROJECTS: Project[] = [
           "head": "その後",
           "paragraphs": [
             "開業の準備が終わってからも、この館との縁は続いています。2024年には、5階の蕎麦屋「SHABA」の立ち上げを支援しました。2025年には、同じ階の壁を使ったアートの展示「OMIYA ART WALL」が始まり、いまも共同で運営しています。"
-          ]
+          ],
+          "more": {
+            "label": "大宮門街で生まれた取り組み（このページの下）",
+            "href": "#activities-heading"
+          }
         }
       ]
     },
@@ -1661,6 +1781,7 @@ export const PROJECTS: Project[] = [
     "org": "東栄運輸",
     "detail": {
       "title": "岩槻の運送会社に「社長室」の立場で入り、業務の整理から、経営者が自分で公開できるサイトの仕組みまで",
+      "titleBreak": "岩槻の/運送会社に/「社長室」の/立場で/入り、/業務の/整理から、/経営者が/自分で/公開できる/サイトの/仕組みまで",
       "what": "岩槻の運送会社のDXとAIによるサイト更新",
       "lede": "スタジオサイタマは、2020年から、埼玉県さいたま市岩槻区の運送会社「東栄運輸株式会社」で、業務の整理やウェブサイトの制作と運用に携わってきました。2026年11月には、副社長が自分のAIでサイトを直し、そのまま公開できる仕組みを用意しました。",
       "body": "さいたま市岩槻区で、観光バス、重量物の輸送、プラント工事を手がける東栄運輸株式会社に、2020年から「社長室」の立場で入っています。コーポレートサイトの制作と運用から業務フローの整理、採用や研修、ドローンやVRの試みまで領域を決めずに取り組み、提案書を書くより試作を重ねてきました。2026年11月には、副社長が自分のAIでサイトを直し、そのまま公開できる仕組みをGitHubで用意しました。LINEでは、スタジオサイタマのAIエージェント「サイ坊」が、更新の依頼と困りごとに応じています。",
@@ -1761,7 +1882,11 @@ export const PROJECTS: Project[] = [
               "head": "原本は1つに",
               "text": "本番のサイトは直接書き換えず、GitHubの中身を原本にしています。だれのAIが直しても、公開までの手順は同じです。"
             }
-          ]
+          ],
+          "more": {
+            "label": "AIを使った、ほかの取り組み（埼玉のAI）",
+            "href": "/ai/#cases"
+          }
         },
         {
           "no": "04",
@@ -1829,9 +1954,10 @@ export const PROJECTS: Project[] = [
     ],
     "detail": {
       "title": "「なんなら釣れなくてもいい。」和竿のブランドを、自分たちで育てる",
+      "titleBreak": "「なんなら/釣れなくても/いい。」//和竿の/ブランドを、/自分たちで/育てる",
       "what": "竹の釣り竿「和竿」の自社ブランド",
       "lede": "WAZAO-IPPONは、スタジオサイタマが2020年に始めた、和竿（わざお）の自社ブランドです。和竿は、竹でつくる日本の伝統的な釣り竿のこと。埼玉県川口市の和竿職人との出会いをきっかけに、企画から職人との開発、釣り文化の探訪、発信、販売までを一貫して手がけています。",
-      "body": "竹でつくる日本の伝統的な釣り竿「和竿（わざお）」の自社ブランドです。2020年に、埼玉県川口市の和竿職人と出会ったことから始めました。数十年前に作られて倉庫に眠っていた和竿を職人が直す「リビルド」や、北海道でのテストを重ね、4年かけて開発した渓流ルアー用の和竿「Inheritor」（月3本限定の受注生産）を手がけています。商品より読み物を前面に置くサイトを運営し、各地の釣り文化を訪ね歩いています。",
+      "body": "竹でつくる日本の伝統的な釣り竿「和竿（わざお）」の自社ブランドです。2020年に、埼玉県川口市の和竿職人と出会ったことから始めました。数十年前に作られて倉庫に眠っていた和竿を職人が直す「リビルド」や、北海道でのテストを重ね、4年かけて開発した渓流ルアー用の和竿「Inheritor」（月3本限定の受注生産）を手がけています。商品より読み物を前面に置くサイトを運営し、各地の釣り文化を訪ね歩いています。2026年11月には、ニューヨークで展示「THE LONG WAY AROUND」を開きました。",
       "role": "自社ブランドとして、企画から職人との開発、釣り文化の探訪、発信、販売まで一貫して担当",
       "place": "埼玉県川口市ほか",
       "image": {
@@ -1927,7 +2053,54 @@ export const PROJECTS: Project[] = [
           "no": "03",
           "head": "いまの動き",
           "paragraphs": [
-            "2026年11月には、ニューヨークで和竿と道具の展示を開きました。水辺での体験を記録するアプリ「ミズベクエスト」の試作も進めています。"
+            "2026年は、水温を測るアプリの試作を始め、11月にはニューヨークで展示を開きました。"
+          ],
+          "timeline": [
+            {
+              "date": "2026年〜",
+              "kind": "開発",
+              "head": "水温を測るアプリ「ミズベクエスト」を試作",
+              "text": "Apple Watchで水辺の水温を測り、訪れた場所や空の様子と一緒に残すアプリの試作です。9月には、北海道の川と海で試しました。",
+              "links": [
+                {
+                  "label": "ミズベクエストの取り組み",
+                  "href": "/projects/mizube-quest/"
+                },
+                {
+                  "label": "和竿のブランドが、時計のアプリをつくる理由（WAZAO-IPPON公式サイト）",
+                  "href": "https://wazao-ippon.com/editorials/mizube-quest"
+                }
+              ],
+              "image": {
+                "src": "/images/wazao-log/2026-mizube.webp",
+                "alt": "川の中で身をかがめ、和竿を持ったまま、時計を着けた手を水に入れる人",
+                "width": 640,
+                "height": 480
+              }
+            },
+            {
+              "date": "2026.11.12–14",
+              "kind": "展示",
+              "head": "ニューヨークで「THE LONG WAY AROUND」を開く",
+              "text": "旅の写真のプリントを天井から吊るし、旅で使ってきた和竿と、エギ（イカ釣りの道具）などの釣り道具、上下2巻の写真集を並べました。",
+              "place": "ニューヨーク",
+              "links": [
+                {
+                  "label": "展示の報告と写真",
+                  "href": "/news/wazao-ippon-new-york/"
+                },
+                {
+                  "label": "展示を終えて、代表が書いた記事（WAZAO-IPPON公式サイト）",
+                  "href": "https://wazao-ippon.com/editorials/the-long-way-around-new-york"
+                }
+              ],
+              "image": {
+                "src": "/images/wazao-log/2026-ny.webp",
+                "alt": "ニューヨークの会場に吊るした、木の古いエギ",
+                "width": 640,
+                "height": 480
+              }
+            }
           ],
           "more": {
             "label": "寿司屋のカウンターのような、和竿の店の構想（没企画シリーズ）",
@@ -1966,6 +2139,7 @@ export const PROJECTS: Project[] = [
     "own": false,
     "detail": {
       "title": "VRの会社に、開発の現場から買収後の統合まで伴走する",
+      "titleBreak": "VRの/会社に、/開発の/現場から/買収後の/統合まで/伴走する",
       "what": "XR・VR企業の開発マネジメントと買収後の統合（PMI）の支援",
       "lede": "スタジオサイタマは、2020年から2025年まで、XR・VRの会社「ハコスコ」の開発マネジメントを支援しました。2023年に同社が大日本印刷のグループ会社になった後は、統合（PMI）に伴走し、ハコスコを通じて大日本印刷のXR事業のプロジェクトにも携わりました。",
       "body": "ハコスコは、XRとVR、脳科学の技術を扱う会社です。スタジオサイタマ代表の加藤千晃がかつて在籍していた会社でもあり、独立した後も外から関わり続けました。2023年7月、大日本印刷がハコスコの株式の51%を取得し、グループ会社にしたことが発表されました。スタジオサイタマの仕事も、開発現場の支援から、買収後の統合の支援へと広がりました。",
@@ -2101,6 +2275,7 @@ export const PROJECTS: Project[] = [
     ],
     "detail": {
       "title": "取り壊し前の渋谷の屋上に、埼玉の薪と水を運んで開いたサウナ",
+      "titleBreak": "取り壊し前の/渋谷の/屋上に、/埼玉の/薪と/水を/運んで/開いた/サウナ",
       "what": "渋谷の屋上のポップアップサウナ",
       "lede": "スタジオサイタマは、2019年から2020年にかけて、東京都渋谷区神泉のビルの屋上で、ポップアップサウナ「ツカノマノスゴイサウナ」を自社のイベントとして企画・運営しました。",
       "body": "「渋谷にサイタマを創る」を掲げ、取り壊しが決まっていた渋谷区神泉のビルの屋上で4か月弱、週末だけ営業したポップアップサウナです。水、薪、石、流木、ヤシの木を埼玉から運び、保健所や消防の手続きも通して運営しました。来場者は700名以上です。最後の夜は「大護摩供」と名づけ、朝まで薪を焚きました。",
@@ -2471,6 +2646,7 @@ export const PROJECTS: Project[] = [
     "own": true,
     "detail": {
       "title": "出会った人を思い出しながら、会社の年賀状を毎年つくる",
+      "titleBreak": "出会った/人を/思い出しながら、/会社の/年賀状を/毎年/つくる",
       "what": "会社の年賀状づくり",
       "lede": "スタジオサイタマは、2021年の暮れから毎年、会社の年賀状をつくり、仕事や釣りで出会った人たちに送っています。",
       "body": "スタジオサイタマは、2021年の暮れから毎年、会社の年賀状をつくっています。ここ数年の絵は、その年の干支、サイ、釣り竿、魚をAIで描いたものです。2027年用からは、送り先の名簿を友達の台帳として持ち、名簿の整理や写真選びといった裏側の作業をAIに任せます。",
@@ -2659,6 +2835,7 @@ export const PROJECTS: Project[] = [
     ],
     "detail": {
       "title": "埼玉に育ててもらった恩返しから始まった、最初の自社ブランド",
+      "titleBreak": "埼玉に/育ててもらった/恩返しから/始まった、/最初の/自社ブランド",
       "what": "埼玉の地域資源を形にする自社ブランド",
       "lede": "SUGOI SAITAMAは、スタジオサイタマが2019年に立ち上げた、埼玉の地域資源を文化と商いの両面から形にする自社ブランドです。ここから、渋谷のポップアップサウナと、和竿のブランド「WAZAO-IPPON」が生まれました。",
       "body": "スタジオサイタマをつくった2019年に、最初に立ち上げたブランドです。「今の自分を育ててくれたサイタマに恩返しがしたい」。当時書いた紹介文の草稿に、そんな言葉が残っています。構想したのは、サウナ、相談の場、釣りの3つです。サウナは渋谷の屋上のサウナに、相談の場は2つの窓口に、釣りは和竿のブランドになりました。",
@@ -2703,10 +2880,20 @@ export const PROJECTS: Project[] = [
             "tsukanoma-no-sugoi-sauna",
             "wazao-ippon"
           ],
-          "more": {
-            "label": "2つの相談窓口と「イイねを押すと増えるサイ」の話（没企画シリーズ）",
-            "href": "/projects/botsu/"
-          }
+          "more": [
+            {
+              "label": "電話の相談窓口「テレワークかとちゃん」の話（没企画シリーズ）",
+              "href": "/projects/botsu/#telework"
+            },
+            {
+              "label": "「ブランディング相談所」の話（没企画シリーズ）",
+              "href": "/projects/botsu/#sodan"
+            },
+            {
+              "label": "「イイねを押すと増えるサイ」の話（没企画シリーズ）",
+              "href": "/projects/botsu/#iine-sai"
+            }
+          ]
         }
       ]
     }
@@ -2750,6 +2937,35 @@ export const PROJECTS_IN_LIST_ORDER: Project[] = [
   ...STANCE_SLUGS.flatMap((slug) => PROJECTS.filter((p) => p.slug === slug)),
   ...PROJECTS.filter((p) => !STANCE_SLUGS.includes(p.slug)),
 ]
+
+// 個別のページの中で、写真つきで出している、ほかの取り組み（節の終わりのカードと、年表の写真つきの件と、活動の行）。
+const sectionCardSlugs = (p: Project) => p.detail?.sections?.flatMap((s) => s.cards ?? []) ?? []
+// 年表は、個別のページそのものへのリンク（/projects/<slug>/）だけを数える。一覧の行・没企画・活動の記録へのリンクは数えない。
+const timelineSlugs = (p: Project) =>
+  p.detail?.sections?.flatMap((s) => s.timeline ?? []).flatMap((item) => (item.image ? item.links ?? [] : [])).flatMap((link) => link.href.match(/^\/projects\/([^/#]+)\/$/)?.[1] ?? []) ?? []
+const activityRefSlugs = (p: Project) => p.activities?.flatMap((a) => (a.ref ? [a.ref] : [])) ?? []
+
+// 個別のページの終わりの「ほかの取り組み」に出す取り組み（6 件まで）。
+// 領域の重なりの「数」で並べ替えると、同じ数件ばかりが上に来て、一度も出ない取り組みができる。
+// そこで、一覧の並びで自分の次から順に回し（末尾は頭へ戻る）、どの取り組みも、どこかのページに出るようにする。
+// 順番: (1) 自分をカードや活動に挙げている取り組み（生みの親） (2) 領域が 1 つでも重なる取り組み (3) 残り。
+// shown: そのページの本文で、もう写真つきで出した取り組みの slug。すぐ下でもう一度出さないように外す。
+// 省くと、節のカード・年表・活動の行のすべてを出したものとして数える（活動の行を出さないページは、projectCardSlugs を渡す）。
+export function otherProjects(project: Project, { shown, count = 6 }: { shown?: readonly string[]; count?: number } = {}): Project[] {
+  const list = PROJECTS_IN_LIST_ORDER.filter((p) => p.detail)
+  const at = list.findIndex((p) => p.slug === project.slug)
+  const skip = new Set(shown ?? [...projectCardSlugs(project), ...activityRefSlugs(project)])
+  const ring = [...list.slice(at + 1), ...list.slice(0, Math.max(at, 0))].filter((p) => p.slug !== project.slug && !skip.has(p.slug))
+  const isParent = (p: Project) => sectionCardSlugs(p).includes(project.slug) || activityRefSlugs(p).includes(project.slug)
+  const isNear = (p: Project) => p.areas.some((a) => project.areas.includes(a))
+  const parents = ring.filter(isParent)
+  const near = ring.filter((p) => !isParent(p) && isNear(p))
+  const rest = ring.filter((p) => !isParent(p) && !isNear(p))
+  return [...parents, ...near, ...rest].slice(0, count)
+}
+
+// 節の中（終わりのカードと年表）に写真つきで出している取り組みの slug（個別のページが、「ほかの取り組み」から外す物を数えるのに使う）。
+export const projectCardSlugs = (p: Project) => [...sectionCardSlugs(p), ...timelineSlugs(p)]
 
 // 載せている取り組みに合わせて変わる文（トップと一覧の導入、一覧の説明に挙げる例）。取り組みを足したら、ここも見直す。
 export const PROJECTS_COPY = {
@@ -2796,6 +3012,9 @@ export const AI_CASES = AI_CASE_LIST.flatMap((c) => {
   const project = projectBySlug(c.slug)
   return project?.detail ? [{ ...c, project }] : []
 })
+
+// 埼玉のAIのページ（/ai/）の「AIを使った取り組み」に載っているか。個別のページの終わりの「次に読むページ」を決めるのに使う。
+export const isAiCase = (p: Project) => AI_CASES.some((c) => c.slug === p.slug)
 
 // カードと個別のページの頭に出す写真か絵。取り組みの写真があればそれを、無ければ lib/visuals.ts の物を使う。
 export function projectVisual(p: Project): ProjectVisual | undefined {

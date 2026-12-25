@@ -1,4 +1,5 @@
 import { Clock, Database, FileText, Globe, LibraryBig, Mic, Quote, ShieldCheck, Sparkles, User, UserCheck } from "lucide-react"
+import AutoPhrases from "@/components/auto-phrases"
 
 const ICONS = { mic: Mic, database: Database, library: LibraryBig, sparkles: Sparkles, user: User, shield: ShieldCheck, globe: Globe, quote: Quote, file: FileText, check: UserCheck, clock: Clock }
 export type StepIcon = keyof typeof ICONS
@@ -17,7 +18,8 @@ export default function StepStrip({ name, steps, large = false }: { name: string
             <span className={`flex items-center justify-center rounded-2xl border-[1.5px] border-blue-600 ${tone} ${large ? "h-14 w-14 md:h-[72px] md:w-[72px]" : "h-14 w-14"}`}>
               <Icon aria-hidden="true" strokeWidth={1.7} className={large ? "h-6 w-6 md:h-8 md:w-8" : "h-6 w-6"} />
             </span>
-            <span className={`mt-2.5 japanese-text leading-[1.45] text-slate-800 [word-break:auto-phrase] ${large ? "text-[12.5px] md:text-[15px]" : "text-[12.5px]"}`}>{step.label}</span>
+            {/* 言葉の欄は、いちばん狭い時（画面の幅 375px）で 4 字半ほど。「AIが／更新の案」のように、言葉のまとまりで折る。 */}
+            <span className={`mt-2.5 japanese-text leading-[1.45] text-slate-800 [word-break:auto-phrase] [text-wrap:balance] ${large ? "text-[12.5px] md:text-[15px]" : "text-[12.5px]"}`}><AutoPhrases text={step.label} max={4.2} /></span>
           </li>
         )
       })}

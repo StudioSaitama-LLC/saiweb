@@ -1,9 +1,13 @@
 import type { Metadata } from "next"
-import AiTabs from "@/components/ai-tabs"
+import { AiMore } from "@/components/ai-pages"
+import ContactCta from "@/components/contact-cta"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
+import Phrases from "@/components/phrases"
 import ProjectDiagram from "@/components/project-diagrams"
+import { AiTabs } from "@/components/section-tabs"
+import { StoryIndex } from "@/components/story-parts"
 import StorySection, { BODY_TEXT } from "@/components/story-section"
 import SubpageHeader from "@/components/subpage-header"
 import { DrawnOut, GrowingTalk, RelatedRow, TypedAndSpoken, VoiceStages, VoiceStrata, VoiceTrace, VoiceVolume } from "@/components/voice-figures"
@@ -17,6 +21,17 @@ const TITLE = `${NAME}｜話したことを、AIの手がかりに｜${COMPANY.n
 const DESCRIPTION = `${COMPANY.name}の代表・加藤千晃は、2025年から日々の会話を録音し、文字にして貯めてきました。声を取り、貯めて、整えて、AIの手がかりにし、仕事が進むようになるまでの道すじと、その先に考えていることを、図で紹介します。`
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
+
+// 頭の目次。下の節と同じ順・同じ名前で並べる。
+const INDEX = [
+  { id: "why", name: "なぜ、声なのか" },
+  { id: "trace", name: "ひとつの話が、仕事になるまで" },
+  { id: "raw", name: "まず、生のまま貯める" },
+  { id: "hub", name: "どのAIからも、同じ記録を" },
+  { id: "history", name: "ここまでの道のり", since: "2025年の春〜" },
+  { id: "values", name: "大事にしていること" },
+  { id: "good-talk", name: "だれと、どんな会話をするか" },
+]
 
 // 道のりは、主な節目だけを書く。
 const HISTORY = [
@@ -77,12 +92,12 @@ export default function VoicePage() {
         ]}
       />
       <Navbar current="ai" aiPage={PATH} />
-      <main className="min-h-screen overflow-x-clip">
+      <main id="main" className="min-h-screen overflow-x-clip">
         <div className="hero-gradient pb-16 md:pb-20">
           <SubpageHeader eyebrow="VOICE" title={`${NAME}｜話したことを、AIの手がかりに`} current={NAME} parents={PARENTS} tabs={<AiTabs current={PATH} />} />
           <section aria-label="このページの要点" className="max-w-7xl mx-auto px-6 mt-12">
             <div className="max-w-5xl space-y-[0.4em] text-blue-500 text-[22px] sm:text-[26px] md:text-[36px] leading-[1.6] japanese-text [word-break:auto-phrase]" style={{ fontWeight: 900 }}>
-              <p>話しているだけで、仕事が進む。</p>
+              <p><Phrases text="話しているだけで、仕事が進む。" fallback /></p>
               <p>そのために、<span className="inline-block">声を貯めつづけてきた。</span></p>
             </div>
             <p className={`mt-8 ${BODY_TEXT}`}>
@@ -91,6 +106,7 @@ export default function VoicePage() {
             <div className="mt-12 md:mt-16">
               <VoiceStages />
             </div>
+            <StoryIndex items={INDEX} className="mt-12 max-w-4xl md:mt-14" />
           </section>
         </div>
 
@@ -150,7 +166,7 @@ export default function VoicePage() {
           <dl className="border-t border-blue-500/25 xl:border-t-0">
             {VALUES.map((value, i) => (
               <div key={value.head} className={`grid grid-cols-1 gap-1 border-b border-blue-500/25 py-5 md:grid-cols-[17rem_1fr] md:items-baseline md:gap-8 ${i === 0 ? "xl:pt-0" : ""}`}>
-                <dt className="japanese-text text-[16px] md:text-[17px] leading-[1.7] text-blue-600 [word-break:auto-phrase]">{value.head}</dt>
+                <dt className="japanese-text text-[16px] md:text-[17px] leading-[1.7] text-slate-800 [word-break:auto-phrase]">{value.head}</dt>
                 <dd className="font-japanese font-normal text-[15px] md:text-[16px] leading-[1.75] text-slate-800">{value.text}</dd>
               </div>
             ))}
@@ -169,7 +185,7 @@ export default function VoicePage() {
             そうなると、いちばん大事になっていくのは、だれと、どんな会話をするかではないでしょうか。
           </p>
           <div className="space-y-[0.3em] py-4 text-blue-500 text-[21px] sm:text-[26px] md:text-[34px] leading-[1.6] japanese-text [word-break:auto-phrase]" style={{ fontWeight: 900 }}>
-            <p>気のいい仲間と、いい会話をする。</p>
+            <p><Phrases text="気のいい仲間と、いい会話をする。" fallback /></p>
             <p>それがいちばん、<span className="inline-block">何かを生み出すようになる。</span></p>
           </div>
           <p className={BODY_TEXT}>
@@ -190,16 +206,9 @@ export default function VoicePage() {
           </ul>
         </section>
 
-        <section aria-label="お問い合わせ" className="max-w-7xl mx-auto px-6 mt-20 mb-24">
-          <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-center">
-            <a href="/#contact" className="bg-blue-600 hover:bg-blue-700 text-white text-lg font-bold px-8 py-3.5 rounded-full shadow-lg transition-all duration-300 japanese-text">
-              記録とAIの活用について相談する
-            </a>
-            <a href="/ai/" className="text-blue-600 hover:text-blue-700 text-base md:text-lg font-bold underline underline-offset-4 japanese-text">
-              埼玉のAIの考え方と実例を見る
-            </a>
-          </div>
-        </section>
+        <AiMore current={PATH} />
+
+        <ContactCta label="記録とAIの活用について相談する" about="voice" next={null} />
       </main>
       <Footer />
     </>

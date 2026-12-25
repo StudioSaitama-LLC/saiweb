@@ -9,7 +9,9 @@ const TAGLINE_BODY = [
 
 export default function HeroSection() {
   return (
-      <div className="hero-gradient min-h-screen relative overflow-hidden snap-start">
+      // はみ出しは overflow-clip で隠す（hidden だと、見えないまま横に送れてしまい、キーボードで 3D へ進んだ時に文字がずれるおそれがある）。
+      // clip を知らない古いブラウザー（Safari 16 より前）では、先に置いた hidden が効く（何も隠さないと、3D の箱の分だけページが横に動く）。
+      <div className="hero-gradient min-h-screen relative overflow-hidden overflow-clip snap-start">
         <div className="max-w-7xl mx-auto px-6 pt-24 pb-16">
           <div className="flex flex-col lg:flex-row gap-12 items-center min-h-[60vh]">
             {/* Left Content */}

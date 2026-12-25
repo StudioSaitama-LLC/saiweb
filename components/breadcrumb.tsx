@@ -7,7 +7,8 @@ export default function Breadcrumb({ current, parents = [] }: { current: string;
       <ol className="flex flex-wrap items-center gap-2">
         {[{ path: "/", name: COMPANY.name }, ...parents].map((page) => (
           <li key={page.path} className="flex items-center gap-2">
-            <a href={page.path} className="underline underline-offset-4 hover:text-blue-800">
+            {/* 見た目と行の高さは変えずに、押せる高さだけを上下に広げる（透明な面）。 */}
+            <a href={page.path} className="relative underline underline-offset-4 hover:text-blue-800 after:absolute after:inset-x-0 after:-inset-y-3 after:content-['']">
               {page.name}
             </a>
             <span aria-hidden="true">›</span>

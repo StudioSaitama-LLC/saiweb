@@ -12,12 +12,15 @@
 | 取り組み・実績の一覧 | <https://studiosaitama.com/projects/> |
 | 主な取り組みの個別のページ | `https://studiosaitama.com/projects/<名前>/` |
 | お知らせの一覧 | <https://studiosaitama.com/news/> |
+| ミズベクエストの紹介ページ（体験デモつき） | <https://studiosaitama.com/mizube-quest/> |
 | 会社概要・よくある質問 | <https://studiosaitama.com/company/> |
 | 埼玉のAI、略してサイ | <https://studiosaitama.com/ai/>（`/aix/` から転送します） |
 | 声の記録（話したことをAIの手がかりにするまで） | <https://studiosaitama.com/ai/voice/> |
 | サイ坊（自社のAIエージェント）の紹介 | <https://studiosaitama.com/ai/saibo/> |
 | 勝手に開発シリーズ（自社の実験） | <https://studiosaitama.com/ai/lab/> |
+| AIで試したこと（年表と、小さな実験の記録） | <https://studiosaitama.com/ai/trials/> |
 | 没企画シリーズ（やってみて、やめた企画） | <https://studiosaitama.com/projects/botsu/> |
+| サイ図鑑（街で見つけたサイの記録） | <https://studiosaitama.com/zukan/> |
 | 落書き帳（イラストと落書き） | <https://studiosaitama.com/rakugaki/> |
 
 会社の基本の情報（商号・所在地・設立・代表社員・事業内容）は会社概要のページに、お問い合わせの窓口はトップの CONTACT にあります。
@@ -29,14 +32,16 @@
 
 | 場所 | 中身 |
 |---|---|
-| `app/` | ページ（トップ・`projects/`・`projects/[slug]/`・`company/`・`ai/`・`ai/voice/`・`ai/saibo/`・`ai/lab/`・`rakugaki/`・404）、共通のレイアウト、アイコン |
+| `app/` | ページ（トップ・`projects/`・`projects/[slug]/`・`projects/botsu/`・`projects/wazao-ippon/log/`・`news/`・`news/[slug]/`・`company/`・`ai/`・`ai/voice/`・`ai/saibo/`・`ai/lab/`・`ai/trials/`・`zukan/`・`rakugaki/`・404）、共通のレイアウト、アイコン |
 | `components/` | 各節の部品（ナビ・フッター・3D の表示など） |
 | `lib/site.ts` | サイトに載せる会社の事実の正本。題名・説明・構造化データ・会社概要はここから読みます |
+| `lib/contact.ts` | お問い合わせのフォームへのリンクと、フォームの件名に先に入れておく言葉 |
 | `lib/projects.ts` | 取り組みのデータの正本。トップの PROJECTS、一覧、個別のページ、構造化データはここから読みます |
 | `lib/news.ts` | お知らせのデータの型と、配信済みのプレスリリース。トップの NEWS・`/news/`・フィード（`/feed.json`・`/feed.xml`）はここから読みます |
 | `lib/posts/` | お知らせの記事と、日々の記録（1〜2 文）。1 件 1 ファイルの JSON で、ファイル名が `slug` になります。足したら `node scripts/posts.mjs sync` でサイトマップをそろえ、`node scripts/posts.mjs check` で形・画像・リンク先を確かめます（`pnpm build` も最初に確かめ、誤りがあれば止まります） |
 | `lib/seo.ts` | 題名・説明と構造化データ（JSON-LD）の組み立て |
 | `public/` | 画像・`robots.txt`・`sitemap.xml`・IndexNow の鍵のファイル。トップの 3D は `3d/`（3D のデータ・先に出す静止画・3D を映すプログラムと、その許諾の `THIRD-PARTY-LICENSES.txt`）と、読み込みに失敗したときの予備の `suigetsu-rhino.glb`。3D の原本はこのリポに置かず、社内の素材置き場にあります |
+| `public/mizube-quest/` | ミズベクエストの紹介ページ。ほかのページと違い、HTML をそのまま置いています（文・題名・説明・構造化データは `index.html` を直します） |
 | `assets/fonts/` | 和文の書体の元のファイルと許諾（SIL Open Font License） |
 | `scripts/` | 和文の書体づくり、AI 向けの案内（`llms.txt`）づくり、IndexNow への知らせ、画像の最適化、OG 画像の生成、検索順位の見張り（説明は `docs/seo-rank-watch.md`） |
 | `data/seo/` | 検索順位の見張りの公開の設定と、空のひな形（実測の数字はこのリポに入れません） |
@@ -84,6 +89,23 @@ pnpm exec tsc --noEmit
 - トップと一覧の導入の文（`PROJECTS_COPY`）は、載せている取り組みに合わせて書いています。足したら、ここも見直します
 - `slug` は URL になります。一度公開したら変えません
 - 個別のページを足したら、`public/sitemap.xml` にその URL を足します（手書きです）。写真は `public/images/projects/` に webp で置きます
-- トップの SPECIALITY の語は、その語をタグに持つ取り組みがあると、絞り込んだ一覧（`/projects/#tag=…`）へのリンクになります。無い語は、押せない札になります
+- トップの SPECIALITY の「たとえば」に並ぶ仕事は、`lib/site.ts` の `SERVICES` の `examples` で選びます。`slug` の個別のページへのリンクになります
+- 一覧の画面に、絞り込みの入口は置いていません。`/projects/#tag=DX`・`/projects/#area=…` のような # つきのリンクで開いた時だけ、その語や領域の取り組みに絞って出ます
 - 埼玉のAIのページ（`/ai/`）の「AIを使った取り組み」は、`lib/projects.ts` の `AI_CASE_LIST` で選びます。先頭の 1 件が大きく出ます
 - 一覧の 3 つの見せ方は、同じ HTML を CSS で並べ替えています。中身は最初から HTML にあるので、見せ方を足すときも中身をスクリプトで後から差し込む形にしません
+- 選んだ見せ方は、同じタブの中でだけ覚えます（個別のページから戻った時に、同じ見せ方で開きます）。見せ方ごとに URL は分けません
+- 個別のページの終わりの「一覧へ」は、`/projects/#<slug>`（一覧の中の、その取り組みの所）へ戻します
+
+## ページどうしのつなぎ方
+
+- メニューとフッターは、`lib/site.ts` の `SITE_MENU` から同じ並びで出します
+- 埼玉のAIの中のページは、`lib/site.ts` の `AI_PAGES` に並べます（`/ai/`・`/ai/voice/`・`/ai/saibo/`・`/ai/lab/`・`/ai/trials/` の 5 つ）。メニュー・フッター・ページの頭の並び・入口のカードが、この一覧を使います
+- ページの終わりのお問い合わせは、`components/contact-cta.tsx` の `ContactCta` でそろえます
+- お問い合わせへのリンクは `/?about=<鍵>#contact` の形で、フォームの件名が先に入ります。リンクは `lib/contact.ts` の `contactHref` でつくります。鍵は、取り組みなら `slug`、ほかのページは同じファイルの `CONTACT_SUBJECTS` にあるものです。ページを足したら、ここに件名を足します
+- 外のサイトへのリンクは、`components/external-link.tsx` の `ExternalLink` を使います（別のタブで開き、↗ と読み上げの注が付きます）
+
+## 並びと日付
+
+- お知らせと、取り組みの一覧は、新しい順に並べます。取り組みの一覧のカードと表だけは、自分たちで始めたことを先に置きます
+- 年表や活動の記録のように、経緯を読むものは、古い順に並べます。導入の文に「古い順に」と一言添えます
+- 日付は「2021年3月19日」と書きます。幅の狭い行の中だけ「2021.3.19」にします（月と日の頭に 0 を付けません）。そろっていない所は、そのページを直す時に合わせます
