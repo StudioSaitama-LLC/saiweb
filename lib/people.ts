@@ -1,7 +1,7 @@
 // 代表のプロフィールの正本。プロフィールのページ（/company/chiaki-kato/）と、検索向けの人物の項目（lib/seo.ts の personNode）がここから読む。
 // 公開済みの事実だけを書く。出どころは次のとおり。
 // ・このサイトのほかのページ（メンバーの紹介、取り組み・実績、WAZAO-IPPONの活動の記録、会社の言葉の移り変わり）
-// ・外の公開のページ（BRUTUS.jp の記事と書き手の紹介、秋田 COI-NEXT ソウゾウの森プロジェクトの開催の報告、本人と会社の note、AXIS と Dig-it の記事、WAZAO-IPPONの公式サイトの読み物）
+// ・外の公開のページ（BRUTUS.jp の記事と書き手の紹介、秋田 COI-NEXT ソウゾウの森プロジェクトの開催の報告、本人と会社の note、AXIS の記事、WAZAO-IPPONの公式サイトの読み物）
 // 卒業・入社・在籍の年は、公開の出どころが無いので書かない。生まれた年と月日、住まいも書かない。
 // 同じ名前のほかの方のことは書かない。写真の原本はこのリポに置かず、社内の素材置き場にある。
 import type { TimelineItem } from "@/components/timeline"
@@ -146,10 +146,6 @@ export const REPRESENTATIVE_PRESS: PressItem[] = [
     links: [wazao("editorials/tokyo-bay-fugu-kattou", "WAZAO-IPPONの公式サイトの記事（トラフグ）")],
   },
   {
-    date: "2023.5.30", kind: "掲載", head: "Hot-Dog PRESSの特集「日本のハンドメイド図鑑」",
-    links: [wazao("editorials/hot-dog-press-feature")],
-  },
-  {
     date: "2023.7.6", kind: "取材", head: "BRUTUS.jp「北海道・旭川〜北見の旅。川、湖、海で4種のトラウトに出会う釣行」",
     text: "和竿を持って、旭川から女満別まで2泊3日の取材に出ました。", place: "北海道",
     links: [{ label: "BRUTUS.jpの記事", href: "https://brutus.jp/post-244284/" }, wazao("editorials/brutus-hokkaido-2023", "WAZAO-IPPONの公式サイトの記事（取材の3日間）")],
@@ -168,11 +164,6 @@ export const REPRESENTATIVE_PRESS: PressItem[] = [
     date: "2024.8.19", kind: "掲載", head: "WWDJAPANの読者プレゼント",
     text: "ファッションのサイトで、和竿を2名に贈る企画が載りました。",
     links: [wazao("editorials/wwd-present", "WAZAO-IPPONの公式サイトの記事（企画のお知らせ）")],
-  },
-  {
-    date: "2025.2.19", kind: "掲載", head: "Dig-it「世界唯一の“渓流ルアー和竿”が登場！」",
-    text: "渓流のルアー釣りのための和竿「Inheritor」の受注生産を始めたことが、記事になりました。",
-    links: [{ label: "Dig-itの記事", href: "https://dig-it.media/lightning/article/859135/" }],
   },
   {
     date: "2026.11", kind: "執筆", head: "写真集『THE LONG WAY AROUND』",
