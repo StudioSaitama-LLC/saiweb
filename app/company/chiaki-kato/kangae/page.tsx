@@ -66,7 +66,7 @@ const QUOTES = SECTIONS.flatMap(({ entries }) => entries).map((entry) => ({
   anchor: kangaeAnchor(entry.id),
   text: entry.text,
   date: entry.date,
-  spoken: entry.kind === "spoken",
+  published: entry.kind === "published",
   by: entry.kind === "published" ? entry.by : ("person" as const),
   themes: [entry.theme, ...(entry.alsoThemes ?? [])].map((id) => kangaeTheme(id).name),
   sourceHref: entry.kind === "published" ? entry.source.href : undefined,
@@ -248,12 +248,16 @@ const ABOUT = [
     text: `会社のサイト、note、プレスリリースなどに載せた文です。${R.name}が代表として出してきた、会社の言葉も入っています。元のページへのリンクを添えています。`,
   },
   {
+    head: "チャットや資料から",
+    text: `仲間とのチャット、社内の資料、原稿の下書きに、${R.name}が書いた文です。公開はしていなかったものを、書いたまま載せています。長い文は一部を抜き、抜いた所に（前略）（中略）（後略）と入れました。改行は空白に置き換え（文の終わりの改行は詰め）、明らかな打ち間違いは直しています。`,
+  },
+  {
     head: "会話の記録から",
-    text: `日々の会話の録音を文字にしたものから、${R.name}本人の発言を選びました。文字起こしと照らして確かめたものだけを載せています。言いよどみと繰り返しは省いて整え、明らかな聞き違いは直し、長い話は短くしています。意味は変えていません。`,
+    text: `日々の会話と打ち合わせの録音を文字にしたものから、${R.name}本人の発言を選びました。文字起こしと照らして確かめたものだけを載せています。言いよどみと繰り返しは省いて整え、明らかな聞き違いは直し、長い話は短くしています。意味は変えていません。`,
   },
   {
     head: "載せていないもの",
-    text: "会話の相手の名前と発言、取引先の案件や事情が分かる内容は、載せていません。話した場面は「昼の会話で」「AIと組織の話で」のように、大まかに書いています。",
+    text: "会話の相手の名前と発言、取引先の案件や事情が分かる内容は、載せていません。チャットや資料の文は、人の名前が出てくる所を抜いています。話した場面、書いた場面は「昼の会話で」「仲間とのチャットで」のように、大まかに書いています。",
   },
   {
     head: "主題と番号",

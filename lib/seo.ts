@@ -335,7 +335,7 @@ type KangaeQuote = {
   anchor: string // ページの中の錨（"k044"）
   text: readonly string[]
   date: string // "2026-06-15"、"2024-08"、"2019"
-  spoken: boolean // 会話の記録から拾った発言
+  published: boolean // 公開した文か（そうでなければ、会話の記録か、チャットや資料に書いた文）
   by: "person" | "company" // 本人の言葉か、会社の言葉として出した文か
   themes: readonly string[] // 主題の名前
   sourceHref?: string // 公開した文の、元のページ
@@ -343,8 +343,8 @@ type KangaeQuote = {
 
 // 発言の一覧と、発言 1 件ずつの項目。並びは、渡した順（ページに出す順）。
 // 本人の言葉は creator に人物を、会社の言葉として出した文は会社を指す。
-// 日付は、話した発言なら dateCreated、公開した文なら datePublished に、分かっている細かさのまま書く（無い日を足さない）。
-// 録音と文字起こしは公開していないので、isBasedOn に書くのは、公開した文の元のページだけ。
+// 日付は、公開した文なら datePublished、話した発言と、チャットや資料に書いた文なら dateCreated に、分かっている細かさのまま書く（無い日を足さない）。
+// 録音と文字起こし、チャットや資料は公開していないので、isBasedOn に書くのは、公開した文の元のページだけ。
 export function kangaeQuoteNodes({ name, quotes }: { name: string; quotes: readonly KangaeQuote[] }) {
   const base = `${SITE_URL}${REPRESENTATIVE.kangae.path}`
   const idOf = (quote: KangaeQuote) => `${base}#${quote.anchor}`
@@ -362,7 +362,7 @@ export function kangaeQuoteNodes({ name, quotes }: { name: string; quotes: reado
     text: quote.text.join("\n"),
     inLanguage: "ja",
     creator: { "@id": quote.by === "person" ? PERSON_ID : ORG_ID },
-    [quote.spoken ? "dateCreated" : "datePublished"]: quote.date,
+    [quote.published ? "datePublished" : "dateCreated"]: quote.date,
     keywords: quote.themes,
     isPartOf: { "@id": KANGAE_PAGE_ID },
     ...(quote.sourceHref ? { isBasedOn: quote.sourceHref.startsWith("http") ? quote.sourceHref : `${SITE_URL}${quote.sourceHref}` } : {}),
