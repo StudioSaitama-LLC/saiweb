@@ -19,7 +19,8 @@ export const COMPANY = {
   corporateNumber: "9011003009936",
   foundingDate: "2019-05",
   foundingLabel: "2019年5月",
-  representative: { title: "代表社員", name: "加藤千晃", nameEn: "Chiaki Kato" },
+  // path は、代表のプロフィールのページ（中身の正本は lib/people.ts）。
+  representative: { title: "代表社員", name: "加藤千晃", nameReading: "かとうちあき", nameEn: "Chiaki Kato", path: "/company/chiaki-kato/" },
   // 登記上の本店。載せるのは区まで（番地は書かない）。
   headOffice: {
     label: "本店",

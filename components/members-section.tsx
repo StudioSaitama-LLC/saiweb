@@ -1,5 +1,6 @@
 import { User } from "lucide-react"
 import SectionHeading from "@/components/section-heading"
+import { COMPANY } from "@/lib/site"
 
 interface Member {
   id: number
@@ -8,6 +9,8 @@ interface Member {
   position: string
   description: string
   image: string
+  // プロフィールのページがある人だけ。箱の終わりに、そのページへのリンクを出す。
+  profile?: { href: string; label: string }
 }
 
 // メンバーの節。トップと会社概要の両方で、同じ中身を使う。
@@ -23,6 +26,7 @@ export default function MembersSection({ variant = "home" }: { variant?: "home" 
       description:
         "慶應義塾大学卒業後、株式会社NTT データ入社。NTT データにて大規模システム開発を経験後、理化学研究所発VRベンチャーハコスコにて開発部長/プロダクトマネージャとしてXR関連新規技術、事業開発に従事。好きな釣りは渓流トラウト。",
       image: "/images/chiaki.webp",
+      profile: { href: COMPANY.representative.path, label: `${COMPANY.representative.name}（${COMPANY.representative.nameReading}）のプロフィール` },
     },
     {
       id: 2,
@@ -71,7 +75,7 @@ export default function MembersSection({ variant = "home" }: { variant?: "home" 
     },
   ]
 
-  // 押せない箱なので、重ねても動かさない。絵の alt は、すぐ下の名前と重なるので空にする。
+  // 押せない箱なので、重ねても動かさない（プロフィールのページがある人は、箱の終わりの文字のリンクで移る）。絵の alt は、すぐ下の名前と重なるので空にする。
   const grid = (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       {members.map((member) => (
@@ -100,6 +104,11 @@ export default function MembersSection({ variant = "home" }: { variant?: "home" 
             <h3 className={`font-medium text-[#2563EB] japanese-text ${variant === "home" ? "text-2xl" : "text-[18px] md:text-[22px]"}`}>{member.name}</h3>
             <p className="text-[15px] text-neutral-800 font-normal whitespace-pre-line">{member.position}</p>
             <p className="font-japanese font-normal text-[15px] leading-[1.8] text-slate-800">{member.description}</p>
+            {member.profile ? (
+              <p>
+                <a href={member.profile.href} className="inline-flex min-h-[44px] items-center japanese-text text-[15px] text-blue-600 underline underline-offset-4 hover:text-blue-700">{member.profile.label}</a>
+              </p>
+            ) : null}
           </div>
         </div>
       ))}

@@ -2,10 +2,13 @@ import type { Metadata } from "next"
 import { COMPANY, OFFICIAL_PROFILES, SERVICES, SITE_URL } from "./site"
 import { projectHref, type Project } from "./projects"
 import type { NewsArticle } from "./news"
+import { REPRESENTATIVE, REPRESENTATIVE_ACCOUNTS, REPRESENTATIVE_NOTES, REPRESENTATIVE_PRESS } from "./people"
 
 export const ORG_ID = `${SITE_URL}/#organization`
 export const WEBSITE_ID = `${SITE_URL}/#website`
 const LOGO_ID = `${SITE_URL}/#logo`
+// 代表（人物）の @id。プロフィールのページに人物の項目を置き、ほかのページからは @id で指す。
+export const PERSON_ID = `${SITE_URL}${COMPANY.representative.path}#person`
 
 // 検索結果と AI の答えに出る題名と説明。社名の表記（カタカナ・英字）と「埼玉」「AI」を先頭寄りに置く。
 // 題名は、それだけ読んで何の会社かが分かる言い方にする。考え方（トップの最初の文と同じ）は説明に入れる。
@@ -94,12 +97,16 @@ export function organizationNode() {
     // 法人番号。ISO 6523 の発行機関コード 0188 は国税庁の法人番号（国税庁 法人番号公表サイトの説明による）。
     identifier: { "@type": "PropertyValue", propertyID: "法人番号", value: COMPANY.corporateNumber },
     iso6523Code: `0188:${COMPANY.corporateNumber}`,
+    // 代表。くわしい項目はプロフィールのページ（personNode）にあり、ここは同じ @id で指す。
+    // 名前と肩書きは、会社の項目だけを読む物（scripts/build-llms.mjs）のために、ここにも書く。
     member: [
       {
         "@type": "Person",
+        "@id": PERSON_ID,
         name: COMPANY.representative.name,
-        alternateName: COMPANY.representative.nameEn,
+        alternateName: [COMPANY.representative.nameReading, COMPANY.representative.nameEn],
         jobTitle: COMPANY.representative.title,
+        url: `${SITE_URL}${COMPANY.representative.path}`,
       },
     ],
     contactPoint: {
@@ -239,6 +246,71 @@ export function newsArticleNode(a: NewsArticle) {
     publisher: { "@id": ORG_ID },
     image: `${SITE_URL}${a.image?.src ?? OG_IMAGE.url}`,
     mainEntityOfPage: { "@id": `${SITE_URL}${path}#webpage` },
+  }
+}
+
+// 代表（人物）。プロフィールのページに置く。会社は作り直さず @id で指す。
+// 出身は生まれた土地と同じとは限らないので、birthPlace には入れない（ページの本文にだけ書く）。
+// subjectOf は、本人が取材を受けた記事。本人が書いた記事は personWorkNodes で、author にこの人物を指して並べる。
+export function personNode({ description }: { description: string }) {
+  const r = REPRESENTATIVE
+  const url = `${SITE_URL}${r.path}`
+  return {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: r.name,
+    alternateName: [r.nameEn, r.nameReading, ...r.alternateNames],
+    familyName: r.familyName,
+    givenName: r.givenName,
+    url,
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    image: [r.photoSquare, r.photo].map((photo) => ({
+      "@type": "ImageObject",
+      url: `${SITE_URL}${photo.src}`,
+      contentUrl: `${SITE_URL}${photo.src}`,
+      width: photo.width,
+      height: photo.height,
+      caption: `${r.name}（${r.nameEn}）`,
+    })),
+    description,
+    jobTitle: COMPANY.representative.title,
+    worksFor: { "@id": ORG_ID },
+    brand: { "@type": "Brand", name: "WAZAO-IPPON", url: "https://wazao-ippon.com/" },
+    alumniOf: r.schools.map((name) => ({ "@type": name.endsWith("大学") ? "CollegeOrUniversity" : "EducationalOrganization", name })),
+    knowsAbout: r.knowsAbout,
+    sameAs: REPRESENTATIVE_ACCOUNTS.map((account) => account.url),
+    subjectOf: REPRESENTATIVE_PRESS.flatMap((item) =>
+      item.work?.role === "about"
+        ? [{ "@type": "Article", headline: item.work.name, url: item.work.url, datePublished: item.work.published, publisher: { "@type": "Organization", name: item.work.publisher } }]
+        : [],
+    ),
+  }
+}
+
+// 本人が書いた記事（外のサイトの寄稿と note）。書き手として、人物の項目を @id で指す。
+export function personWorkNodes() {
+  const contributed = REPRESENTATIVE_PRESS.flatMap((item) =>
+    item.work?.role === "by"
+      ? [{ "@type": "Article", headline: item.work.name, url: item.work.url, datePublished: item.work.published, inLanguage: "ja", author: { "@id": PERSON_ID }, publisher: { "@type": "Organization", name: item.work.publisher } }]
+      : [],
+  )
+  const notes = REPRESENTATIVE_NOTES.map((note) => ({ "@type": "BlogPosting", headline: note.title, url: note.url, datePublished: note.date, inLanguage: "ja", author: { "@id": PERSON_ID } }))
+  return [...contributed, ...notes]
+}
+
+// プロフィールのページ。ページの主題（mainEntity）は人物。
+export function profilePageNode({ path, name, description }: { path: string; name: string; description: string }) {
+  return {
+    "@type": "ProfilePage",
+    "@id": `${SITE_URL}${path}#webpage`,
+    url: `${SITE_URL}${path}`,
+    name,
+    description,
+    inLanguage: "ja",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": PERSON_ID },
+    mainEntity: { "@id": PERSON_ID },
+    primaryImageOfPage: { "@type": "ImageObject", url: `${SITE_URL}${REPRESENTATIVE.photo.src}`, width: REPRESENTATIVE.photo.width, height: REPRESENTATIVE.photo.height },
   }
 }
 

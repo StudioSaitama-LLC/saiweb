@@ -62,7 +62,14 @@ export default function CompanyPage() {
     { label: "商号", value: COMPANY.legalName },
     { label: "英文社名", value: COMPANY.legalNameEn },
     { label: "表記・よみ", value: `${COMPANY.name}（${COMPANY.nameReading}）／${COMPANY.nameEn}` },
-    { label: COMPANY.representative.title, value: `${COMPANY.representative.name}（${COMPANY.representative.nameEn}）` },
+    {
+      label: COMPANY.representative.title,
+      value: (
+        <a href={COMPANY.representative.path} className={linkClass}>
+          {COMPANY.representative.name}（{COMPANY.representative.nameReading}／{COMPANY.representative.nameEn}）
+        </a>
+      ),
+    },
     { label: "設立", value: COMPANY.foundingLabel },
     { label: COMPANY.headOffice.label, value: HEAD_OFFICE_LINE },
     {
