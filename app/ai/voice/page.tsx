@@ -101,7 +101,7 @@ export default function VoicePage() {
               <p>そのために、<span className="inline-block">声を貯めつづけてきた。</span></p>
             </div>
             <p className={`mt-8 ${BODY_TEXT}`}>
-              代表の加藤千晃は、2025年から日々の会話を録音し、文字にして貯めてきました。貯めた記録は整えて、AIが仕事の手がかりに使えるようにしています。声が仕事になるまでの道すじと、その先に見えてきたことを、図でたどります。
+              代表の<a href={COMPANY.representative.path} className="text-blue-700 underline underline-offset-4 hover:text-blue-800">{COMPANY.representative.name}</a>は、2025年から日々の会話を録音し、文字にして貯めてきました。貯めた記録は整えて、AIが仕事の手がかりに使えるようにしています。声が仕事になるまでの道すじと、その先に見えてきたことを、図でたどります。
             </p>
             <div className="mt-12 md:mt-16">
               <VoiceStages />

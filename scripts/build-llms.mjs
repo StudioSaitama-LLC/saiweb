@@ -91,7 +91,8 @@ async function main() {
     ["設立", yearMonth(org.foundingDate)],
     ["本店", addressLine(org.address)],
     [org.location?.name ?? "拠点", addressLine(org.location?.address)],
-    [person?.jobTitle ?? "代表", person?.name],
+    // 代表の行には、よみ・英字と、プロフィールのページの場所を添える。
+    [person?.jobTitle ?? "代表", person ? [person.name, person.alternateName ? `（${[].concat(person.alternateName).join("／")}）` : "", person.url ? ` ${person.url}` : ""].join("") : ""],
     ["法人番号", org.identifier?.value],
     ["連絡先", org.email],
     ["公式サイト", org.url],

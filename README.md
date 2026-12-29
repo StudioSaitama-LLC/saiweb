@@ -14,6 +14,7 @@
 | お知らせの一覧 | <https://studiosaitama.com/news/> |
 | ミズベクエストの紹介ページ（体験デモつき） | <https://studiosaitama.com/mizube-quest/> |
 | 会社概要・よくある質問 | <https://studiosaitama.com/company/> |
+| 代表のプロフィール | <https://studiosaitama.com/company/chiaki-kato/> |
 | 埼玉のAI、略してサイ | <https://studiosaitama.com/ai/>（`/aix/` から転送します） |
 | 声の記録（話したことをAIの手がかりにするまで） | <https://studiosaitama.com/ai/voice/> |
 | サイ坊（自社のAIエージェント）の紹介 | <https://studiosaitama.com/ai/saibo/> |
@@ -35,6 +36,7 @@
 | `app/` | ページ（トップ・`projects/`・`projects/[slug]/`・`projects/botsu/`・`projects/wazao-ippon/log/`・`news/`・`news/[slug]/`・`company/`・`ai/`・`ai/voice/`・`ai/saibo/`・`ai/lab/`・`ai/trials/`・`zukan/`・`rakugaki/`・404）、共通のレイアウト、アイコン |
 | `components/` | 各節の部品（ナビ・フッター・3D の表示など） |
 | `lib/site.ts` | サイトに載せる会社の事実の正本。題名・説明・構造化データ・会社概要はここから読みます |
+| `lib/people.ts` | 代表のプロフィールの正本（名前とよみ・経歴・これまでの活動・取材と寄稿と登壇・本人のアカウント）。プロフィールのページ（`/company/chiaki-kato/`）と人物の構造化データはここから読みます。公開済みの事実だけを書き、出どころの無い年は書きません。写真の原本はこのリポに置かず、社内の素材置き場にあります |
 | `lib/contact.ts` | お問い合わせのフォームへのリンクと、フォームの件名に先に入れておく言葉 |
 | `lib/projects.ts` | 取り組みのデータの正本。トップの PROJECTS、一覧、個別のページ、構造化データはここから読みます |
 | `lib/news.ts` | お知らせのデータの型と、配信済みのプレスリリース。トップの NEWS・`/news/`・フィード（`/feed.json`・`/feed.xml`）はここから読みます |
