@@ -8,6 +8,7 @@ import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
 import ProjectDiagram from "@/components/project-diagrams"
+import RelatedKangae from "@/components/related-kangae"
 import { SaiboPose, SaiboWave } from "@/components/saibo-figure"
 import { AiTabs } from "@/components/section-tabs"
 import StepLog from "@/components/step-log"
@@ -258,6 +259,8 @@ export default function SaiboPage() {
             「自分たちの会社にも、こういうAIがいてほしい」というご相談も受け付けています。何を任せて、どの会話に入り、何を覚えてもらうのかを、その会社に合わせて一緒に考えます。
           </p>
         </StorySection>
+
+        <RelatedKangae actId="saibo" />
 
         <AiMore current={PATH} />
 

@@ -28,6 +28,8 @@ export const REPRESENTATIVE = {
   career: ["株式会社NTTデータ（大規模システムの開発）", "株式会社ハコスコ（開発部長、プロダクトマネージャー）", `${COMPANY.legalName}（${COMPANY.foundingLabel}〜）`],
   work: "AIの導入とAIエージェントの設計、システムとプロダクトの開発、和竿のブランドの運営",
   fishing: "渓流のトラウト",
+  // 書いたこと、話したことを主題ごとに並べたページ（中身の正本は lib/kangae.ts）。
+  kangae: { path: `${COMPANY.representative.path}kangae/`, name: "考えの記録" },
   // 検索向けの項目に入れる「くわしいこと」。このサイトと WAZAO-IPPON のサイトに、本人の仕事として載っているもの。
   knowsAbout: ["和竿", "釣り文化", "AI導入設計", "AIエージェント設計", "システム開発", "プロダクトマネジメント", "XR・VR"],
   photo: { src: `${IMG}/chiaki-kato.webp`, width: 800, height: 1200, alt: "加藤千晃の顔写真。長い髪で、片方の目が髪に隠れている。白黒の写真" },

@@ -7,6 +7,8 @@ import PhotoGallery from "@/components/photo-gallery"
 import ZoomImage from "@/components/zoom-image"
 import Timeline from "@/components/timeline"
 import AutoPhrases from "@/components/auto-phrases"
+import RelatedKangae from "@/components/related-kangae"
+import { kangaeForProject } from "@/lib/kangae"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
@@ -118,6 +120,8 @@ export default async function ProjectPage({ params }: Params) {
   const showsActivities = project.slug !== "wazao-ippon" && Boolean(project.activities)
   // 「ほかの取り組み」は 6 件まで。選び方は lib/projects.ts の otherProjects。本文でもう写真つきで出した取り組みは外す。
   const others = otherProjects(project, showsActivities ? undefined : { shown: projectCardSlugs(project) })
+  // 代表の「考えの記録」に、この取り組みに関わる発言がある時は、そこへ戻るリンクを出す（自分たちから始めた取り組みだけ）。
+  const kangae = project.own ? kangaeForProject(project.slug) : undefined
   // この取り組みを「これまでの活動」に挙げている取り組み（生みの親）。
   const parents = PROJECTS.filter((p) => p.slug !== project.slug && p.activities?.some((a) => a.ref === project.slug))
   // 頭に出す、実物への入口（2 本まで）。entry が無ければ、関連リンクの先頭（url と urlLabel）を使う。
@@ -453,6 +457,8 @@ export default async function ProjectPage({ params }: Params) {
             ))}
           </div>
         ) : null}
+
+        {kangae ? <RelatedKangae actId={kangae.act.id} className="mt-16" /> : null}
 
         <section aria-labelledby={others.length > 0 ? "others-heading" : undefined} className="max-w-7xl mx-auto px-6 mt-20">
           {others.length > 0 ? (

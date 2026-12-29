@@ -9,6 +9,9 @@ export const WEBSITE_ID = `${SITE_URL}/#website`
 const LOGO_ID = `${SITE_URL}/#logo`
 // 代表（人物）の @id。プロフィールのページに人物の項目を置き、ほかのページからは @id で指す。
 export const PERSON_ID = `${SITE_URL}${COMPANY.representative.path}#person`
+// 代表の「考えの記録」のページと、その中の発言の一覧の @id。
+export const KANGAE_PAGE_ID = `${SITE_URL}${REPRESENTATIVE.kangae.path}#webpage`
+const KANGAE_LIST_ID = `${SITE_URL}${REPRESENTATIVE.kangae.path}#list`
 
 // 検索結果と AI の答えに出る題名と説明。社名の表記（カタカナ・英字）と「埼玉」「AI」を先頭寄りに置く。
 // 題名は、それだけ読んで何の会社かが分かる言い方にする。考え方（トップの最初の文と同じ）は説明に入れる。
@@ -279,11 +282,15 @@ export function personNode({ description }: { description: string }) {
     alumniOf: r.schools.map((name) => ({ "@type": name.endsWith("大学") ? "CollegeOrUniversity" : "EducationalOrganization", name })),
     knowsAbout: r.knowsAbout,
     sameAs: REPRESENTATIVE_ACCOUNTS.map((account) => account.url),
-    subjectOf: REPRESENTATIVE_PRESS.flatMap((item) =>
-      item.work?.role === "about"
-        ? [{ "@type": "Article", headline: item.work.name, url: item.work.url, datePublished: item.work.published, publisher: { "@type": "Organization", name: item.work.publisher } }]
-        : [],
-    ),
+    subjectOf: [
+      ...REPRESENTATIVE_PRESS.flatMap((item) =>
+        item.work?.role === "about"
+          ? [{ "@type": "Article", headline: item.work.name, url: item.work.url, datePublished: item.work.published, publisher: { "@type": "Organization", name: item.work.publisher } }]
+          : [],
+      ),
+      // 本人の書いたこと、話したことを集めたページ（中身は、そのページの項目にある）。
+      { "@type": "CollectionPage", "@id": KANGAE_PAGE_ID, url: `${SITE_URL}${r.kangae.path}`, name: `${r.name}の${r.kangae.name}` },
+    ],
   }
 }
 
@@ -312,6 +319,55 @@ export function profilePageNode({ path, name, description }: { path: string; nam
     mainEntity: { "@id": PERSON_ID },
     primaryImageOfPage: { "@type": "ImageObject", url: `${SITE_URL}${REPRESENTATIVE.photo.src}`, width: REPRESENTATIVE.photo.width, height: REPRESENTATIVE.photo.height },
   }
+}
+
+// 「考えの記録」のページ。ページの主題（about）は人物、主な中身（mainEntity）は発言の一覧。
+export function kangaePageNode({ name, description }: { name: string; description: string }) {
+  return {
+    ...webPageNode({ path: REPRESENTATIVE.kangae.path, name, description, type: "CollectionPage" }),
+    about: { "@id": PERSON_ID },
+    mainEntity: { "@id": KANGAE_LIST_ID },
+  }
+}
+
+// 発言 1 件を、検索向けの項目にするために要る物（正本は lib/kangae.ts。ページの側から渡す）。
+type KangaeQuote = {
+  anchor: string // ページの中の錨（"k044"）
+  text: readonly string[]
+  date: string // "2026-06-15"、"2024-08"、"2019"
+  spoken: boolean // 会話の記録から拾った発言
+  by: "person" | "company" // 本人の言葉か、会社の言葉として出した文か
+  themes: readonly string[] // 主題の名前
+  sourceHref?: string // 公開した文の、元のページ
+}
+
+// 発言の一覧と、発言 1 件ずつの項目。並びは、渡した順（ページに出す順）。
+// 本人の言葉は creator に人物を、会社の言葉として出した文は会社を指す。
+// 日付は、話した発言なら dateCreated、公開した文なら datePublished に、分かっている細かさのまま書く（無い日を足さない）。
+// 録音と文字起こしは公開していないので、isBasedOn に書くのは、公開した文の元のページだけ。
+export function kangaeQuoteNodes({ name, quotes }: { name: string; quotes: readonly KangaeQuote[] }) {
+  const base = `${SITE_URL}${REPRESENTATIVE.kangae.path}`
+  const idOf = (quote: KangaeQuote) => `${base}#${quote.anchor}`
+  const list = {
+    "@type": "ItemList",
+    "@id": KANGAE_LIST_ID,
+    name,
+    numberOfItems: quotes.length,
+    itemListElement: quotes.map((quote, index) => ({ "@type": "ListItem", position: index + 1, item: { "@id": idOf(quote) } })),
+  }
+  const items = quotes.map((quote) => ({
+    "@type": "Quotation",
+    "@id": idOf(quote),
+    url: idOf(quote),
+    text: quote.text.join("\n"),
+    inLanguage: "ja",
+    creator: { "@id": quote.by === "person" ? PERSON_ID : ORG_ID },
+    [quote.spoken ? "dateCreated" : "datePublished"]: quote.date,
+    keywords: quote.themes,
+    isPartOf: { "@id": KANGAE_PAGE_ID },
+    ...(quote.sourceHref ? { isBasedOn: quote.sourceHref.startsWith("http") ? quote.sourceHref : `${SITE_URL}${quote.sourceHref}` } : {}),
+  }))
+  return [list, ...items]
 }
 
 export function faqNode({ path, items }: { path: string; items: readonly { q: string; a: string }[] }) {

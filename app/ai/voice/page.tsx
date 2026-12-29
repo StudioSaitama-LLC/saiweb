@@ -6,6 +6,7 @@ import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
 import Phrases from "@/components/phrases"
 import ProjectDiagram from "@/components/project-diagrams"
+import RelatedKangae from "@/components/related-kangae"
 import { AiTabs } from "@/components/section-tabs"
 import { StoryIndex } from "@/components/story-parts"
 import StorySection, { BODY_TEXT } from "@/components/story-section"
@@ -205,6 +206,8 @@ export default function VoicePage() {
             ))}
           </ul>
         </section>
+
+        <RelatedKangae actId="voice" />
 
         <AiMore current={PATH} />
 
