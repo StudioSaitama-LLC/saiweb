@@ -53,7 +53,10 @@ export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESC
 const SECTIONS = KANGAE_THEMES.map((theme) => ({ theme, entries: kangaeByTheme(theme.id), also: kangaeAlsoInTheme(theme.id) }))
 
 // 取り組み。発言のある取り組みは、発言の抜き書きと並べる。発言の無い取り組みは、名前と説明だけを並べる。
-const ACTS = (KANGAE_ACTS as readonly KangaeAct[]).map((act) => ({ act, entries: kangaeByAct(act.id) }))
+const ACTS = KANGAE_ACTS.map((item) => {
+  const act: KangaeAct = item
+  return { act, entries: kangaeByAct(item.id) }
+})
 const ACTS_WITH = ACTS.filter(({ entries }) => entries.length > 0)
 // プロフィールは、このページの親で、頭のパンくずと終わりのリンクから行けるので、ここには並べない。
 const ACTS_WITHOUT = ACTS.filter(({ act, entries }) => entries.length === 0 && act.id !== "profile").map(({ act }) => act)
@@ -133,7 +136,7 @@ export default function KangaePage() {
             </ul>
 
             <p className={`mt-10 md:mt-12 ${BODY_TEXT}`}>
-              {FROM}年から{TO}年までの{KANGAE_COUNT}件を、{KANGAE_THEMES.length}の主題に分けました。ページの後ろでは、<a href="#activities" className={`whitespace-nowrap ${linkClass}`}>取り組みごと</a>にも引けます。
+              {FROM}年から{TO}年までの{KANGAE_COUNT}件を、{KANGAE_THEMES.length}の主題に分けました。主題の中は、古い順に並べています。ページの後ろでは、<a href="#activities" className={`whitespace-nowrap ${linkClass}`}>取り組みごと</a>にも引けます。
             </p>
             <nav aria-label="主題の一覧" className="mt-5 max-w-4xl">
               <ol role="list" className="grid grid-cols-1 gap-x-10 border-t border-blue-500/25 sm:grid-cols-2 sm:border-t-0">

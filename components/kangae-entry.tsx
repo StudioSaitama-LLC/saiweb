@@ -13,7 +13,7 @@ export default function KangaeEntryItem({ entry }: { entry: KangaeEntry }) {
   const no = kangaeNo(entry.id)
   // 出どころのリンクと同じページを指す取り組みは、「関連」に重ねて出さない（同じ名前のリンクが 2 つ並ぶため）。
   const sourceHref = entry.kind === "published" ? entry.source.href : undefined
-  const acts = KANGAE_ACTS.filter((act) => (entry.acts as readonly string[] | undefined)?.includes(act.id) && act.href !== sourceHref)
+  const acts = KANGAE_ACTS.filter((act) => entry.acts?.includes(act.id) && act.href !== sourceHref)
   const also = entry.alsoThemes ?? []
   return (
     <li className="border-b border-blue-500/25">
@@ -22,7 +22,7 @@ export default function KangaeEntryItem({ entry }: { entry: KangaeEntry }) {
           <time dateTime={entry.date} className="japanese-text md:block">{kangaeDateLabel(entry.date)}</time>
           <span className="md:block">{entry.kind === "spoken" ? "会話の記録から" : "公開した文から"}</span>
           {/* 見た目と行の高さは変えずに、押せる高さだけを上下に広げる（透明な面）。 */}
-          <a href={`#${anchor}`} aria-label={`${no}（この発言へのリンク）`} className="relative text-[13px] text-slate-500 hover:text-blue-700 hover:underline after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] md:inline-block">{no}</a>
+          <a href={`#${anchor}`} aria-label={`${no}（この発言へのリンク）`} className="relative text-[13px] text-slate-600 hover:text-blue-700 hover:underline after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] md:inline-block">{no}</a>
         </h3>
         <div className="max-w-[40em]">
           <blockquote cite={entry.kind === "published" ? entry.source.href : undefined} className="space-y-3 font-japanese font-normal text-[17px] leading-[1.85] text-slate-900 [line-break:strict] md:text-[18px]">
@@ -41,9 +41,9 @@ export default function KangaeEntryItem({ entry }: { entry: KangaeEntry }) {
           </p>
           {entry.note ? <p className={`mt-1 ${SMALL_TEXT}`}>{entry.note}</p> : null}
           {also.length > 0 || acts.length > 0 ? (
-            <div className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-japanese text-[14px] font-normal leading-[1.75] text-slate-600">
-              <span>関連</span>
-              <ul role="list" className="contents">
+            <div className="mt-3 flex items-baseline gap-x-4 font-japanese text-[14px] font-normal leading-[1.75] text-slate-600">
+              <span className="shrink-0">関連</span>
+              <ul role="list" className="flex min-w-0 flex-wrap gap-x-4 gap-y-1">
               {also.map((id) => (
                 <li key={id}>
                   <span className="sr-only">ほかに関わる主題: </span>

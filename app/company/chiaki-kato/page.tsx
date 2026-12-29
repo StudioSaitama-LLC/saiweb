@@ -7,7 +7,7 @@ import JsonLd from "@/components/json-ld"
 import Navbar from "@/components/navbar"
 import SubpageHeader from "@/components/subpage-header"
 import Timeline from "@/components/timeline"
-import { KANGAE_COUNT, KANGAE_LEAD, KANGAE_THEMES, kangaeHref } from "@/lib/kangae"
+import { KANGAE_COUNT, KANGAE_LEAD, KANGAE_THEMES, kangaeHref, kangaeTheme } from "@/lib/kangae"
 import { REPRESENTATIVE as R, REPRESENTATIVE_ACCOUNTS, REPRESENTATIVE_CHANNELS, REPRESENTATIVE_LOG, REPRESENTATIVE_NOTES, REPRESENTATIVE_PRESS } from "@/lib/people"
 import { breadcrumbNode, organizationNode, pageMetadata, personNode, personWorkNodes, profilePageNode, websiteNode } from "@/lib/seo"
 import { COMPANY } from "@/lib/site"
@@ -143,7 +143,7 @@ export default function ChiakiKatoPage() {
         <section id="kangae" aria-labelledby="kangae-heading" className={sectionClass}>
           <h2 id="kangae-heading" className={headingClass}>考えていること</h2>
           <p className={`mt-6 ${bodyClass}`}>
-            書いたこと、話したことを、「{KANGAE_THEMES[0].name}」「{KANGAE_THEMES[5].name}」「{KANGAE_THEMES[6].name}」など、{KANGAE_THEMES.length}の主題に分けて並べています。いま{KANGAE_COUNT}件あります。
+            書いたこと、話したことを、「{kangaeTheme("muda").name}」「{kangaeTheme("ai").name}」「{kangaeTheme("work").name}」など、{KANGAE_THEMES.length}の主題に分けて並べています。いま{KANGAE_COUNT}件あります。
           </p>
           <ul role="list" className="mt-8 max-w-[46em] space-y-5 border-l-2 border-blue-500/40 pl-5 md:pl-7">
             {KANGAE_LEAD.map((lead) => (

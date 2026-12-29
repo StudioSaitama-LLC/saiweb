@@ -10,6 +10,7 @@
 // date は、分かっている細かさまで書く（"2026-06-15"、月までなら "2024-08"、年だけなら "2019"）。画面では date の順に並べる。
 // theme は、その発言を載せる主題（1 つ）。alsoThemes は、ほかに関わる主題（その主題の節から、リンクで引ける）。
 import { REPRESENTATIVE } from "./people"
+import { projectBySlug } from "./projects"
 
 export const KANGAE_PATH = REPRESENTATIVE.kangae.path
 export const KANGAE_NAME = REPRESENTATIVE.kangae.name
@@ -768,21 +769,53 @@ const ENTRIES: readonly KangaeEntry[] = [
   },
 ]
 
+// 外した発言の番号（欠番）。後から同じ番号を別の発言に使わない（前に渡したリンクが、別の発言を指してしまうため）。
+const RETIRED: readonly number[] = [37]
+// ページの中で、主題のほかに使っている錨。主題の id を、これと同じにしない（発言は k001、取り組みは act-… を使う）。
+const RESERVED_ANCHORS = ["main", "activities", "about"]
+
 // データの確かめ。食い違いがあれば、組み立て（build）がここで止まる。
+// 組み立ては型の誤りでは止まらない設定なので、番号・日付・主題や取り組みの参照の食い違いは、ここで確かめる。
 function check(entries: readonly KangaeEntry[]) {
+  const fail = (message: string): never => {
+    throw new Error(`考えの記録: ${message}`)
+  }
+  const unique = (values: readonly (string | number)[]) => new Set(values).size === values.length
+  const themeIds: readonly string[] = KANGAE_THEMES.map((t) => t.id)
+  const acts: readonly KangaeAct[] = KANGAE_ACTS
+  const actIds = acts.map((a) => a.id)
+  if (!unique(themeIds)) fail("主題の id が重なっている")
+  if (!unique(actIds)) fail("取り組みの id が重なっている")
+  for (const id of themeIds) {
+    if (RESERVED_ANCHORS.includes(id) || /^k\d+$/.test(id) || id.startsWith("act-")) fail(`主題の id が、ページの中のほかの錨と重なる（${id}）`)
+  }
+  if (!unique(acts.flatMap((a) => (a.projectSlug ? [a.projectSlug] : [])))) fail("取り組みの projectSlug が重なっている")
+  for (const a of acts) {
+    if (!a.projectSlug) continue
+    if (a.href !== `/projects/${a.projectSlug}/`) fail(`取り組みの projectSlug と href が合わない（${a.id}）`)
+    // 発言へ戻るリンクは、自分たちから始めた取り組みのページにだけ出す（取引先の案件のページには出さない）。
+    if (!projectBySlug(a.projectSlug)?.own) fail(`取り組みの projectSlug が、自分たちから始めた取り組みのページを指していない（${a.id}）`)
+  }
   const seen = new Set<number>()
   for (const e of entries) {
-    if (!Number.isInteger(e.id) || e.id < 1 || seen.has(e.id)) throw new Error(`考えの記録: 番号が重なっているか、正しくない（${e.id}）`)
+    if (!Number.isInteger(e.id) || e.id < 1 || seen.has(e.id)) fail(`番号が重なっているか、正しくない（${e.id}）`)
+    if (RETIRED.includes(e.id)) fail(`欠番にした番号を使っている（No.${e.id}）`)
     seen.add(e.id)
     const m = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(e.date)
-    const month = m?.[2] ? Number(m[2]) : 1
-    const day = m?.[3] ? Number(m[3]) : 1
-    if (!m || month < 1 || month > 12 || day < 1 || day > 31) throw new Error(`考えの記録: 日付が正しくない（No.${e.id} ${e.date}）`)
-    if (e.alsoThemes?.includes(e.theme) || new Set(e.alsoThemes).size !== (e.alsoThemes?.length ?? 0)) throw new Error(`考えの記録: 主題が重なっている（No.${e.id}）`)
+    const [year, month, day] = m ? [Number(m[1]), m[2] ? Number(m[2]) : 1, m[3] ? Number(m[3]) : 1] : [0, 0, 0]
+    // その年月に無い日（2月30日など）は、Date が次の月へ送るので、年月日がそのまま返るかで見分ける。
+    const real = new Date(Date.UTC(year, month - 1, day))
+    if (!m || year < 1900 || real.getUTCFullYear() !== year || real.getUTCMonth() !== month - 1 || real.getUTCDate() !== day) fail(`日付が正しくない（No.${e.id} ${e.date}）`)
+    if (!themeIds.includes(e.theme)) fail(`主題が無い（No.${e.id} ${e.theme}）`)
+    const also: readonly string[] = e.alsoThemes ?? []
+    if (also.includes(e.theme) || !unique(also) || also.some((id) => !themeIds.includes(id))) fail(`ほかに関わる主題が、重なっているか、無い（No.${e.id}）`)
+    const used: readonly string[] = e.acts ?? []
+    if (!unique(used) || used.some((id) => !actIds.includes(id))) fail(`取り組みが、重なっているか、無い（No.${e.id}）`)
+    if (e.text.some((t) => t.trim() === "")) fail(`文が空（No.${e.id}）`)
   }
   for (const lead of KANGAE_LEAD) {
     const e = entries.find((x) => x.id === lead.id)
-    if (!e || !e.text.join("").includes(lead.text)) throw new Error(`考えの記録: 頭に出す言葉が、発言の文と合わない（No.${lead.id}）`)
+    if (lead.text.trim() === "" || !e || !e.text.join("").includes(lead.text)) fail(`頭に出す言葉が、発言の文と合わない（No.${lead.id}）`)
   }
   return entries
 }
@@ -811,7 +844,7 @@ export const kangaeByTheme = (themeId: KangaeThemeId) => KANGAE_ENTRIES.filter((
 // ほかの主題の節に載っていて、その主題にも関わる発言。
 export const kangaeAlsoInTheme = (themeId: KangaeThemeId) => KANGAE_ENTRIES.filter((e) => e.alsoThemes?.includes(themeId))
 // 取り組みに関わる発言。
-export const kangaeByAct = (actId: string) => KANGAE_ENTRIES.filter((e) => (e.acts as readonly string[] | undefined)?.includes(actId))
+export const kangaeByAct = (actId: KangaeActId) => KANGAE_ENTRIES.filter((e) => e.acts?.includes(actId))
 // 取り組みの個別のページ（slug）に関わる取り組みと、その発言。無ければ undefined。
 export function kangaeForProject(slug: string) {
   const act = KANGAE_ACTS.find((a) => "projectSlug" in a && a.projectSlug === slug)
