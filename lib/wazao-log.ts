@@ -70,7 +70,7 @@ export const WAZAO_LOG: WazaoYear[] = [
       { id: "2022-museum", date: "2022.7.17", kind: "教室", head: "博物館の催しで、和竿づくりの実演を配信", place: "埼玉県立歴史と民俗の博物館" },
       { id: "2022-kit", date: "2022.8.7", kind: "商品", head: "家で竹の釣り竿をつくれる「おうちで竹竿キット」を売り出す", text: "2021年から、川口の和竿の組合の事業として、竿づくりのキットと教材の動画をつくってきました。キットには、穂先と手元の2本を継いでつくる竿の材料一式と、写真つきの手順書が入っています。つくり方は、工程ごとの動画でも見られます。" },
       { id: "2022-hokkaido", date: "2022.9", kind: "釣り行", head: "秋の北海道へ、3回目の旅", text: "根室、知床、標津、帯広で、トラウトや鮭を和竿で狙いました。", place: "北海道", image: ph("2022-hokkaido", "北海道の渓流と、リールを付けた和竿") },
-      { id: "2022-furuyama", date: "2022.10.11", kind: "訪問", head: "千葉の、古山さんの食堂で過ごす夜", text: "僕らが「シーバス釣りのレジェンド」と呼ぶ古山さんの食堂へ。壁ぎわには何十本もの竿が立てかけてあり、道具箱には頭の赤いルアーが並んでいました。10月30日と、翌年の2月1日にも訪ねています。", place: "千葉県", links: site("editorials/furuyama-seabass") },
+      { id: "2022-furuyama", date: "2022.10.11", kind: "訪問", head: "千葉の、古山さんの食堂で過ごす夜", text: "僕らが「シーバス釣りのレジェンド」と呼ぶ古山さんの食堂で、卓を囲んで食事をしました。10月30日の夜には、壁ぎわに何十本もの竿が立てかけてあり、翌年の2月1日の夜には、道具箱に頭の赤いルアーが並んでいました。", place: "千葉県", links: site("editorials/furuyama-seabass") },
       { id: "2022-koshiki", date: "2022.11.4–6", kind: "釣り行", head: "甑島で、枕崎の餌木を使う", text: "高速船で甑島へ渡り、夜の海で、枕崎の工房の親方から授かった餌木を使いました。イカは、餌木の腰に抱きついていました。", place: "鹿児島県・甑島", links: site("editorials/satsuma-egi-bonotsu-2022"), image: ph("2022-koshiki", "濡れたコンクリートの上の、イカと緑の餌木") },
       { id: "2022-classic", date: "2022.11.10", kind: "発信", head: "「クラシックをおもちゃのように」", text: "伝統を、身近な遊びとして扱う。その考えを投稿に書きました。" },
       { id: "2022-tanbo", date: "2022.12", kind: "発信", head: "連載「#和製釣具探訪」", text: "鹿児島の餌木の起源と形を、日本語と英語で紹介し続けました。", image: ph("2022-trays", "箱に並んだ、色とりどりの餌木") },
@@ -138,7 +138,7 @@ export const WAZAO_LOG: WazaoYear[] = [
       { id: "2024-resistance", date: "2024.8.10", kind: "商品", head: "2024 SUMMER COLLECTION「レジスタンス」", text: "1950〜70年代につくられて眠っていた、のべ竿を直した一点物です。9月には「IPPON DEADSTOCK 70's」も出しました。", links: pr("11"), image: ph("2024-resistance", "直して仕上げた、レジスタンスののべ竿") },
       { id: "2024-wwd", date: "2024.8.19", kind: "掲載", head: "WWDJAPANの読者プレゼント", text: "ファッションのサイトで、レジスタンスの和竿を2名に贈る企画が載りました。", links: site("editorials/wwd-present"), image: ph("2024-wwd", "黒い背景に置いた和竿と、添えた手") },
       { id: "2024-hokkaido", date: "2024.9", kind: "開発", head: "秋の北海道へ、5回目の旅。18日間で5種類の竹を試す", text: "知床、根室、札幌を回り、渓流ルアー用の竿の素材を比べました。この時の試作では、布袋竹と高野竹は折れ、矢竹がいちばん安定していました。", place: "北海道", links: [...site("editorials/shall-we-dance-salmon-part-a", "公式サイトの記事（Part A）"), ...site("editorials/shall-we-dance-salmon-part-b", "Part B"), ...site("editorials/shall-we-dance-salmon-interlude", "幕間"), ...site("editorials/shall-we-dance-salmon-part-c", "Part C")], image: ph("2024-hokkaido", "網に入ったトラウトと、和竿の先") },
-      { id: "2024-kii", date: "2024.11.3–6", kind: "訪問", head: "紀伊半島を回る。鳥羽の海の博物館から、串本へ", text: "大阪へ行くつもりで関東を出て、気づけば紀伊半島を回っていました。鳥羽市立海の博物館で、海女の魔よけの印や、お札の入った釣道具箱、エギの展示を見ています。串本では、堤防からイカ釣りもしました。", place: "三重県・和歌山県", links: site("editorials/kii-peninsula-2024") },
+      { id: "2024-kii", date: "2024.11.3–6", kind: "訪問", head: "紀伊半島を回る。鳥羽の海の博物館から、串本へ", text: "大阪へ行くつもりで関東を出て、気づけば紀伊半島を回っていました。鳥羽市立海の博物館で、海女の魔よけの印や、お札の入った釣道具箱、エギの展示を見ています。11月6日の夜明けは、串本の海辺にいました。旅のあいだには、堤防からイカ釣りにも出ています。", place: "三重県・和歌山県", links: site("editorials/kii-peninsula-2024") },
     ],
   },
   {
