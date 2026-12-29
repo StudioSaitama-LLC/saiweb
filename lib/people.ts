@@ -21,6 +21,8 @@ export const REPRESENTATIVE = {
   // 検索で使われる書き方（姓と名のあいだの空白、姓名の順が逆の英字）。
   alternateNames: ["加藤 千晃", "かとう ちあき", "Kato Chiaki"],
   roles: [`${COMPANY.legalName} ${COMPANY.representative.title}`, "WAZAO-IPPON 代表"],
+  // プロフィールの表に出す肩書き。「テクニカルディレクター」は、会社概要のメンバーの欄（TECHNICAL DIRECTOR）と同じ。
+  titles: [`${COMPANY.legalName} ${COMPANY.representative.title}・テクニカルディレクター`, "WAZAO-IPPON 代表"],
   from: "埼玉県",
   schools: ["栄東中学・高等学校", "慶應義塾大学"],
   career: ["株式会社NTTデータ（大規模システムの開発）", "株式会社ハコスコ（開発部長、プロダクトマネージャー）", `${COMPANY.legalName}（${COMPANY.foundingLabel}〜）`],
@@ -65,7 +67,7 @@ export const REPRESENTATIVE_LOG: TimelineItem[] = [
   },
   {
     date: "2022.1", kind: "出展", head: "釣りフェスティバルに、初めて出展",
-    text: "トラウトルアー用の和竿を紹介しました。この年から毎年、WAZAO-IPPONのブースを出しています。",
+    text: "トラウトルアー用の和竿を紹介しました。この年はオンラインでの開催で、2023年からは毎年、会場にWAZAO-IPPONのブースを出しています。",
     links: [{ label: "活動の記録（2022年）", href: "/projects/wazao-ippon/log/#y2022" }],
   },
   {
@@ -113,7 +115,7 @@ export const REPRESENTATIVE_PRESS: PressItem[] = [
   {
     date: "2019.11–2020.2", kind: "テレビ", head: "ツカノマノスゴイサウナが、テレビのニュース番組で紹介される",
     text: "日本テレビの「news zero」（2019年11月20日）のほか、NHKとテレビ朝日のニュース番組でも取り上げられました。",
-    links: [{ label: "ツカノマノスゴイサウナ", href: "/projects/tsukanoma-no-sugoi-sauna/" }, { label: "サイタマのポテンシャルと起業（会社のnote）", href: "https://note.com/studiosaitama/n/n852919bf1531" }],
+    links: [{ label: "ツカノマノスゴイサウナ", href: "/projects/tsukanoma-no-sugoi-sauna/" }, { label: "代表が会社のnoteに書いた記事「サイタマのポテンシャルと起業」", href: "https://note.com/studiosaitama/n/n852919bf1531" }],
   },
   {
     date: "2021.1.22", kind: "掲載", head: "AXISのWebマガジン「日本伝統の釣りスタイルを味わえる 竹を素材とする「和竿」」",

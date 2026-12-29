@@ -51,8 +51,9 @@ export default function ChiakiKatoPage() {
       label: "肩書き",
       value: (
         <ul className="space-y-1">
-          <li>{COMPANY.legalName} {COMPANY.representative.title}・テクニカルディレクター</li>
-          <li>WAZAO-IPPON 代表</li>
+          {R.titles.map((title) => (
+            <li key={title}>{title}</li>
+          ))}
         </ul>
       ),
     },
