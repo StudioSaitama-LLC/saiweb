@@ -133,7 +133,7 @@ export const WAZAO_LOG: WazaoYear[] = [
     year: "2024",
     head: "眠っていた竿を、直して出す",
     headBreak: "眠っていた/竿を、/直して出す",
-    text: "デッドストックの和竿を直した「レジスタンス」を発表しました。北海道では18日間かけて5種類の竹を試し、渓流ルアー用の竿を仕上げていきます。",
+    text: "デッドストックの和竿を直した「レジスタンス」を発表しました。北海道では18日間かけて4種類の竹を試し、渓流ルアー用の竿を仕上げていきます。",
     cover: cover("2024", "川の中の苔むした岩に立てかけた和竿"),
     items: [
       { id: "2024-flag", date: "2024.1", kind: "発信", head: "「釣りは手段で、和竿は旗。」", text: "自分たちが何をしているのかを、公式サイトに書きました。", links: site("editorials/about-wazao-ippon") },
@@ -145,7 +145,7 @@ export const WAZAO_LOG: WazaoYear[] = [
       { id: "2024-north", date: "2024.7.31", kind: "掲載", head: "『North Angler's』2024年7月号", text: "北海道の釣り人の連載で、和竿での釣りが紹介されました。" },
       { id: "2024-resistance", date: "2024.8.10", kind: "商品", head: "2024 SUMMER COLLECTION「レジスタンス」", text: "1950〜70年代につくられて眠っていた、のべ竿を直した一点物です。9月には、このうち「IPPON DEADSTOCK 70's」の3本を、Instagramで1本ずつ紹介しました。", links: [...pr("11"), ...site("editorials/deadstock-record", "公式サイトの記事（デッドストックの一年半）")], image: ph("2024-resistance", "直して仕上げた、レジスタンスののべ竿") },
       { id: "2024-wwd", date: "2024.8.19", kind: "掲載", head: "WWDJAPANの読者プレゼント", text: "ファッションのサイトで、レジスタンスの和竿を2名に贈る企画が載りました。", links: site("editorials/wwd-present"), image: ph("2024-wwd", "黒い背景に置いた和竿と、添えた手") },
-      { id: "2024-hokkaido", date: "2024.9", kind: "開発", head: "秋の北海道へ、5回目の旅。18日間で5種類の竹を試す", text: "知床、根室、札幌を回り、渓流ルアー用の竿の素材を比べました。この時の試作では、布袋竹と高野竹は折れ、矢竹がいちばん安定していました。", place: "北海道", links: [...site("editorials/shall-we-dance-salmon-part-a", "公式サイトの記事（Part A）"), ...site("editorials/shall-we-dance-salmon-part-b", "Part B"), ...site("editorials/shall-we-dance-salmon-interlude", "幕間"), ...site("editorials/shall-we-dance-salmon-part-c", "Part C")], image: ph("2024-hokkaido", "網に入ったトラウトと、和竿の先") },
+      { id: "2024-hokkaido", date: "2024.9", kind: "開発", head: "秋の北海道へ、5回目の旅。18日間で4種類の竹を試す", text: "知床、根室、札幌を回り、渓流ルアー用の竿の素材を比べました。この時の試作では、布袋竹と高野竹は折れ、矢竹がいちばん安定していました。", place: "北海道", links: [...site("editorials/shall-we-dance-salmon-part-a", "公式サイトの記事（Part A）"), ...site("editorials/shall-we-dance-salmon-part-b", "Part B"), ...site("editorials/shall-we-dance-salmon-interlude", "幕間"), ...site("editorials/shall-we-dance-salmon-part-c", "Part C")], image: ph("2024-hokkaido", "網に入ったトラウトと、和竿の先") },
       { id: "2024-kii", date: "2024.11.3–6", kind: "訪問", head: "紀伊半島を回る。鳥羽の海の博物館から、串本へ", text: "大阪へ行くつもりで関東を出て、気づけば紀伊半島を回っていました。鳥羽市立海の博物館で、海女の魔よけの印や、お札の入った釣道具箱、エギの展示を見ています。11月6日の夜明けは、串本の海辺にいました。旅のあいだには、堤防からイカ釣りにも出ています。", place: "三重県・和歌山県", links: site("editorials/kii-peninsula-2024") },
     ],
   },
