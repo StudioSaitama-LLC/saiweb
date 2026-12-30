@@ -12,6 +12,10 @@ export type WazaoYear = { year: string; head: string; headBreak?: string; text: 
 const IMG = "/images/wazao-log"
 const ph = (name: string, alt: string) => ({ src: `${IMG}/${name}.webp`, alt, width: 640, height: 480 })
 const cover = (name: string, alt: string) => ({ src: `${IMG}/cover-${name}.webp`, alt, width: 1200, height: 750 })
+// 動画は重いので、このリポには入れず、公式サイトの写真と同じ置き場から流す。1 つの話に、横長（-film）と縦長（-reel）の 2 本。
+// 差し替える時は、同じ名前で上書きせず、番号を上げた新しいファイルを置いて、ここの番号を替える（見た人の手元に、古い動画が残るため）。
+const VIDEO = "https://pub-197a2129a35c40e8ab8fb64a949e43e6.r2.dev/videos/wazao-log"
+const film = (name: string, no: number) => ({ wide: `${VIDEO}/${name}-film-${no}.mp4`, tall: `${VIDEO}/${name}-reel-${no}.mp4` })
 const site = (slug: string, label = "公式サイトの記事") => [{ label, href: `https://wazao-ippon.com/${slug}` }]
 const pr = (no: string) => [{ label: "プレスリリース", href: `https://prtimes.jp/main/html/rd/p/0000000${no}.000056466.html` }]
 
@@ -62,7 +66,7 @@ export const WAZAO_LOG: WazaoYear[] = [
       { id: "2022-fes", date: "2022.1.21–23", kind: "出展", head: "釣りフェスティバル2022に初めて出展", text: "トラウトルアー用の和竿を「釣りの情緒を解放するIPPON」として紹介しました。", place: "オンライン開催" },
       { id: "2022-egi-feb", date: "2022.2.19–20", kind: "訪問", head: "枕崎の餌木の工房と、坊津の資料館へ", text: "薩摩烏賊餌木の工房「山神工房」で、餌木の形に木を削るところを見せてもらいました。翌日は坊津歴史資料センター輝津館で、昔の餌木の展示を見ています。", place: "鹿児島県枕崎市・南さつま市", links: site("editorials/satsuma-egi-bonotsu-2022"), image: ph("2022-egi-box", "「枕崎烏賊餌木」と書かれた木箱と、布を巻いた餌木") },
       { id: "2022-kurokawa", date: "2022.3.4", kind: "訪問", head: "福岡の和竿工房を訪ねる", text: "九州を回る旅の初日に、和竿工房（くろかわ）へ。塗りの竿が並び、竹の束が立つ部屋で、竿を曲げて見せてもらいました。", place: "福岡県", links: site("editorials/kurokawa-rod-fukuoka-2022"), image: ph("2022-kurokawa", "黒く塗った竿に、筆で入った「くろかわ作」の銘") },
-      { id: "2022-egi", date: "2022.3.8", kind: "訪問", head: "枕崎の餌木の職人を、もう一度訪ねる", text: "2月に続いて、薩摩烏賊餌木の工房「山神工房」へ。木を削り、色を重ねるところを見せてもらいました。", place: "鹿児島県枕崎市", links: [{ label: "代表が書いた記事（BRUTUS.jp）", href: "https://brutus.jp/post-200491/" }], image: ph("2022-egi", "削った木の餌木を手に持つ職人の手元") },
+      { id: "2022-egi", date: "2022.3.8", kind: "訪問", head: "枕崎の餌木の職人を、もう一度訪ねる", text: "2月に続いて、薩摩烏賊餌木の工房「山神工房」へ。木を削り、色を重ねるところを見せてもらいました。", place: "鹿児島県枕崎市", links: [{ label: "代表が書いた記事（BRUTUS.jp）", href: "https://brutus.jp/post-200491/" }], image: ph("2022-egi", "削った木の餌木を手に持つ職人の手元"), video: { title: "枕崎の餌木の職人を訪ねる", note: "2022年2月と3月の訪問から", alt: "小刀で木を削り、餌木の形を出す手元", poster: `${IMG}/2022-egi-video.webp`, seconds: 69, ...film("egi-makurazaki", 1) } },
       { id: "2022-egi-sale", date: "2022.3.26", kind: "商品", head: "枕崎の餌木の販売を知らせる", text: "工房から届いた餌木を、WAZAO-IPPONで販売すると知らせました。" },
       { id: "2022-tulala", date: "2022.5", kind: "協働", head: "ロッドメーカーのTULALAとの交流が始まる", text: "一緒に釣りに出かけ、催しにも出るようになりました。" },
       { id: "2022-14peaks", date: "2022.5.28–29", kind: "出展", head: "西湖のキャンプの催しに、合同ブースで出る", text: "登山家が中心になって開いた「14PEAKS HIMALAYA CAMP & DAY」に、ロッドメーカーのTULALAと同じブースで出ました。湖のほとりのブースに、竹の竿が並びました。", place: "山梨県富士河口湖町・西湖", links: site("editorials/himalaya-camp-saiko-2022") },

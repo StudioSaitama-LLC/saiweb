@@ -3,6 +3,7 @@ import AutoPhrases from "@/components/auto-phrases"
 import CornerMark from "@/components/corner-mark"
 import ExternalLink from "@/components/external-link"
 import { ZoomGroup, ZoomTile } from "@/components/image-dialog"
+import VideoTile, { type Video } from "@/components/video-tile"
 
 export type TimelineItem = {
   date: string // 画面に出す日付（例 "2019.11.1"）
@@ -12,6 +13,7 @@ export type TimelineItem = {
   place?: string
   links?: { label: string; href: string }[]
   image?: { src: string; alt: string; width: number; height: number }
+  video?: Video // 文とリンクの下に置く動画。押すと、大きな窓で流れる
 }
 
 const LINK_CLASS = "inline-flex min-h-[32px] items-center japanese-text text-[14px] text-blue-600 underline underline-offset-4 hover:text-blue-700 [word-break:auto-phrase]"
@@ -70,6 +72,8 @@ export default function Timeline<T extends TimelineItem>({ items, className = "m
                   })}
                 </ul>
               ) : null}
+              {/* 行全体が押せる件でも、動画は別に押せるように、広げた面より前に出す。 */}
+              {item.video ? <VideoTile video={item.video} className={`mt-4 max-w-[440px] ${rowHref ? "z-20" : ""}`} /> : null}
               {render?.(item)}
             </div>
             {/* 写真の箱は、行の高さに伸ばさない（伸びると、右下の印が写真の外へ落ちる）。 */}
