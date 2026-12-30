@@ -10,7 +10,7 @@ import MembersSection from "@/components/members-section"
 import { StoryIndex } from "@/components/story-parts"
 import SubpageHeader from "@/components/subpage-header"
 import WordHistory from "@/components/word-history"
-import { COMPANY, HEAD_OFFICE_LINE, OFFICE_ADDRESS_LINE, OFFICIAL_PROFILES, SERVICES } from "@/lib/site"
+import { COMPANY, HEAD_OFFICE_LINE, OFFICE_ADDRESS_LINE, OFFICIAL_PROFILES, SECURITY_POLICY, SERVICES } from "@/lib/site"
 import { breadcrumbNode, faqNode, organizationNode, pageMetadata, webPageNode, websiteNode } from "@/lib/seo"
 
 const PATH = "/company/"
@@ -126,6 +126,14 @@ export default function CompanyPage() {
             </li>
           ))}
         </ul>
+      ),
+    },
+    {
+      label: "情報セキュリティ",
+      value: (
+        <a href={SECURITY_POLICY.path} className={linkClass}>
+          {SECURITY_POLICY.name}
+        </a>
       ),
     },
   ]
