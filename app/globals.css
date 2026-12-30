@@ -825,6 +825,13 @@ body {
   overflow: hidden;
   border-radius: 16px;
 }
+/* 動画の窓（components/video-tile.tsx）。下の行（64px）を除いた高さに、動画の全体が収まる幅にする。 */
+.video-dialog[data-shape="wide"] { width: min(94vw, 1280px, calc((92svh - 64px) * 16 / 9)); }
+.video-dialog[data-shape="tall"] { width: min(94vw, calc((92svh - 64px) * 9 / 16)); }
+.video-dialog[data-shape="wide"] video { aspect-ratio: 16 / 9; }
+.video-dialog[data-shape="tall"] video { aspect-ratio: 9 / 16; }
+/* 全画面では、画面の形が動画と違っても、端の字幕を切らない。 */
+.video-dialog video:fullscreen { object-fit: contain; }
 .doodle-dialog::backdrop {
   background: rgb(15 23 42 / 0.78);
 }
