@@ -1,11 +1,12 @@
 import React from "react"
-import { COMPANY, CONTACT_MENU, OFFICE_ADDRESS_LINE, SITE_MENU } from "@/lib/site"
+import { COMPANY, CONTACT_MENU, OFFICE_ADDRESS_LINE, SECURITY_POLICY, SITE_MENU } from "@/lib/site"
 
 const LINK = "inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-white md:min-h-[34px]"
 
 // onHome: トップに置くときは、トップの節への移動を同じページの中の移動（#contact など）にする。
 // トップで /#contact にすると、?utm_source=… 付きで来た人が入力中の問い合わせが、ページの読み直しで消える。
 // リンクの並びは、上のメニューと同じ正本（lib/site.ts の SITE_MENU）から作る。中のページは、親の下に下げて並べる。
+// 情報セキュリティ基本方針だけは最下段に置く。
 export default function Footer({ onHome = false }: { onHome?: boolean }) {
   const href = (path: string) => (onHome && path.startsWith("/#") ? path.slice(1) : path)
   const singles = [...SITE_MENU.filter((item) => item.children.length === 0), { key: "contact", ...CONTACT_MENU }]
@@ -61,7 +62,10 @@ export default function Footer({ onHome = false }: { onHome?: boolean }) {
         </nav>
       </div>
       <div className="border-t border-white/15">
-        <p className="mx-auto max-w-7xl px-6 py-4 text-xs text-white/70">© {new Date().getFullYear()} {COMPANY.legalNameEn}</p>
+        <div className="mx-auto flex max-w-7xl flex-col gap-x-8 gap-y-1 px-6 py-4 text-xs sm:flex-row sm:items-center sm:justify-between">
+          <a href={SECURITY_POLICY.path} className={`${LINK} text-white/85`}>{SECURITY_POLICY.name}</a>
+          <p className="text-white/70">© {new Date().getFullYear()} {COMPANY.legalNameEn}</p>
+        </div>
       </div>
     </footer>
   )

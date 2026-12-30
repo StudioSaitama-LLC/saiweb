@@ -120,6 +120,9 @@ export const SITE_MENU: readonly MenuItem[] = [
   { key: "company", label: "COMPANY", name: "会社概要", path: "/company/", children: [] },
   { key: "news", label: "NEWS", name: "お知らせ", path: "/news/", children: [] },
 ]
+// 上のメニューには出さず、フッターの最下段と会社概要からつなぐ。
+export const SECURITY_POLICY = { name: "情報セキュリティ基本方針", path: "/company/security-policy/" } as const
+
 export const CONTACT_MENU = { label: "CONTACT", name: "お問い合わせ", path: "/#contact" } as const
 
 // 会社が自分で持つ公開の窓口だけを入れる（WAZAO-IPPON の Instagram は会社の窓口ではないので入れない）。

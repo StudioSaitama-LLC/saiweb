@@ -16,6 +16,7 @@
 | 会社概要・よくある質問 | <https://studiosaitama.com/company/> |
 | 代表のプロフィール | <https://studiosaitama.com/company/chiaki-kato/> |
 | 代表の考えの記録 | <https://studiosaitama.com/company/chiaki-kato/kangae/> |
+| 情報セキュリティ基本方針 | <https://studiosaitama.com/company/security-policy/> |
 | 埼玉のAI、略してサイ | <https://studiosaitama.com/ai/>（`/aix/` から転送します） |
 | 声の記録（話したことをAIの手がかりにするまで） | <https://studiosaitama.com/ai/voice/> |
 | サイ坊（自社のAIエージェント）の紹介 | <https://studiosaitama.com/ai/saibo/> |
@@ -34,7 +35,7 @@
 
 | 場所 | 中身 |
 |---|---|
-| `app/` | ページ（トップ・`projects/`・`projects/[slug]/`・`projects/botsu/`・`projects/wazao-ippon/log/`・`news/`・`news/[slug]/`・`company/`・`ai/`・`ai/voice/`・`ai/saibo/`・`ai/lab/`・`ai/trials/`・`zukan/`・`rakugaki/`・404）、共通のレイアウト、アイコン |
+| `app/` | ページ（トップ・`projects/`・`projects/[slug]/`・`projects/botsu/`・`projects/wazao-ippon/log/`・`news/`・`news/[slug]/`・`company/`・`company/security-policy/`・`ai/`・`ai/voice/`・`ai/saibo/`・`ai/lab/`・`ai/trials/`・`zukan/`・`rakugaki/`・404）、共通のレイアウト、アイコン |
 | `components/` | 各節の部品（ナビ・フッター・3D の表示など） |
 | `lib/site.ts` | サイトに載せる会社の事実の正本。題名・説明・構造化データ・会社概要はここから読みます |
 | `lib/people.ts` | 代表のプロフィールの正本（名前とよみ・経歴・これまでの活動・取材と寄稿と登壇・本人のアカウント）。プロフィールのページ（`/company/chiaki-kato/`）と人物の構造化データはここから読みます。公開済みの事実だけを書き、出どころの無い年は書きません。写真の原本はこのリポに置かず、社内の素材置き場にあります |
@@ -103,6 +104,7 @@ pnpm exec tsc --noEmit
 ## ページどうしのつなぎ方
 
 - メニューとフッターは、`lib/site.ts` の `SITE_MENU` から同じ並びで出します
+- 情報セキュリティ基本方針は `SITE_MENU` に入れず、`lib/site.ts` の `SECURITY_POLICY` を使ってフッター最下段と会社概要の「会社情報」からリンクします。方針の末尾には「会社概要へ」を置きます
 - 埼玉のAIの中のページは、`lib/site.ts` の `AI_PAGES` に並べます（`/ai/`・`/ai/voice/`・`/ai/saibo/`・`/ai/lab/`・`/ai/trials/` の 5 つ）。メニュー・フッター・ページの頭の並び・入口のカードが、この一覧を使います
 - ページの終わりのお問い合わせは、`components/contact-cta.tsx` の `ContactCta` でそろえます
 - お問い合わせへのリンクは `/?about=<鍵>#contact` の形で、フォームの件名が先に入ります。リンクは `lib/contact.ts` の `contactHref` でつくります。鍵は、取り組みなら `slug`、ほかのページは同じファイルの `CONTACT_SUBJECTS` にあるものです。ページを足したら、ここに件名を足します
