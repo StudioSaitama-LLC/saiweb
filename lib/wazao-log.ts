@@ -127,7 +127,7 @@ export const WAZAO_LOG: WazaoYear[] = [
       { id: "2023-balsa", date: "2023.10.14", kind: "訪問", head: "「バルサ50」の生みの親を訪ねる", text: "日本のルアーづくりの初めの頃を支えた、木工の作家です。", place: "埼玉県", links: site("editorials/nishioka-balsa50-2023"), image: ph("2023-balsa", "作家の工房に積まれた、木のルアーの山") },
       { id: "2023-expo", date: "2023.11.3–5", kind: "出展", head: "日本工芸産地博覧会2023に出展", text: "江戸和竿の組合と一緒に出展し、触って、投げて、しならせる体験の会を開きました。", place: "万博記念公園（大阪府）", links: [...site("editorials/japan-craft-expo-osaka"), ...site("editorials/deadstock-record", "公式サイトの記事（デッドストックの一年半）"), ...site("news/japan-craft-expo-2023", "公式サイトのお知らせ")], image: ph("2023-expo", "万博記念公園の会場の棚に並べた和竿") },
       { id: "2023-handcraft", date: "2023.12.3", kind: "出展", head: "第14回ハンドクラフトエキシビションに出展", place: "科学技術館（東京都）", links: site("news/handcraft-exhibition-14", "公式サイトのお知らせ"), image: ph("2023-handcraft", "白と黒の柄の布に並べた和竿と、鹿の角") },
-      { id: "2023-shimekazari", date: "2023.12.27–30", kind: "発信", head: "2023年の年の瀬。しめ飾り展、須佐、鮭のしめ飾り", text: "12月27日に、東京・駒場の民芸店のしめ飾り展の写真と、山口県萩市・須佐の様子を発信しました。30日には、鮭と秋田の藁でしめ飾りをつくっています。", links: site("editorials/beniya-mingei") },
+      { id: "2023-shimekazari", date: "2023.12.27–30", kind: "発信", head: "2023年の年の瀬。しめ飾り展、須佐、鮭のしめ飾り", text: "12月27日に、東京・駒場の民芸店のしめ飾り展の写真と、山口県萩市・須佐の様子を発信しました。30日には東京で、鮭と秋田の藁のしめ飾りをつくっています。", links: site("editorials/beniya-mingei") },
     ],
   },
   {
