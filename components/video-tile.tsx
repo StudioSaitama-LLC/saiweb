@@ -72,9 +72,10 @@ export default function VideoTile({ video, className = "" }: { video: Video; cla
         <div className="flex max-h-[92svh] flex-col bg-white">
           <video ref={player} controls playsInline preload="none" className="block w-full bg-slate-950 object-cover focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-blue-400" />
           <div className="flex h-16 shrink-0 items-center gap-1 pl-4 pr-2 md:pl-6 md:pr-4">
+            {/* YouTube のリンクがある時、幅の狭い窓では、題を 2 行まで出すために注を隠す（注の中身＝いつの訪問かは、年表の項目に出ている）。 */}
             <div className="min-w-0 flex-1">
-              <p className="truncate japanese-text text-[15px] leading-[1.5] text-blue-700 md:text-[17px]">{video.title}</p>
-              {video.note ? <p className="truncate font-japanese text-[13px] leading-[1.6] text-slate-600">{video.note}</p> : null}
+              <p className={`${video.youtube ? "max-md:line-clamp-2 md:truncate" : "truncate"} japanese-text text-[15px] leading-[1.5] text-blue-700 md:text-[17px]`}>{video.title}</p>
+              {video.note ? <p className={`${video.youtube ? "max-md:hidden " : ""}truncate font-japanese text-[13px] leading-[1.6] text-slate-600`}>{video.note}</p> : null}
             </div>
             {/* 幅の狭い窓では 2 行に折って、題の幅を残す。押したら、こちらの動画は止める（2 つの音が重ならないように）。 */}
             {video.youtube ? (
