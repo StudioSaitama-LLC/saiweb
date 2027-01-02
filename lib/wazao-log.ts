@@ -146,7 +146,7 @@ export const WAZAO_LOG: WazaoYear[] = [
     cover: cover("2024", "川の中の苔むした岩に立てかけた和竿"),
     items: [
       { id: "2024-flag", date: "2024.1", kind: "発信", head: "「釣りは手段で、和竿は旗。」", text: "自分たちが何をしているのかを、公式サイトに書きました。", links: site("editorials/about-wazao-ippon") },
-      { id: "2024-fes", date: "2024.1.19–21", kind: "出展", head: "釣りフェスティバル2024に出展", text: "ブースに「なんなら、釣れなくてもいい。」の札を立てました。", place: "パシフィコ横浜", links: site("editorials/wazao-statement", "公式サイトの記事（この言葉の話）"), image: ph("2024-fes", "ブースに立てた「なんなら、釣れなくてもいい。」の札") },
+      { id: "2024-fes", date: "2024.1.19–21", kind: "出展", head: "釣りフェスティバル2024に出展", text: "前の年に続いて枝葉の「森」をつくり、「なんなら、釣れなくてもいい。」の板を立てました。", place: "パシフィコ横浜", links: [...site("editorials/tsuri-fes-2024", "公式サイトの記事（三日間の記録）"), ...site("editorials/wazao-statement", "公式サイトの記事（この言葉の話）")], image: ph("2024-fes", "ブースに立てた「なんなら、釣れなくてもいい。」の板") },
       { id: "2024-yokohama", date: "2024.3.30–4.2", kind: "展示", head: "横浜高島屋「LOVE横浜竿展」", text: "百貨店から声がかかり、横浜竿を中心に紹介しました。竿師も店に立ちました。", place: "横浜高島屋", links: site("editorials/yokohama-rod-popup-2024"), image: ph("2024-yokohama", "百貨店の売場に並べた、漆塗りの横浜竿") },
       { id: "2024-tsubame", date: "2024.6.18–19", kind: "訪問", head: "燕で、煙管の工房と鎚起銅器の仕事場を訪ねる", text: "並んだ煙管を見て、和竿とどこか似ていると思いました。翌年の釣りフェスには、この工房に注文した煙管を並べています。", place: "新潟県燕市", links: site("editorials/tsubame-sanjo-pipe-and-rod") },
       { id: "2024-sendai", date: "2024.7.18", kind: "訪問", head: "仙台竿の工房を、もう一度訪ねる", text: "東北をめぐる旅の初日に、前の年の秋に訪ねた仙台竿の工房へ。継ぎ口の内側を、指先で探りながら少しずつ削る仕事の話を聞きました。", place: "宮城県", links: [...site("editorials/sendai-rod-revisit-2024", "公式サイトの記事（この日の訪問）"), ...site("editorials/tohoku-wazao-pilgrimage", "公式サイトの記事（前の年の訪問）")] },
