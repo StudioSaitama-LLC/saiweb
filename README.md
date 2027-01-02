@@ -25,7 +25,7 @@
 | 没企画シリーズ（やってみて、やめた企画） | <https://studiosaitama.com/projects/botsu/> |
 | サイ図鑑（街で見つけたサイの記録） | <https://studiosaitama.com/zukan/> |
 | 落書き帳（イラストと落書き） | <https://studiosaitama.com/rakugaki/> |
-| 2027年の年賀状（157枚の一覧） | <https://studiosaitama.com/projects/nengajo/2027/> |
+| 2027年の年賀状（160枚の一覧） | <https://studiosaitama.com/projects/nengajo/2027/> |
 
 会社の基本の情報（商号・所在地・設立・代表社員・事業内容）は会社概要のページに、お問い合わせの窓口はトップの CONTACT にあります。
 
