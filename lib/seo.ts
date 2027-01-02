@@ -12,6 +12,10 @@ export const PERSON_ID = `${SITE_URL}${COMPANY.representative.path}#person`
 // 代表の「考えの記録」のページと、その中の発言の一覧の @id。
 export const KANGAE_PAGE_ID = `${SITE_URL}${REPRESENTATIVE.kangae.path}#webpage`
 const KANGAE_LIST_ID = `${SITE_URL}${REPRESENTATIVE.kangae.path}#list`
+// 自社の事業 WAZAO-IPPON の公式サイトが、自分の Organization に付けている @id。
+// 向こうは parentOrganization にこの会社（ORG_ID）を書いているので、こちらからも同じ @id で指して、両側からつなぐ。
+// 値を変えるときは、向こう（StudioSaitama-LLC/wazao-ippon-storefront の app/lib/seo/site.ts の organizationId）と一緒に。
+const WAZAO_ORG = { id: "https://wazao-ippon.com/#organization", name: "WAZAO-IPPON", nameJa: "和竿一本", url: "https://wazao-ippon.com/" }
 
 // 検索結果と AI の答えに出る題名と説明。社名の表記（カタカナ・英字）と「埼玉」「AI」を先頭寄りに置く。
 // 題名は、それだけ読んで何の会社かが分かる言い方にする。考え方（トップの最初の文と同じ）は説明に入れる。
@@ -121,6 +125,8 @@ export function organizationNode() {
     },
     knowsAbout: [...SERVICES.flatMap((s) => s.items), "スモールチームのAI導入"],
     sameAs: OFFICIAL_PROFILES.map((p) => p.url),
+    // 自社の事業（公式サイトを別に持つもの）。取引先との取り組みは、ここに入れない。
+    subOrganization: [{ "@type": "Organization", "@id": WAZAO_ORG.id, name: WAZAO_ORG.name, alternateName: WAZAO_ORG.nameJa, url: WAZAO_ORG.url }],
   }
 }
 
@@ -278,7 +284,7 @@ export function personNode({ description }: { description: string }) {
     description,
     jobTitle: COMPANY.representative.title,
     worksFor: { "@id": ORG_ID },
-    brand: { "@type": "Brand", name: "WAZAO-IPPON", url: "https://wazao-ippon.com/" },
+    brand: { "@type": "Brand", name: WAZAO_ORG.name, url: WAZAO_ORG.url },
     alumniOf: r.schools.map((name) => ({ "@type": name.endsWith("大学") ? "CollegeOrUniversity" : "EducationalOrganization", name })),
     knowsAbout: r.knowsAbout,
     sameAs: REPRESENTATIVE_ACCOUNTS.map((account) => account.url),
