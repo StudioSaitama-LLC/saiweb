@@ -1933,6 +1933,10 @@ export const PROJECTS: Project[] = [
       {
         "label": "WAZAO-IPPONのInstagram",
         "url": "https://www.instagram.com/wazaoippon/"
+      },
+      {
+        "label": "WAZAO-IPPONのYouTube",
+        "url": "https://www.youtube.com/@wazaoippon"
       }
     ],
     "official": true,

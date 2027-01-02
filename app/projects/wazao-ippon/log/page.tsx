@@ -78,7 +78,7 @@ export default function WazaoLogPage() {
 
         <section aria-labelledby="more" className="max-w-7xl mx-auto px-6 mt-20">
           <h2 id="more" className="japanese-text text-[21px] md:text-[26px] text-blue-600">続きは、こちらで</h2>
-          <OutLinks links={[{ label: "WAZAO-IPPONについて", href: "/projects/wazao-ippon/" }, { label: "WAZAO-IPPONのサイト", href: "https://wazao-ippon.com/" }, { label: "Instagram", href: "https://www.instagram.com/wazaoippon/" }]} />
+          <OutLinks links={[{ label: "WAZAO-IPPONについて", href: "/projects/wazao-ippon/" }, { label: "WAZAO-IPPONのサイト", href: "https://wazao-ippon.com/" }, { label: "Instagram", href: "https://www.instagram.com/wazaoippon/" }, { label: "YouTube", href: "https://www.youtube.com/@wazaoippon" }, { label: "TikTok", href: "https://www.tiktok.com/@wazaoippon" }]} />
         </section>
         <ContactCta about="wazao-ippon" next={{ label: "取り組み・実績の一覧へ", href: "/projects/" }} />
       </main>

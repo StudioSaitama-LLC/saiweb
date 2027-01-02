@@ -2,11 +2,13 @@
 
 import { Play, X } from "lucide-react"
 import { useRef } from "react"
+import ExternalLink from "@/components/external-link"
 
 // 話している言葉の字幕を、絵に入れてある動画。横長（wide）と縦長（tall）の 2 本を持ち、画面の形に合うほうを流す
 // （横長の字幕は、たてに持ったスマートフォンの幅では小さくて読めないため）。
 // poster は、押す前に見せる 1 枚（16:9）。seconds は長さ（秒）。note は、窓の下に出す細い 1 行。
-export type Video = { title: string; note?: string; alt: string; poster: string; seconds: number; wide: string; tall: string }
+// youtube は、同じ動画の YouTube のページ。ある時だけ、窓の下の行に「YouTube で見る」を出す。
+export type Video = { title: string; note?: string; alt: string; poster: string; seconds: number; wide: string; tall: string; youtube?: string }
 
 const lengthOf = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, "0")}`
 
@@ -70,10 +72,17 @@ export default function VideoTile({ video, className = "" }: { video: Video; cla
         <div className="flex max-h-[92svh] flex-col bg-white">
           <video ref={player} controls playsInline preload="none" className="block w-full bg-slate-950 object-cover focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-blue-400" />
           <div className="flex h-16 shrink-0 items-center gap-1 pl-4 pr-2 md:pl-6 md:pr-4">
+            {/* YouTube のリンクがある時、幅の狭い窓では、題を 2 行まで出すために注を隠す（注の中身＝いつの訪問かは、年表の項目に出ている）。 */}
             <div className="min-w-0 flex-1">
-              <p className="truncate japanese-text text-[15px] leading-[1.5] text-blue-700 md:text-[17px]">{video.title}</p>
-              {video.note ? <p className="truncate font-japanese text-[13px] leading-[1.6] text-slate-600">{video.note}</p> : null}
+              <p className={`${video.youtube ? "max-md:line-clamp-2 md:truncate" : "truncate"} japanese-text text-[15px] leading-[1.5] text-blue-700 md:text-[17px]`}>{video.title}</p>
+              {video.note ? <p className={`${video.youtube ? "max-md:hidden " : ""}truncate font-japanese text-[13px] leading-[1.6] text-slate-600`}>{video.note}</p> : null}
             </div>
+            {/* 幅の狭い窓では 2 行に折って、題の幅を残す。押したら、こちらの動画は止める（2 つの音が重ならないように）。 */}
+            {video.youtube ? (
+              <div className="shrink-0" onClick={() => player.current?.pause()}>
+                <ExternalLink href={video.youtube} className="flex min-h-[44px] items-center whitespace-nowrap px-2 font-japanese text-[13px] leading-[1.5] text-blue-600 underline underline-offset-4 hover:text-blue-700 md:text-[15px]">YouTube <br className="md:hidden" />で見る</ExternalLink>
+              </div>
+            ) : null}
             <button type="button" aria-label="閉じる" onClick={() => dialog.current?.close()} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-blue-700 transition-colors hover:bg-blue-100"><X size={22} aria-hidden="true" /></button>
           </div>
         </div>
