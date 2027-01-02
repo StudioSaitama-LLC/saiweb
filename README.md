@@ -25,6 +25,7 @@
 | 没企画シリーズ（やってみて、やめた企画） | <https://studiosaitama.com/projects/botsu/> |
 | サイ図鑑（街で見つけたサイの記録） | <https://studiosaitama.com/zukan/> |
 | 落書き帳（イラストと落書き） | <https://studiosaitama.com/rakugaki/> |
+| 2027年の年賀状（157枚の一覧） | <https://studiosaitama.com/projects/nengajo/2027/> |
 
 会社の基本の情報（商号・所在地・設立・代表社員・事業内容）は会社概要のページに、お問い合わせの窓口はトップの CONTACT にあります。
 
@@ -35,11 +36,12 @@
 
 | 場所 | 中身 |
 |---|---|
-| `app/` | ページ（トップ・`projects/`・`projects/[slug]/`・`projects/botsu/`・`projects/wazao-ippon/log/`・`news/`・`news/[slug]/`・`company/`・`company/security-policy/`・`ai/`・`ai/voice/`・`ai/saibo/`・`ai/lab/`・`ai/trials/`・`zukan/`・`rakugaki/`・404）、共通のレイアウト、アイコン |
+| `app/` | ページ（トップ・`projects/`・`projects/[slug]/`・`projects/botsu/`・`projects/wazao-ippon/log/`・`projects/nengajo/2027/`・`news/`・`news/[slug]/`・`company/`・`company/security-policy/`・`ai/`・`ai/voice/`・`ai/saibo/`・`ai/lab/`・`ai/trials/`・`zukan/`・`rakugaki/`・404）、共通のレイアウト、アイコン |
 | `components/` | 各節の部品（ナビ・フッター・3D の表示など） |
 | `lib/site.ts` | サイトに載せる会社の事実の正本。題名・説明・構造化データ・会社概要はここから読みます |
 | `lib/people.ts` | 代表のプロフィールの正本（名前とよみ・経歴・これまでの活動・取材と寄稿と登壇・本人のアカウント）。プロフィールのページ（`/company/chiaki-kato/`）と人物の構造化データはここから読みます。公開済みの事実だけを書き、出どころの無い年は書きません。写真の原本はこのリポに置かず、社内の素材置き場にあります |
 | `lib/kangae.ts` | 代表の「考えの記録」の正本（発言・主題・取り組み）。ページ（`/company/chiaki-kato/kangae/`）、取り組みのページから発言へ戻るリンク（`components/related-kangae.tsx`）、発言の構造化データはここから読みます。載せるのは、公開した文、仲間とのチャットや社内の資料に本人が書いた文、本人が話した言葉だけです。相手の名前と発言、取引先の名前と案件、金額、個人の事情は書かず、録音の文字起こしと、チャットや資料の写しはこのリポに置きません。番号は通し番号で、後から変えません（決まりはファイルの頭の注釈） |
+| `lib/nengajo-2027.ts` | 2027年の年賀状の一覧（番号と、サイと羊の持ち物）。だれに送ったかは書きません。画像は差出人の住所を抜いた軽い写しで、刷った物の原本はこのリポに置かず、社内の素材置き場にあります |
 | `lib/contact.ts` | お問い合わせのフォームへのリンクと、フォームの件名に先に入れておく言葉 |
 | `lib/projects.ts` | 取り組みのデータの正本。トップの PROJECTS、一覧、個別のページ、構造化データはここから読みます |
 | `lib/news.ts` | お知らせのデータの型と、配信済みのプレスリリース。トップの NEWS・`/news/`・フィード（`/feed.json`・`/feed.xml`）はここから読みます |
