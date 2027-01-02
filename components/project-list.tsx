@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import ExternalLink from "@/components/external-link"
-import ProjectVisual from "@/components/project-visual"
+import ProjectVisual, { PHONE_SIZES } from "@/components/project-visual"
 import type { ProjectVisual as Visual } from "@/lib/visuals"
 
 // 一覧の 1 行ぶん。ページ（サーバー側）で lib/projects.ts から作って渡す。
@@ -202,7 +202,7 @@ export default function ProjectList({ items, areas, children }: { items: Project
               <div className="pj-year" aria-hidden="true">{item.start}</div>
               {/* 個別のページがある行（pj-linked）は、題のリンクを行いっぱいに広げて、どこを押しても移れるようにする。 */}
               <article className={`pj-card${item.href ? " pj-linked group" : ""}`}>
-                <div className="pj-visual">{item.visual ? <ProjectVisual visual={item.visual} eager={index < 3} zoom={Boolean(item.href)} /> : null}</div>
+                <div className="pj-visual">{item.visual ? <ProjectVisual visual={item.visual} sizes={`(min-width: 1280px) 390px, (min-width: 1100px) 32vw, (min-width: 768px) 48vw, ${PHONE_SIZES}`} eager={index < 3} zoom={Boolean(item.href)} /> : null}</div>
                 <p className="pj-period">{item.period}</p>
                 <div className="pj-title">
                   <h3>{item.href ? <a href={item.href} className="pj-main">{item.name}</a> : item.name}</h3>

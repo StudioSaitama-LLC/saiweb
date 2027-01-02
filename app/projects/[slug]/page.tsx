@@ -442,7 +442,7 @@ export default async function ProjectPage({ params }: Params) {
                         <p className="mt-1 font-japanese font-normal text-[14px] leading-[1.8] text-blue-700">場所：{activity.place}</p>
                       ) : null}
                     </div>
-                    {refVisual ? <div className="relative mt-3 aspect-[16/10] w-full max-w-[320px] overflow-hidden rounded-xl bg-blue-100 md:mt-0 md:w-[220px]"><ProjectVisual visual={refVisual} zoom /></div> : null}
+                    {refVisual ? <div className="relative mt-3 aspect-[16/10] w-full max-w-[320px] overflow-hidden rounded-xl bg-blue-100 md:mt-0 md:w-[220px]"><ProjectVisual visual={refVisual} sizes="(min-width: 768px) 220px, (max-width: 480px) 214px, 320px" zoom /></div> : null}
                   </li>
                 )
               })}

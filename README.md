@@ -95,7 +95,7 @@ pnpm exec tsc --noEmit
 - `detail.sections` を付けると、個別のページの本文が「どんな取り組みか」「どう関わったか」などの節に分かれます。したことの一覧は、節の `points`（短い見出しと 1〜2 文）に書きます
 - トップと一覧の導入の文（`PROJECTS_COPY`）は、載せている取り組みに合わせて書いています。足したら、ここも見直します
 - `slug` は URL になります。一度公開したら変えません
-- 個別のページを足したら、`public/sitemap.xml` にその URL を足します（手書きです）。写真は `public/images/projects/` に webp で置きます
+- 個別のページを足したら、`public/sitemap.xml` にその URL を足します（手書きです）。写真は `public/images/projects/` に webp で置き、`node scripts/card-images.mjs add /images/projects/<名前>.webp` で、スマホ用の軽い版を作ります（足し忘れると、重い元の写真がそのまま出ます）。写真を差し替えた時は `node scripts/card-images.mjs` で作り直します（作り直しを忘れると、組み立ての前の確かめで止まります）
 - トップの SPECIALITY の「たとえば」に並ぶ仕事は、`lib/site.ts` の `SERVICES` の `examples` で選びます。`slug` の個別のページへのリンクになります
 - 一覧の画面に、絞り込みの入口は置いていません。`/projects/#tag=DX`・`/projects/#area=…` のような # つきのリンクで開いた時だけ、その語や領域の取り組みに絞って出ます
 - 埼玉のAIのページ（`/ai/`）の「AIを使った取り組み」は、`lib/projects.ts` の `AI_CASE_LIST` で選びます。先頭の 1 件が大きく出ます
