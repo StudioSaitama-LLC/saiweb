@@ -41,6 +41,10 @@ for (const src of Object.keys(list)) {
     stale.push(mark === null ? `元の写真が無い（やめた写真なら、lib/card-images.json の行と -${WIDTH}.webp を消す）: ${src}` : `軽い版が、いまの写真から作った物でない: ${src}`)
     continue
   }
+  if ((await widthOf(src)) <= WIDTH) {
+    stale.push(`元の写真の幅が ${WIDTH} 以下（軽い版は要らないので、lib/card-images.json の行と -${WIDTH}.webp を消す）: ${src}`)
+    continue
+  }
   const { size } = await sharp(fileOf(src)).resize(WIDTH).webp({ quality: 80 }).toFile(fileOf(lightOf(src)))
   list[src] = mark
   console.log(`${lightOf(src)} ${Math.round(size / 1024)}KB`)
