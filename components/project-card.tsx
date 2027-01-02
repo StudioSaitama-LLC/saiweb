@@ -1,6 +1,6 @@
 import { Fragment } from "react"
 import AutoPhrases from "@/components/auto-phrases"
-import ProjectVisual from "./project-visual"
+import ProjectVisual, { PHONE_SIZES } from "./project-visual"
 import { CardArrow, CardMore } from "./card-more"
 import { projectHref, projectVisual, type Project } from "@/lib/projects"
 
@@ -86,7 +86,7 @@ export default function ProjectCard({ project, eager = false }: { project: Proje
   return (
     <article className="group nav-pill relative rounded-3xl overflow-hidden flex flex-col h-full transition-shadow hover:shadow-xl">
       <div className="relative aspect-[16/10] bg-blue-100 overflow-hidden">
-        {visual ? <ProjectVisual visual={visual} sizes="(min-width: 1280px) 390px, (min-width: 1024px) 32vw, (min-width: 768px) 48vw, calc(100vw - 48px)" eager={eager} zoom /> : null}
+        {visual ? <ProjectVisual visual={visual} sizes={`(min-width: 1280px) 390px, (min-width: 1024px) 32vw, (min-width: 768px) 48vw, ${PHONE_SIZES}`} eager={eager} zoom /> : null}
       </div>
       <div className="p-6 flex flex-col gap-4 flex-1">
         {/* 1 行に入らない時は、名前をまとめて次の行へ送る（名前の終わりの 2 字だけが、次の行に落ちないように）。 */}
@@ -120,7 +120,7 @@ export function ProjectMiniCard({ project, compact = false }: { project: Project
   const visual = projectVisual(project)
   return (
     <article className={`group nav-pill relative flex h-full overflow-hidden rounded-2xl transition-shadow hover:shadow-xl ${compact ? "flex-row sm:flex-col" : "flex-col"}`}>
-      <div className={`relative overflow-hidden bg-blue-100 ${compact ? "m-3 mr-0 aspect-[16/10] w-[104px] shrink-0 self-start rounded-lg sm:m-0 sm:w-auto sm:self-auto sm:rounded-none" : "aspect-[16/10]"}`}>{visual ? <ProjectVisual visual={visual} sizes={`(min-width: 1280px) 395px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, ${compact ? "104px" : "calc(100vw - 48px)"}`} zoom small={compact} /> : null}</div>
+      <div className={`relative overflow-hidden bg-blue-100 ${compact ? "m-3 mr-0 aspect-[16/10] w-[104px] shrink-0 self-start rounded-lg sm:m-0 sm:w-auto sm:self-auto sm:rounded-none" : "aspect-[16/10]"}`}>{visual ? <ProjectVisual visual={visual} sizes={`(min-width: 1280px) 395px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, ${compact ? "104px" : PHONE_SIZES}`} zoom small={compact} /> : null}</div>
       <div className={compact ? "min-w-0 flex-1 px-4 py-3 sm:px-5 sm:py-5" : "px-5 py-5"}>
         {/* 名前を期間より強く出す（どの取り組みのカードかが、先に目に入るように） */}
         <p className="flex flex-wrap items-baseline gap-x-3 leading-[1.6]">
@@ -144,7 +144,7 @@ export function ProjectWideCard({ project, flip = false }: { project: Project; f
   if (!project.detail) return null
   return (
     <article className={`group nav-pill relative grid overflow-hidden rounded-3xl transition-shadow hover:shadow-xl ${flip ? "md:grid-cols-[1fr_1.35fr]" : "md:grid-cols-[1.35fr_1fr]"}`}>
-      <div className={`relative aspect-[16/10] overflow-hidden bg-blue-100 md:aspect-auto md:min-h-[380px] ${flip ? "md:order-2" : ""}`}>{visual ? <ProjectVisual visual={visual} sizes="(min-width: 768px) 930px, calc(100vw - 48px)" zoom /> : null}</div>
+      <div className={`relative aspect-[16/10] overflow-hidden bg-blue-100 md:aspect-auto md:min-h-[380px] ${flip ? "md:order-2" : ""}`}>{visual ? <ProjectVisual visual={visual} sizes={`(min-width: 768px) 930px, ${PHONE_SIZES}`} zoom /> : null}</div>
       <div className="flex flex-col justify-center gap-4 p-6 md:p-9">
         {/* 1 行に入らない時は、名前をまとめて次の行へ送る（名前の終わりの 2 字だけが、次の行に落ちないように）。 */}
         <p className="flex flex-wrap items-baseline gap-x-4 japanese-text text-sm text-blue-700">

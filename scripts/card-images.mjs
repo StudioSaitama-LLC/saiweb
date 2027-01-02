@@ -1,41 +1,56 @@
-// 取り組みの写真（public/images/projects/ と cards/ の webp）の、幅 800 の軽い版（-800.webp）を作る。
-// カードで小さく見せる時に、ブラウザーが画面に合う方を選ぶ（components/project-visual.tsx の srcSet）。
-//   node scripts/card-images.mjs         無い物・元の写真と合わない物を作る
-//   node scripts/card-images.mjs check   そろっているかだけを見る（組み立ての前に回る。足りなければ止める）
-import { readdir, stat } from "node:fs/promises"
+// 取り組みのカードに出す写真の、幅 800 の軽い版（元の写真の隣の -800.webp）を作る。
+// 画面に合う方を、ブラウザーが選ぶ（components/project-visual.tsx の srcSet）。一覧の表は lib/card-images.json（写真の場所と、元の写真の中身の印）。
+//   node scripts/card-images.mjs                          元の写真が差し替わった物だけを作り直す
+//   node scripts/card-images.mjs add /images/…/名前.webp   新しい写真の軽い版を作り、表に足す（足さなければ、元の写真がそのまま出る）
+//   node scripts/card-images.mjs check                    表のとおりにそろっているかだけを見る（組み立ての前に回る）
+import { createHash } from "node:crypto"
+import { readFile, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import sharp from "sharp"
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "images", "projects")
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
+const LIST = join(ROOT, "lib", "card-images.json")
 const WIDTH = 800
-const SUFFIX = `-${WIDTH}.webp`
-const check = process.argv[2] === "check"
 
-const problems = []
-for (const dir of [ROOT, join(ROOT, "cards")]) {
-  const files = (await readdir(dir)).filter((f) => f.endsWith(".webp"))
-  const originals = files.filter((f) => !f.endsWith(SUFFIX))
-  for (const small of files.filter((f) => f.endsWith(SUFFIX))) {
-    if (!originals.includes(small.replace(SUFFIX, ".webp"))) problems.push(`元の写真が無い: ${small}`)
-  }
-  for (const name of originals) {
-    const from = join(dir, name)
-    const to = join(dir, name.replace(/\.webp$/, SUFFIX))
-    const { width, height } = await sharp(from).metadata()
-    const want = Math.round((height * WIDTH) / width)
-    const now = files.includes(name.replace(/\.webp$/, SUFFIX)) ? await sharp(to).metadata() : null
-    if (now?.width === WIDTH && Math.abs(now.height - want) <= 1) continue
-    if (check) {
-      problems.push(`軽い版が無いか、形が元と合わない: ${name}`)
-      continue
-    }
-    await sharp(from).resize(WIDTH).webp({ quality: 80 }).toFile(to)
-    console.log(`${name}: ${Math.round((await stat(from)).size / 1024)}KB → ${Math.round((await stat(to)).size / 1024)}KB`)
-  }
+const fileOf = (src) => join(ROOT, "public", src)
+const lightOf = (src) => src.replace(/\.webp$/, `-${WIDTH}.webp`)
+const markOf = async (src) => createHash("sha256").update(await readFile(fileOf(src))).digest("hex").slice(0, 16)
+const widthOf = (src) => sharp(fileOf(src)).metadata().then((m) => m.width, () => 0)
+
+const [mode, ...added] = process.argv.slice(2)
+if (![undefined, "check", "add"].includes(mode) || (mode === "add") !== added.length > 0) {
+  console.error("使い方: node scripts/card-images.mjs [check | add /images/…/名前.webp …]")
+  process.exit(2)
 }
-if (problems.length > 0) {
-  console.error(problems.join("\n"))
-  console.error("node scripts/card-images.mjs で作り直してください（元の写真を差し替えた時は、古い -800.webp を消してから）。")
+
+const list = JSON.parse(await readFile(LIST, "utf8"))
+for (const src of added) {
+  if (!/^\/images\/.+\.webp$/.test(src) || src.endsWith(`-${WIDTH}.webp`) || (await widthOf(src)) <= WIDTH) {
+    console.error(`足せません（/images/ で始まる、幅 ${WIDTH} より大きい webp を渡してください）: ${src}`)
+    process.exit(2)
+  }
+  list[src] ??= ""
+}
+
+const stale = []
+for (const src of Object.keys(list)) {
+  const mark = await markOf(src).catch(() => null)
+  if (mark !== null && mark === list[src] && (await widthOf(lightOf(src))) === WIDTH) continue
+  if (mode === "check" || mark === null) {
+    stale.push(mark === null ? `元の写真が無い（やめた写真なら、lib/card-images.json の行と -${WIDTH}.webp を消す）: ${src}` : `軽い版が、いまの写真から作った物でない: ${src}`)
+    continue
+  }
+  const { size } = await sharp(fileOf(src)).resize(WIDTH).webp({ quality: 80 }).toFile(fileOf(lightOf(src)))
+  list[src] = mark
+  console.log(`${lightOf(src)} ${Math.round(size / 1024)}KB`)
+}
+
+if (mode !== "check") {
+  const sorted = Object.fromEntries(Object.entries(list).sort(([a], [b]) => (a < b ? -1 : 1)))
+  await writeFile(LIST, `${JSON.stringify(sorted, null, 2)}\n`)
+}
+if (stale.length > 0) {
+  console.error(`${stale.join("\n")}\n直し方: node scripts/card-images.mjs`)
   process.exit(1)
 }

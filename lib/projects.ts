@@ -9,6 +9,7 @@ import type { DiagramKey } from "@/components/project-diagrams"
 import type { StepIcon } from "@/components/step-strip"
 import type { GalleryPhoto } from "@/components/photo-gallery"
 import type { TimelineItem } from "@/components/timeline"
+import CARD_IMAGES from "@/lib/card-images.json"
 import { PROJECT_VISUALS, type ProjectVisual } from "@/lib/visuals"
 
 export type Activity = {
@@ -3024,7 +3025,9 @@ export const isAiCase = (p: Project) => AI_CASES.some((c) => c.slug === p.slug)
 
 // カードと個別のページの頭に出す写真か絵。取り組みの写真があればそれを、無ければ lib/visuals.ts の物を使う。
 export function projectVisual(p: Project): ProjectVisual | undefined {
-  return p.detail?.image ? { ...p.detail.image, kind: "photo" } : PROJECT_VISUALS[p.slug]
+  const visual: ProjectVisual | undefined = p.detail?.image ? { ...p.detail.image, kind: "photo" } : PROJECT_VISUALS[p.slug]
+  // 軽い版のある写真（lib/card-images.json）には、その場所も付ける。
+  return visual && visual.src in CARD_IMAGES ? { ...visual, light: visual.src.replace(/\.webp$/, "-800.webp") } : visual
 }
 
 export function projectBySlug(slug: string) {
